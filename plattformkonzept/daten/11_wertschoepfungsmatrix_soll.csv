@@ -77,10 +77,7 @@ E2;Sicherheitstechnik und Druckhaltung;E;M4;EIGEN;KERN;S3;eigen;Verrohrung
 E2;Sicherheitstechnik und Druckhaltung;E;M4;EIGEN;KERN;S3;einkauf;Sicherheitsventile, Expansionsanlage, Löscheinrichtung
 E2;Sicherheitstechnik und Druckhaltung;E;M4;EIGEN;KERN;S4;werk;Auf Skid
 E2;Sicherheitstechnik und Druckhaltung;E;M4;EIGEN;KERN;S5;baustelle;Wasser und Abfluss anschliessen
-E3;Wärmespeicher;E;;EIGEN;STUFE;S3;eigen;Behälter, falls transportierbar
-E3;Wärmespeicher;E;;EIGEN;STUFE;S3;einkauf;Dämmung, Fühler
-E3;Wärmespeicher;E;;EIGEN;STUFE;S4;werk;Druckprobe
-E3;Wärmespeicher;E;;EIGEN;STUFE;S5;baustelle;Einbringen, verrohren
+E3;Wärmespeicher;E;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Speicher einbringen; Schnittstelle Verrohrung zu M4"
 E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S3;einkauf;"Schaltschrank komplett mit SPS und Bedienpanel; Umrichter, Sensoren"
 E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S4;werk;I/O-Test mit den Modulen
 E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S5;baustelle;Einspeisung, Steckverbindungen

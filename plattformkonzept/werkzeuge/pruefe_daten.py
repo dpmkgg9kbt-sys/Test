@@ -62,7 +62,7 @@ def main():
         for schluessel in k["soll"]:
             pruefe(schluessel.split("_")[0] in stufen, f"{k['id']}: Stufe in '{schluessel}' unbekannt")
     for b in brennstoffe.values():
-        for k in b["foerdertechnik"]:
+        for k in b["moegliche_foerdertechnik"]:
             pruefe(k in komponenten, f"Brennstoffpaket {b['id']}: Komponente {k} unbekannt")
     for f in fragen.values():
         pruefe(f["komponente"] is None or f["komponente"] in komponenten, f"{f['id']}: Komponente {f['komponente']} unbekannt")
@@ -77,6 +77,8 @@ def main():
         pruefe(p["leistungsstufe"] is None or p["leistungsstufe"] in lstufen, f"{p['id']}: Leistungsstufe unbekannt")
         pruefe(p["land"] is None or p["land"] in laender, f"{p['id']}: Land unbekannt")
         pruefe(p.get("brennstoff") is None or p["brennstoff"] in brennstoffe, f"{p['id']}: Brennstoff unbekannt")
+        for k in p.get("foerdertechnik", []):
+            pruefe(k in komponenten, f"{p['id']}: Fördertechnik {k} unbekannt")
     for i, z in enumerate(mw["messwerte"]):
         ort = f"Messwert {i + 1}"
         pruefe(z["projekt"] in projekte, f"{ort}: Projekt {z['projekt']} unbekannt")

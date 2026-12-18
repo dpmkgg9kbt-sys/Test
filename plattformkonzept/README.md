@@ -49,7 +49,7 @@ erDiagram
 | `daten/01_wertschoepfungsstufen.json` | 7 Stufen mit Ort (DACH, Werk Polen, Baustelle) und Ziel (aufnehmen, entlasten …) | `S1`–`S7` |
 | `daten/02_hebel.json` | 4 Hebel, Ergebnisziel EBIT, Controlling-Parameter (Projekte/Jahr, Auftragswert, DB, Ramp-up, Stundensätze) | `H1`–`H4`, `P_*` |
 | `daten/03_kpi.json` | 5 KPI mit Formel, Richtung und Baseline-Blöcken | `K1`–`K5` |
-| `daten/04_plattform.json` | Leistungsumfang, Plattformrollen, Brennstoffpakete, Leistungsstufen (Kandidaten, Umfang offen), Länderpakete mit Emissionsgrenzwerten, EU-Regulatorik | `EIGEN`/`BAUSEITIG`, `KERN` …, `BS_*`, `LS1`–`LS13`, `DE`/`CH`/`AT` |
+| `daten/04_plattform.json` | Leistungsumfang, Plattformrollen, Brennstoffpakete (ohne festgelegten Standard), Leistungsstufen (Kandidaten, Umfang offen), Länderpakete mit Emissionsgrenzwerten, EU-Regulatorik | `EIGEN`/`BAUSEITIG`, `KERN` …, `BS_*`, `LS1`–`LS13`, `DE`/`CH`/`AT` |
 | `daten/05_komponenten.json` | 6 Gruppen, 30 Komponenten mit Modul, Leistungsumfang, Plattformrolle, Brennstoffen und Soll-Tätigkeit je Stufe (Eigenfertigung, Einkauf, Werk, Baustelle) | `A1` … `F5` |
 | `daten/06_module.json` | Module M1–M6 mit Werksprüfung und Restarbeit; Masse/Gewichte noch offen | `M1`–`M6` |
 | `daten/07_fragen.json` | 40 Fragen (18 ★) mit Messgrössen, Einheit, Ist-Stufe, Hebel, KPI, Trennung eigen/Sub | `A_01` … `QO_04` |
@@ -107,16 +107,19 @@ KPI-Berechnung für die Applikation (siehe `03_kpi.json`):
 | --- | --- | --- |
 | 7 Wertschöpfungsstufen | Rekonstruktion S1–S7 bestätigt | `01`, `quelle: "bestaetigt"` |
 | 4 Hebel | H1–H4 bestätigt | `02`, `quelle: "bestaetigt"` |
-| Gebäude, Silo, Netz, Kamin | **Bauseitig** (Leistung des Kunden). Sie bleiben im Modell, weil ihre Schnittstellen Wartetage und Nacharbeit verursachen, zählen aber nicht zum eigenen Lieferumfang. | Rolle und Umfang `BAUSEITIG`: D6, F1–F4 |
+| Gebäude, Silo, Netz, Kamin, Wärmespeicher | **Bauseitig** (Leistung des Kunden). Sie bleiben im Modell, weil ihre Schnittstellen Wartetage und Nacharbeit verursachen, zählen aber nicht zum eigenen Lieferumfang. | Rolle und Umfang `BAUSEITIG`: D6, E3, F1–F4 |
 | Fördereinrichtungen für Pellets, Hackschnitzel usw. | **Eigenleistung**, Varianten je Brennstoff | Rolle `BRENNSTOFF`: A1–A4, Brennstoffpakete `BS_*`, neue Frage A_05 |
+| Standard-Fördertechnik je Brennstoff | **Bewusst nicht festgelegt.** Jedes Brennstoffpaket nennt nur `moegliche_foerdertechnik`; jedes Projekt hält in `foerdertechnik` fest, was es tatsächlich nutzt. | `04` `standard_festgelegt: false`, `08` Projekte |
+| Feuerung und Abgas | **Leistungsstufe**: Rost, Brennkammer, Ausmauerung (fest und Elemente), Multizyklon, Rauchgasventilator | B1–B4, D1, D3 |
+| Elektrofilter, SNCR | **Länderpaket** | D2, D5 |
 
-Folgen daraus: Der Kamin war in der Komponentenanalyse als Zukauf angenommen und ist jetzt bauseitig. Bühnen, Tragrahmen und Heizraumausbau sind als F5 (Eigenleistung) vom bauseitigen Gebäude F1 getrennt. Die Pellet-Raumaustragung A4 ist neu.
+Folgen daraus: Kamin und Wärmespeicher waren in der Komponentenanalyse als Zukauf bzw. Eigenfertigung angenommen und sind jetzt bauseitig. Bühnen, Tragrahmen und Heizraumausbau sind als F5 (Eigenleistung) vom bauseitigen Gebäude F1 getrennt. Die Pellet-Raumaustragung A4 ist neu.
 
 ## Noch offen
 
 1. **Leistungsbereich der Plattform.** Konnte noch nicht entschieden werden. Alle 13 UTSR-Baugrössen sind als Kandidaten `LS1`–`LS13` hinterlegt (Typen mit gleichen Abmessungen = eine Stufe), `im_umfang` ist leer. Die Applikation soll den Bereich als Parameter wählbar machen. Die Referenzanlage liegt in LS6 (2000/2400 kW).
-2. **Rollen von Feuerung, Abgas und Filter.** Rost, Brennkammer, Ausmauerung, Multizyklon und Ventilator sind als Leistungsstufe eingeordnet, Elektrofilter und SNCR als Länderpaket (`rolle_quelle: "annahme"`).
-3. **Fördertechnik je Brennstoff.** Welche Austragung je Brennstoff Standard wird und was A4 genau umfasst, ist eine Annahme.
-4. **Wärmespeicher E3.** Ob eigen oder bauseitig, ist nicht geklärt; vorläufig Eigenleistung als Leistungsstufe.
-5. **Ergänzte Komponenten.** Rauchgaskanäle (D4), Kabel (E5), Software (E6) und Durchbrüche (F3) kommen nur in den Fragen vor und sind als eigene Komponenten angelegt, damit jede Frage an einer Komponente hängt.
-6. **Schmid-Werte** wurden laut Quelldokument automatisch ausgelesen und sind vor Verwendung am Original zu prüfen.
+2. **Rollen der Nebenkomponenten** (`rolle_quelle: "annahme"`), abgeleitet aus der jeweiligen Hauptkomponente:
+   - Leistungsstufe: Beschickung A3 (zugleich Brennstoffpaket), Luft und Zündung B5, Entaschung C4, Rauchgaskanäle D4, Bühnen und Tragrahmen F5
+   - Fester Kern (wie Kessel bzw. Schaltschrank): Rohrreinigung C2, Verkleidung C3, Kabel E5
+3. **Ergänzte Komponenten.** Rauchgaskanäle (D4), Kabel (E5), Software (E6) und Durchbrüche (F3) kommen nur in den Fragen vor und sind als eigene Komponenten angelegt, damit jede Frage an einer Komponente hängt.
+4. **Schmid-Werte** wurden laut Quelldokument automatisch ausgelesen und sind vor Verwendung am Original zu prüfen.

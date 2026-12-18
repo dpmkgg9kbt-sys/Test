@@ -1,23 +1,24 @@
 {
-  "_beschreibung": "Plattformkonzept. Fester Kern (Kessel, Hydraulik, Schaltschrank, Steuerung) + Leistungsstufen + Länderpakete + Brennstoffpakete. Gebäude, Silo, Netzanschluss und Kamin sind bauseitig (Leistung des Kunden, bestätigt 18.12.2026). Fördereinrichtungen für Pellets, Hackschnitzel usw. sind Eigenleistung (bestätigt 18.12.2026). Jede Komponente in 05_komponenten.json trägt eine Rolle und einen Leistungsumfang.",
+  "_beschreibung": "Plattformkonzept. Fester Kern (Kessel, Hydraulik, Schaltschrank, Steuerung) + Leistungsstufen + Länderpakete + Brennstoffpakete. Gebäude, Silo, Netzanschluss, Kamin und Wärmespeicher sind bauseitig (Leistung des Kunden, bestätigt 18.12.2026). Fördereinrichtungen für Pellets, Hackschnitzel usw. sind Eigenleistung (bestätigt 18.12.2026). Jede Komponente in 05_komponenten.json trägt eine Rolle und einen Leistungsumfang.",
   "leistungsumfang": [
     { "id": "EIGEN",     "name": "Eigenleistung",  "beschreibung": "Von uns geliefert: Eigenfertigung Werk Polen und/oder Zukauf, Montage und Inbetriebsetzung" },
     { "id": "BAUSEITIG", "name": "Bauseitig",      "beschreibung": "Vom Kunden bzw. seinen Unternehmern erbracht; für uns nur Schnittstelle (Masse, Termine, Anschlüsse)" }
   ],
   "rollen": [
     { "id": "KERN",       "name": "Fester Kern",     "umfang": "EIGEN",     "beschreibung": "Unverändert über Projekte und Leistungsstufen, im Werk gefertigt und geprüft", "quelle": "dokument", "farbe": "#1f5f8b" },
-    { "id": "STUFE",      "name": "Leistungsstufe",  "umfang": "EIGEN",     "beschreibung": "Skaliert mit der Baugrösse, je Stufe standardisiert", "quelle": "annahme", "farbe": "#3a8fb7" },
-    { "id": "LAND",       "name": "Länderpaket",     "umfang": "EIGEN",     "beschreibung": "Varianten nach Emissionsrecht, Normen, Netzbetreiber oder Versicherer", "quelle": "annahme", "farbe": "#d08c2b" },
+    { "id": "STUFE",      "name": "Leistungsstufe",  "umfang": "EIGEN",     "beschreibung": "Skaliert mit der Baugrösse, je Stufe standardisiert (Feuerung, Ausmauerung, Multizyklon, Ventilator bestätigt)", "quelle": "bestaetigt", "farbe": "#3a8fb7" },
+    { "id": "LAND",       "name": "Länderpaket",     "umfang": "EIGEN",     "beschreibung": "Varianten nach Emissionsrecht, Normen, Netzbetreiber oder Versicherer (Elektrofilter, SNCR bestätigt)", "quelle": "bestaetigt", "farbe": "#d08c2b" },
     { "id": "BRENNSTOFF", "name": "Brennstoffpaket", "umfang": "EIGEN",     "beschreibung": "Fördereinrichtungen je Brennstoff (Pellets, Hackschnitzel, Rinde, Restholz): Eigenleistung, Varianten je Brennstoff und Silogeometrie", "quelle": "bestaetigt", "farbe": "#5a9a3c" },
-    { "id": "BAUSEITIG",  "name": "Bauseitig",       "umfang": "BAUSEITIG", "beschreibung": "Gebäude, Silo, Netzanschluss, Kamin: Leistung des Kunden, projektindividuell", "quelle": "bestaetigt", "farbe": "#9a9a9a" }
+    { "id": "BAUSEITIG",  "name": "Bauseitig",       "umfang": "BAUSEITIG", "beschreibung": "Gebäude, Silo, Netzanschluss, Kamin, Wärmespeicher: Leistung des Kunden, projektindividuell", "quelle": "bestaetigt", "farbe": "#9a9a9a" }
   ],
   "brennstoffpakete": {
-    "_hinweis": "Brennstoffe gemäss Schmid UTSR visio. Welche Fördertechnik je Brennstoff zum Standard wird, ist offen (Annahme zur Zuordnung siehe 'foerdertechnik').",
+    "_hinweis": "Brennstoffe gemäss Schmid UTSR visio. Eine Standard-Fördertechnik je Brennstoff wird bewusst nicht festgelegt (Entscheid 18.12.2026). 'moegliche_foerdertechnik' nennt die Varianten im Baukasten; welche ein Projekt nutzt, wird je Projekt gewählt.",
+    "standard_festgelegt": false,
     "pakete": [
-      { "id": "BS_HS",  "name": "Hackschnitzel", "wassergehalt": "M10 bis M50", "foerdertechnik": ["A1", "A2"], "quelle": "annahme" },
-      { "id": "BS_PE",  "name": "Pellets",       "wassergehalt": "M10",         "foerdertechnik": ["A4", "A2"], "quelle": "annahme" },
-      { "id": "BS_RI",  "name": "Rinde",         "wassergehalt": null,          "foerdertechnik": ["A1", "A2"], "quelle": "annahme" },
-      { "id": "BS_RH",  "name": "Restholz",      "wassergehalt": null,          "foerdertechnik": ["A1", "A2"], "quelle": "annahme" }
+      { "id": "BS_HS",  "name": "Hackschnitzel", "wassergehalt": "M10 bis M50", "moegliche_foerdertechnik": ["A1", "A2", "A3"] },
+      { "id": "BS_PE",  "name": "Pellets",       "wassergehalt": "M10",         "moegliche_foerdertechnik": ["A4", "A1", "A2", "A3"] },
+      { "id": "BS_RI",  "name": "Rinde",         "wassergehalt": null,          "moegliche_foerdertechnik": ["A1", "A2", "A3"] },
+      { "id": "BS_RH",  "name": "Restholz",      "wassergehalt": null,          "moegliche_foerdertechnik": ["A1", "A2", "A3"] }
     ]
   },
   "leistungsstufen": {
