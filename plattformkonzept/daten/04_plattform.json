@@ -1,18 +1,42 @@
 {
-  "_beschreibung": "Plattformkonzept. Arbeitshypothese aus dem Dokument: fester Kern (Kessel, Hydraulik, Schaltschrank, Steuerung) + wenige Leistungsstufen + Länderpakete; individuell bleiben Gebäude, Silo, Netzanschluss und Kamin. Jede Komponente in 05_komponenten.json trägt eine dieser Rollen.",
-  "rollen": [
-    { "id": "KERN",       "name": "Fester Kern",     "beschreibung": "Unverändert über Projekte und Leistungsstufen, im Werk gefertigt und geprüft", "farbe": "#1f5f8b" },
-    { "id": "STUFE",      "name": "Leistungsstufe",  "beschreibung": "Skaliert mit der Baugrösse, je Stufe standardisiert", "farbe": "#3a8fb7" },
-    { "id": "LAND",       "name": "Länderpaket",     "beschreibung": "Varianten nach Emissionsrecht, Normen, Netzbetreiber oder Versicherer", "farbe": "#d08c2b" },
-    { "id": "INDIVIDUELL","name": "Individuell",     "beschreibung": "Projektspezifisch, bleibt auf der Baustelle bzw. bauseitig", "farbe": "#9a9a9a" }
+  "_beschreibung": "Plattformkonzept. Fester Kern (Kessel, Hydraulik, Schaltschrank, Steuerung) + Leistungsstufen + Länderpakete + Brennstoffpakete. Gebäude, Silo, Netzanschluss und Kamin sind bauseitig (Leistung des Kunden, bestätigt 18.12.2026). Fördereinrichtungen für Pellets, Hackschnitzel usw. sind Eigenleistung (bestätigt 18.12.2026). Jede Komponente in 05_komponenten.json trägt eine Rolle und einen Leistungsumfang.",
+  "leistungsumfang": [
+    { "id": "EIGEN",     "name": "Eigenleistung",  "beschreibung": "Von uns geliefert: Eigenfertigung Werk Polen und/oder Zukauf, Montage und Inbetriebsetzung" },
+    { "id": "BAUSEITIG", "name": "Bauseitig",      "beschreibung": "Vom Kunden bzw. seinen Unternehmern erbracht; für uns nur Schnittstelle (Masse, Termine, Anschlüsse)" }
   ],
+  "rollen": [
+    { "id": "KERN",       "name": "Fester Kern",     "umfang": "EIGEN",     "beschreibung": "Unverändert über Projekte und Leistungsstufen, im Werk gefertigt und geprüft", "quelle": "dokument", "farbe": "#1f5f8b" },
+    { "id": "STUFE",      "name": "Leistungsstufe",  "umfang": "EIGEN",     "beschreibung": "Skaliert mit der Baugrösse, je Stufe standardisiert", "quelle": "annahme", "farbe": "#3a8fb7" },
+    { "id": "LAND",       "name": "Länderpaket",     "umfang": "EIGEN",     "beschreibung": "Varianten nach Emissionsrecht, Normen, Netzbetreiber oder Versicherer", "quelle": "annahme", "farbe": "#d08c2b" },
+    { "id": "BRENNSTOFF", "name": "Brennstoffpaket", "umfang": "EIGEN",     "beschreibung": "Fördereinrichtungen je Brennstoff (Pellets, Hackschnitzel, Rinde, Restholz): Eigenleistung, Varianten je Brennstoff und Silogeometrie", "quelle": "bestaetigt", "farbe": "#5a9a3c" },
+    { "id": "BAUSEITIG",  "name": "Bauseitig",       "umfang": "BAUSEITIG", "beschreibung": "Gebäude, Silo, Netzanschluss, Kamin: Leistung des Kunden, projektindividuell", "quelle": "bestaetigt", "farbe": "#9a9a9a" }
+  ],
+  "brennstoffpakete": {
+    "_hinweis": "Brennstoffe gemäss Schmid UTSR visio. Welche Fördertechnik je Brennstoff zum Standard wird, ist offen (Annahme zur Zuordnung siehe 'foerdertechnik').",
+    "pakete": [
+      { "id": "BS_HS",  "name": "Hackschnitzel", "wassergehalt": "M10 bis M50", "foerdertechnik": ["A1", "A2"], "quelle": "annahme" },
+      { "id": "BS_PE",  "name": "Pellets",       "wassergehalt": "M10",         "foerdertechnik": ["A4", "A2"], "quelle": "annahme" },
+      { "id": "BS_RI",  "name": "Rinde",         "wassergehalt": null,          "foerdertechnik": ["A1", "A2"], "quelle": "annahme" },
+      { "id": "BS_RH",  "name": "Restholz",      "wassergehalt": null,          "foerdertechnik": ["A1", "A2"], "quelle": "annahme" }
+    ]
+  },
   "leistungsstufen": {
-    "_hinweis": "Vorschlag: Leistungstypen derselben Baugrösse (gleiche Abmessungen in 09_referenz_schmid.json) bilden eine Leistungsstufe. Referenzanlage liegt in LS6.",
+    "status": "offen",
+    "_hinweis": "Der Leistungsbereich der Plattform ist noch nicht entschieden (Stand 18.12.2026). Kandidaten = UTSR-Baugrössen, deren Typen gleiche Abmessungen haben (09_referenz_schmid.json). 'im_umfang' wird gesetzt, sobald entschieden; die Applikation soll den Bereich als Parameter wählbar machen.",
     "stufen": [
-      { "id": "LS4", "name": "Baugrösse 1200",      "typen_kw": [1200],       "referenz_baureihe": "UTSR" },
-      { "id": "LS5", "name": "Baugrösse 1600",      "typen_kw": [1600],       "referenz_baureihe": "UTSR" },
-      { "id": "LS6", "name": "Baugrösse 2000/2400", "typen_kw": [2000, 2400], "referenz_baureihe": "UTSR", "referenzanlage": true },
-      { "id": "LS7", "name": "Baugrösse 3200/3800", "typen_kw": [3200, 3800], "referenz_baureihe": "UTSR" }
+      { "id": "LS1",  "name": "Baugrösse 300/360",       "typen_kw": [300, 360],        "im_umfang": null },
+      { "id": "LS2",  "name": "Baugrösse 450/500/550",   "typen_kw": [450, 500, 550],   "im_umfang": null },
+      { "id": "LS3",  "name": "Baugrösse 700/900",       "typen_kw": [700, 900],        "im_umfang": null },
+      { "id": "LS4",  "name": "Baugrösse 1200",          "typen_kw": [1200],            "im_umfang": null },
+      { "id": "LS5",  "name": "Baugrösse 1600",          "typen_kw": [1600],            "im_umfang": null },
+      { "id": "LS6",  "name": "Baugrösse 2000/2400",     "typen_kw": [2000, 2400],      "im_umfang": null, "referenzanlage": true },
+      { "id": "LS7",  "name": "Baugrösse 3200/3800",     "typen_kw": [3200, 3800],      "im_umfang": null },
+      { "id": "LS8",  "name": "Baugrösse 4200/4600",     "typen_kw": [4200, 4600],      "im_umfang": null },
+      { "id": "LS9",  "name": "Baugrösse 5000",          "typen_kw": [5000],            "im_umfang": null },
+      { "id": "LS10", "name": "Baugrösse 5500/6000",     "typen_kw": [5500, 6000],      "im_umfang": null },
+      { "id": "LS11", "name": "Baugrösse 6500",          "typen_kw": [6500],            "im_umfang": null },
+      { "id": "LS12", "name": "Baugrösse 7000",          "typen_kw": [7000],            "im_umfang": null },
+      { "id": "LS13", "name": "Baugrösse 8000",          "typen_kw": [8000],            "im_umfang": null }
     ]
   },
   "laenderpakete": [

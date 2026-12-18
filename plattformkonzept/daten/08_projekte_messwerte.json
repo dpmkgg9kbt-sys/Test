@@ -3,10 +3,10 @@
   "status_werte": ["gemessen", "geschaetzt", "offen"],
   "personal_werte": ["eigen", "sub", null],
   "projekte": [
-    { "id": "P01", "name": "Referenzanlage Besichtigung", "rolle": "referenz", "leistung_mw": 2.0, "leistungsstufe": "LS6", "land": null, "baureihe": "UTSR", "typ_kw": 2000, "datum_besichtigung": null, "auftragswert": null, "datum_design_freeze": null, "datum_abnahme": null, "wartungsvertrag": null },
-    { "id": "P02", "name": "Vergleichsprojekt 2", "rolle": "pruefung", "leistung_mw": null, "leistungsstufe": null, "land": null, "baureihe": null, "typ_kw": null, "datum_besichtigung": null, "auftragswert": null, "datum_design_freeze": null, "datum_abnahme": null, "wartungsvertrag": null },
-    { "id": "P03", "name": "Vergleichsprojekt 3", "rolle": "pruefung", "leistung_mw": null, "leistungsstufe": null, "land": null, "baureihe": null, "typ_kw": null, "datum_besichtigung": null, "auftragswert": null, "datum_design_freeze": null, "datum_abnahme": null, "wartungsvertrag": null },
-    { "id": "P04", "name": "Vergleichsprojekt 4", "rolle": "pruefung", "leistung_mw": null, "leistungsstufe": null, "land": null, "baureihe": null, "typ_kw": null, "datum_besichtigung": null, "auftragswert": null, "datum_design_freeze": null, "datum_abnahme": null, "wartungsvertrag": null }
+    { "id": "P01", "name": "Referenzanlage Besichtigung", "rolle": "referenz", "leistung_mw": 2.0, "leistungsstufe": "LS6", "land": null, "brennstoff": null, "baureihe": "UTSR", "typ_kw": 2000, "datum_besichtigung": null, "auftragswert": null, "datum_design_freeze": null, "datum_abnahme": null, "wartungsvertrag": null },
+    { "id": "P02", "name": "Vergleichsprojekt 2", "rolle": "pruefung", "leistung_mw": null, "leistungsstufe": null, "land": null, "brennstoff": null, "baureihe": null, "typ_kw": null, "datum_besichtigung": null, "auftragswert": null, "datum_design_freeze": null, "datum_abnahme": null, "wartungsvertrag": null },
+    { "id": "P03", "name": "Vergleichsprojekt 3", "rolle": "pruefung", "leistung_mw": null, "leistungsstufe": null, "land": null, "brennstoff": null, "baureihe": null, "typ_kw": null, "datum_besichtigung": null, "auftragswert": null, "datum_design_freeze": null, "datum_abnahme": null, "wartungsvertrag": null },
+    { "id": "P04", "name": "Vergleichsprojekt 4", "rolle": "pruefung", "leistung_mw": null, "leistungsstufe": null, "land": null, "brennstoff": null, "baureihe": null, "typ_kw": null, "datum_besichtigung": null, "auftragswert": null, "datum_design_freeze": null, "datum_abnahme": null, "wartungsvertrag": null }
   ],
   "szenarien": [
     { "id": "IST",  "name": "Ist-Zustand (Baseline)", "beschreibung": "Messwerte aus den Projekten" },

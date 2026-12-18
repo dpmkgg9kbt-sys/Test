@@ -1,11 +1,11 @@
 {
-  "_beschreibung": "Vier Hebel bestimmen das Mehr-Ergebnis (Werttreiberbaum). Das Diagramm liegt im Quelldokument nur als Titel vor; die Hebel sind aus Einleitung und KPI-Tabelle abgeleitet (quelle: annahme). Finanzgrössen kommen aus dem Controlling, nicht aus der Besichtigung.",
+  "_beschreibung": "Vier Hebel bestimmen das Mehr-Ergebnis (Werttreiberbaum). Das Diagramm liegt im Quelldokument nur als Titel vor; die Hebel wurden aus Einleitung und KPI-Tabelle abgeleitet und am 18.12.2026 fachlich bestätigt (quelle: bestaetigt). Finanzgrössen kommen aus dem Controlling, nicht aus der Besichtigung.",
   "ergebnisziel": { "id": "EBIT", "name": "Projekt-EBIT je Anlage und Jahr" },
   "hebel": [
-    { "id": "H1", "name": "Baustellenstunden ins Werk verlagern", "wirkung": "Kosten je Anlage sinken (Werkstunde günstiger und planbarer als Baustellenstunde)", "kpi": ["K1", "K2"], "quelle": "annahme" },
-    { "id": "H2", "name": "Änderungen und Nacharbeit senken",      "wirkung": "Weniger ungeplante Kosten durch Standard-Schnittstellen und Design-Freeze", "kpi": ["K4"], "quelle": "annahme" },
-    { "id": "H3", "name": "Durchlaufzeit und Wartetage verkürzen", "wirkung": "Mehr Projekte pro Jahr mit gleicher Projektleitungs-Kapazität", "kpi": ["K3"], "quelle": "annahme" },
-    { "id": "H4", "name": "Serviceertrag ausbauen",                "wirkung": "Wiederkehrender Ertrag aus Wartungsverträgen", "kpi": ["K5"], "quelle": "annahme" }
+    { "id": "H1", "name": "Baustellenstunden ins Werk verlagern", "wirkung": "Kosten je Anlage sinken (Werkstunde günstiger und planbarer als Baustellenstunde)", "kpi": ["K1", "K2"], "quelle": "bestaetigt" },
+    { "id": "H2", "name": "Änderungen und Nacharbeit senken",      "wirkung": "Weniger ungeplante Kosten durch Standard-Schnittstellen und Design-Freeze", "kpi": ["K4"], "quelle": "bestaetigt" },
+    { "id": "H3", "name": "Durchlaufzeit und Wartetage verkürzen", "wirkung": "Mehr Projekte pro Jahr mit gleicher Projektleitungs-Kapazität", "kpi": ["K3"], "quelle": "bestaetigt" },
+    { "id": "H4", "name": "Serviceertrag ausbauen",                "wirkung": "Wiederkehrender Ertrag aus Wartungsverträgen", "kpi": ["K5"], "quelle": "bestaetigt" }
   ],
   "controlling_parameter": [
     { "id": "P_PROJEKTE",   "name": "Projekte pro Jahr",  "einheit": "Anzahl", "quelle": "controlling", "wert": null },

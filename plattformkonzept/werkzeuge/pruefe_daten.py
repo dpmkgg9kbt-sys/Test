@@ -27,6 +27,9 @@ def main():
     rollen = {r["id"] for r in plattform["rollen"]}
     laender = {l["id"] for l in plattform["laenderpakete"]}
     lstufen = {s["id"] for s in plattform["leistungsstufen"]["stufen"]}
+    umfaenge = {u["id"] for u in plattform["leistungsumfang"]}
+    rolle_umfang = {r["id"]: r["umfang"] for r in plattform["rollen"]}
+    brennstoffe = {b["id"]: b for b in plattform["brennstoffpakete"]["pakete"]}
     komp_d = lade("05_komponenten.json")
     gruppen = {g["id"] for g in komp_d["gruppen"]}
     komponenten = {k["id"]: k for k in komp_d["komponenten"]}
@@ -52,8 +55,15 @@ def main():
         pruefe(k["gruppe"] in gruppen, f"{k['id']}: Gruppe {k['gruppe']} unbekannt")
         pruefe(k["rolle"] in rollen, f"{k['id']}: Rolle {k['rolle']} unbekannt")
         pruefe(k["modul"] is None or k["modul"] in module, f"{k['id']}: Modul {k['modul']} unbekannt")
+        pruefe(k.get("umfang") in umfaenge, f"{k['id']}: Leistungsumfang {k.get('umfang')} unbekannt")
+        pruefe(rolle_umfang.get(k["rolle"]) == k.get("umfang"), f"{k['id']}: Umfang passt nicht zur Rolle {k['rolle']}")
+        for b in k.get("brennstoffe", []):
+            pruefe(b in brennstoffe, f"{k['id']}: Brennstoff {b} unbekannt")
         for schluessel in k["soll"]:
             pruefe(schluessel.split("_")[0] in stufen, f"{k['id']}: Stufe in '{schluessel}' unbekannt")
+    for b in brennstoffe.values():
+        for k in b["foerdertechnik"]:
+            pruefe(k in komponenten, f"Brennstoffpaket {b['id']}: Komponente {k} unbekannt")
     for f in fragen.values():
         pruefe(f["komponente"] is None or f["komponente"] in komponenten, f"{f['id']}: Komponente {f['komponente']} unbekannt")
         pruefe(f["stufe"] in stufen, f"{f['id']}: Stufe {f['stufe']} unbekannt")
@@ -66,6 +76,7 @@ def main():
     for p in mw["projekte"]:
         pruefe(p["leistungsstufe"] is None or p["leistungsstufe"] in lstufen, f"{p['id']}: Leistungsstufe unbekannt")
         pruefe(p["land"] is None or p["land"] in laender, f"{p['id']}: Land unbekannt")
+        pruefe(p.get("brennstoff") is None or p["brennstoff"] in brennstoffe, f"{p['id']}: Brennstoff unbekannt")
     for i, z in enumerate(mw["messwerte"]):
         ort = f"Messwert {i + 1}"
         pruefe(z["projekt"] in projekte, f"{ort}: Projekt {z['projekt']} unbekannt")
@@ -85,6 +96,7 @@ def main():
 
     print(f"Komponenten: {len(komponenten)}  Fragen: {len(fragen)} (★ {sum(f['stern'] for f in fragen.values())})  Messwerte: {len(mw['messwerte'])}")
     print("Komponenten je Plattformrolle:", dict(Counter(k["rolle"] for k in komponenten.values())))
+    print("Komponenten je Leistungsumfang:", dict(Counter(k["umfang"] for k in komponenten.values())))
     print("Komponenten je Modul:", dict(Counter(k["modul"] or "ohne" for k in komponenten.values())))
     print("Fragen je Ist-Stufe:", dict(sorted(Counter(f["stufe"] for f in fragen.values()).items())))
 
@@ -92,12 +104,12 @@ def main():
         ziel = Path(sys.argv[sys.argv.index("--matrix") + 1])
         with open(ziel, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, delimiter=";")
-            w.writerow(["komponente", "name", "gruppe", "modul", "rolle", "stufe", "art", "taetigkeit"])
+            w.writerow(["komponente", "name", "gruppe", "modul", "umfang", "rolle", "stufe", "art", "taetigkeit"])
             for k in komponenten.values():
                 for schluessel, text in k["soll"].items():
                     if text:
                         stufe, art = schluessel.split("_", 1)
-                        w.writerow([k["id"], k["name"], k["gruppe"], k["modul"] or "", k["rolle"], stufe, art, text])
+                        w.writerow([k["id"], k["name"], k["gruppe"], k["modul"] or "", k["umfang"], k["rolle"], stufe, art, text])
         print(f"Matrix geschrieben: {ziel}")
 
     if fehler:

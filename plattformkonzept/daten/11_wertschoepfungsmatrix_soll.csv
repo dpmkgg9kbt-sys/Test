@@ -1,98 +1,101 @@
-komponente;name;gruppe;modul;rolle;stufe;art;taetigkeit
-A1;Schubboden mit Schubstangen;A;M6;INDIVIDUELL;S3;eigen;Stangen, Mitnehmer, Rahmen
-A1;Schubboden mit Schubstangen;A;M6;INDIVIDUELL;S3;einkauf;Hydraulikzylinder, Aggregat
-A1;Schubboden mit Schubstangen;A;M6;INDIVIDUELL;S4;werk;Aggregat verrohrt und geprüft
-A1;Schubboden mit Schubstangen;A;M6;INDIVIDUELL;S5;baustelle;In Siloboden einbauen, verankern, anschliessen
-A2;Förderschnecke oder Kettenförderer;A;M6;STUFE;S3;eigen;Trog, Gehäuse, Deckel
-A2;Förderschnecke oder Kettenförderer;A;M6;STUFE;S3;einkauf;Schneckenwendel, Kette, Getriebemotor
-A2;Förderschnecke oder Kettenförderer;A;M6;STUFE;S4;werk;Komplett montiert, Probelauf
-A2;Förderschnecke oder Kettenförderer;A;M6;STUFE;S5;baustelle;Flanschen, ausrichten
-A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;STUFE;S3;eigen;Gehäuse, Stokerkanal
-A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;STUFE;S3;einkauf;Zylinder, Brandschutzschieber, Sensoren
-A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;STUFE;S4;werk;An Brennkammer angepasst, Funktionstest
-A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;STUFE;S5;baustelle;Koppeln an Förderer
-B1;Luftgekühlter Vorschubrost;B;M1;STUFE;S3;eigen;Rostrahmen, Luftzonen
-B1;Luftgekühlter Vorschubrost;B;M1;STUFE;S3;einkauf;Roststäbe (Guss), Antrieb
-B1;Luftgekühlter Vorschubrost;B;M1;STUFE;S4;werk;Eingebaut, Hubtest
-B1;Luftgekühlter Vorschubrost;B;M1;STUFE;S5;baustelle;Nur Kontrolle
-B2;Brennkammer (3 Zonen);B;M1;STUFE;S3;eigen;Stahlgehäuse, Türen
-B2;Brennkammer (3 Zonen);B;M1;STUFE;S3;einkauf;Dichtungen, Temperaturfühler
-B2;Brennkammer (3 Zonen);B;M1;STUFE;S4;werk;Mit Rost zum Feuerungsmodul
-B2;Brennkammer (3 Zonen);B;M1;STUFE;S5;baustelle;Modul setzen
-B3;Ausmauerung, fest verbunden;B;M1;STUFE;S3;eigen;Fest verbundene Ausmauerung
-B3;Ausmauerung, fest verbunden;B;M1;STUFE;S3;einkauf;Feuerfeststeine, Beton, Isolierung
-B3;Ausmauerung, fest verbunden;B;M1;STUFE;S4;werk;Fest verbundene Teile inkl. Trocknung
-B4;Ausmauerung, Elemente und Strahlungsgewölbe;B;M1;STUFE;S3;einkauf;Feuerfeststeine, Beton
-B4;Ausmauerung, Elemente und Strahlungsgewölbe;B;M1;STUFE;S5;baustelle;Elemente einsetzen, Fugen
-B4;Ausmauerung, Elemente und Strahlungsgewölbe;B;M1;STUFE;S6;ibn;Aufheizprogramm
-B5;Primär-, Sekundärluft, Zündung;B;M1;STUFE;S3;eigen;Luftkanäle
-B5;Primär-, Sekundärluft, Zündung;B;M1;STUFE;S3;einkauf;Gebläse, Klappen, Stellmotoren, Zündgebläse
-B5;Primär-, Sekundärluft, Zündung;B;M1;STUFE;S4;werk;Montiert und verkabelt
-B5;Primär-, Sekundärluft, Zündung;B;M1;STUFE;S5;baustelle;Ansaugkanal anschliessen
-C1;3-Zug-Wärmetauscher (Druckkörper);C;M2;KERN;S3;eigen;Mantel, Rohrböden, Schweissen
-C1;3-Zug-Wärmetauscher (Druckkörper);C;M2;KERN;S3;einkauf;Kesselrohre, Bleche, Prüfstelle
-C1;3-Zug-Wärmetauscher (Druckkörper);C;M2;KERN;S4;werk;Druckprobe, Isolierung
-C1;3-Zug-Wärmetauscher (Druckkörper);C;M2;KERN;S5;baustelle;Auf Feuerung aufsetzen
-C2;Pneumatische Rohrreinigung;C;M2;KERN;S3;eigen;Halterungen, Tür
-C2;Pneumatische Rohrreinigung;C;M2;KERN;S3;einkauf;Ventile, Druckluftbehälter, Kompressor
-C2;Pneumatische Rohrreinigung;C;M2;KERN;S4;werk;Komplett montiert
-C2;Pneumatische Rohrreinigung;C;M2;KERN;S5;baustelle;Druckluft anschliessen
-C3;Verkleidung, Isolierung, Druckentlastungsklappe;C;M2;KERN;S3;eigen;Bleche
-C3;Verkleidung, Isolierung, Druckentlastungsklappe;C;M2;KERN;S3;einkauf;Klappe, Dämmstoff
-C3;Verkleidung, Isolierung, Druckentlastungsklappe;C;M2;KERN;S4;werk;Weitgehend montiert
-C3;Verkleidung, Isolierung, Druckentlastungsklappe;C;M2;KERN;S5;baustelle;Stossbleche
-C4;Unterrost- und Rostentaschung;C;M1;STUFE;S3;eigen;Schubsystem, Schneckentrog
-C4;Unterrost- und Rostentaschung;C;M1;STUFE;S3;einkauf;Antriebe, Aschecontainer
-C4;Unterrost- und Rostentaschung;C;M1;STUFE;S4;werk;Montiert, Probelauf
-C4;Unterrost- und Rostentaschung;C;M1;STUFE;S5;baustelle;Fördererstrecke und Container stellen
-D1;Multizyklon;D;M3;STUFE;S3;eigen;Gehäuse, Trichter
-D1;Multizyklon;D;M3;STUFE;S3;einkauf;Zyklonrohre, Ascheschleuse
-D1;Multizyklon;D;M3;STUFE;S4;werk;Komplett
-D1;Multizyklon;D;M3;STUFE;S5;baustelle;Setzen, flanschen
-D2;Elektrofilter;D;M3;LAND;S3;eigen;Unterbau, Kanäle
-D2;Elektrofilter;D;M3;LAND;S3;einkauf;Filter als Paket
-D2;Elektrofilter;D;M3;LAND;S4;werk;Beim Lieferanten vorgeprüft
-D2;Elektrofilter;D;M3;LAND;S5;baustelle;Aufstellen, Hochspannung, Isolierung
-D3;Rauchgasventilator, Rezirkulation;D;M3;STUFE;S3;eigen;Kanäle, Konsolen
-D3;Rauchgasventilator, Rezirkulation;D;M3;STUFE;S3;einkauf;Ventilator, Klappen, Frequenzumrichter
-D3;Rauchgasventilator, Rezirkulation;D;M3;STUFE;S4;werk;Auf Skid
-D3;Rauchgasventilator, Rezirkulation;D;M3;STUFE;S5;baustelle;Kanäle verbinden
-D4;Rauchgaskanäle;D;M3;STUFE;S3;eigen;Kanäle vorgefertigt
-D4;Rauchgaskanäle;D;M3;STUFE;S4;werk;Mit Modul M3
-D4;Rauchgaskanäle;D;M3;STUFE;S5;baustelle;Flanschen
-D5;SNCR-Entstickung (Option);D;M3;LAND;S3;eigen;Halterungen
-D5;SNCR-Entstickung (Option);D;M3;LAND;S3;einkauf;Dosiereinheit, Düsen, Harnstofftank
-D5;SNCR-Entstickung (Option);D;M3;LAND;S4;werk;Dosierschrank vormontiert
-D5;SNCR-Entstickung (Option);D;M3;LAND;S5;baustelle;Leitungen, Tank
-D6;Kamin;D;;INDIVIDUELL;S3;einkauf;Kaminanlage
-D6;Kamin;D;;INDIVIDUELL;S5;baustelle;Fundament, Kran, Montage
-E1;Hydraulikgruppe mit Rücklaufhochhaltung;E;M4;KERN;S3;eigen;Rohrspools, Gestell
-E1;Hydraulikgruppe mit Rücklaufhochhaltung;E;M4;KERN;S3;einkauf;Pumpen, Ventile, Wärmezähler
-E1;Hydraulikgruppe mit Rücklaufhochhaltung;E;M4;KERN;S4;werk;Skid verrohrt, gedämmt, abgedrückt
-E1;Hydraulikgruppe mit Rücklaufhochhaltung;E;M4;KERN;S5;baustelle;Vor- und Rücklauf anschliessen
-E2;Sicherheitstechnik und Druckhaltung;E;M4;KERN;S3;eigen;Verrohrung
-E2;Sicherheitstechnik und Druckhaltung;E;M4;KERN;S3;einkauf;Sicherheitsventile, Expansionsanlage, Löscheinrichtung
-E2;Sicherheitstechnik und Druckhaltung;E;M4;KERN;S4;werk;Auf Skid
-E2;Sicherheitstechnik und Druckhaltung;E;M4;KERN;S5;baustelle;Wasser und Abfluss anschliessen
-E3;Wärmespeicher;E;;INDIVIDUELL;S3;eigen;Behälter, falls transportierbar
-E3;Wärmespeicher;E;;INDIVIDUELL;S3;einkauf;Dämmung, Fühler
-E3;Wärmespeicher;E;;INDIVIDUELL;S4;werk;Druckprobe
-E3;Wärmespeicher;E;;INDIVIDUELL;S5;baustelle;Einbringen, verrohren
-E4;Schaltschrank und Steuerung;E;M5;KERN;S3;einkauf;"Schaltschrank komplett mit SPS und Bedienpanel; Umrichter, Sensoren"
-E4;Schaltschrank und Steuerung;E;M5;KERN;S4;werk;I/O-Test mit den Modulen
-E4;Schaltschrank und Steuerung;E;M5;KERN;S5;baustelle;Einspeisung, Steckverbindungen
-E5;Kabel und Kabelwege;E;M5;KERN;S3;einkauf;Steckfertige Kabelsätze
-E5;Kabel und Kabelwege;E;M5;KERN;S4;werk;Kabelsätze konfektioniert
-E5;Kabel und Kabelwege;E;M5;KERN;S5;baustelle;Kabelwege, Stecken
-E6;Software und Leittechnik;E;M5;KERN;S3;eigen;offen
-E6;Software und Leittechnik;E;M5;KERN;S3;einkauf;offen
-E6;Software und Leittechnik;E;M5;KERN;S4;werk;Simulation der Steuerung
-E6;Software und Leittechnik;E;M5;KERN;S6;ibn;Parametrierung, Optimierung
-F1;Gebäude, Fundament, Silo;F;;INDIVIDUELL;S3;eigen;Bühnen, Tragrahmen
-F1;Gebäude, Fundament, Silo;F;;INDIVIDUELL;S3;einkauf;Lüftung, Türen
-F1;Gebäude, Fundament, Silo;F;;INDIVIDUELL;S4;werk;Module auf Tragrahmen
-F1;Gebäude, Fundament, Silo;F;;INDIVIDUELL;S5;baustelle;Fundament, Einbringen, Setzen
-F2;Einbringöffnung und Kran;F;;INDIVIDUELL;S5;baustelle;Einbringöffnung, Kran
-F3;Durchbrüche und Bühnen;F;;INDIVIDUELL;S3;eigen;Bühnen
-F3;Durchbrüche und Bühnen;F;;INDIVIDUELL;S5;baustelle;Durchbrüche
-F4;Netzanschluss;F;;INDIVIDUELL;S5;baustelle;Anschluss Fernwärmenetz
+komponente;name;gruppe;modul;umfang;rolle;stufe;art;taetigkeit
+A1;Schubboden mit Schubstangen;A;M6;EIGEN;BRENNSTOFF;S3;eigen;Stangen, Mitnehmer, Rahmen
+A1;Schubboden mit Schubstangen;A;M6;EIGEN;BRENNSTOFF;S3;einkauf;Hydraulikzylinder, Aggregat
+A1;Schubboden mit Schubstangen;A;M6;EIGEN;BRENNSTOFF;S4;werk;Aggregat verrohrt und geprüft
+A1;Schubboden mit Schubstangen;A;M6;EIGEN;BRENNSTOFF;S5;baustelle;In Siloboden einbauen, verankern, anschliessen
+A2;Förderschnecke oder Kettenförderer;A;M6;EIGEN;BRENNSTOFF;S3;eigen;Trog, Gehäuse, Deckel
+A2;Förderschnecke oder Kettenförderer;A;M6;EIGEN;BRENNSTOFF;S3;einkauf;Schneckenwendel, Kette, Getriebemotor
+A2;Förderschnecke oder Kettenförderer;A;M6;EIGEN;BRENNSTOFF;S4;werk;Komplett montiert, Probelauf
+A2;Förderschnecke oder Kettenförderer;A;M6;EIGEN;BRENNSTOFF;S5;baustelle;Flanschen, ausrichten
+A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;BRENNSTOFF;S3;eigen;Gehäuse, Stokerkanal
+A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;BRENNSTOFF;S3;einkauf;Zylinder, Brandschutzschieber, Sensoren
+A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;BRENNSTOFF;S4;werk;An Brennkammer angepasst, Funktionstest
+A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;BRENNSTOFF;S5;baustelle;Koppeln an Förderer
+A4;Pellet-Raumaustragung (Rührwerk oder Saugsystem);A;M6;EIGEN;BRENNSTOFF;S3;eigen;Trog, Rahmen, Abdeckung
+A4;Pellet-Raumaustragung (Rührwerk oder Saugsystem);A;M6;EIGEN;BRENNSTOFF;S3;einkauf;Rührwerk oder Saugturbine, Getriebemotor, Sensoren
+A4;Pellet-Raumaustragung (Rührwerk oder Saugsystem);A;M6;EIGEN;BRENNSTOFF;S4;werk;Montiert, Probelauf
+A4;Pellet-Raumaustragung (Rührwerk oder Saugsystem);A;M6;EIGEN;BRENNSTOFF;S5;baustelle;In Silo einbauen, an Förderer koppeln
+B1;Luftgekühlter Vorschubrost;B;M1;EIGEN;STUFE;S3;eigen;Rostrahmen, Luftzonen
+B1;Luftgekühlter Vorschubrost;B;M1;EIGEN;STUFE;S3;einkauf;Roststäbe (Guss), Antrieb
+B1;Luftgekühlter Vorschubrost;B;M1;EIGEN;STUFE;S4;werk;Eingebaut, Hubtest
+B1;Luftgekühlter Vorschubrost;B;M1;EIGEN;STUFE;S5;baustelle;Nur Kontrolle
+B2;Brennkammer (3 Zonen);B;M1;EIGEN;STUFE;S3;eigen;Stahlgehäuse, Türen
+B2;Brennkammer (3 Zonen);B;M1;EIGEN;STUFE;S3;einkauf;Dichtungen, Temperaturfühler
+B2;Brennkammer (3 Zonen);B;M1;EIGEN;STUFE;S4;werk;Mit Rost zum Feuerungsmodul
+B2;Brennkammer (3 Zonen);B;M1;EIGEN;STUFE;S5;baustelle;Modul setzen
+B3;Ausmauerung, fest verbunden;B;M1;EIGEN;STUFE;S3;eigen;Fest verbundene Ausmauerung
+B3;Ausmauerung, fest verbunden;B;M1;EIGEN;STUFE;S3;einkauf;Feuerfeststeine, Beton, Isolierung
+B3;Ausmauerung, fest verbunden;B;M1;EIGEN;STUFE;S4;werk;Fest verbundene Teile inkl. Trocknung
+B4;Ausmauerung, Elemente und Strahlungsgewölbe;B;M1;EIGEN;STUFE;S3;einkauf;Feuerfeststeine, Beton
+B4;Ausmauerung, Elemente und Strahlungsgewölbe;B;M1;EIGEN;STUFE;S5;baustelle;Elemente einsetzen, Fugen
+B4;Ausmauerung, Elemente und Strahlungsgewölbe;B;M1;EIGEN;STUFE;S6;ibn;Aufheizprogramm
+B5;Primär-, Sekundärluft, Zündung;B;M1;EIGEN;STUFE;S3;eigen;Luftkanäle
+B5;Primär-, Sekundärluft, Zündung;B;M1;EIGEN;STUFE;S3;einkauf;Gebläse, Klappen, Stellmotoren, Zündgebläse
+B5;Primär-, Sekundärluft, Zündung;B;M1;EIGEN;STUFE;S4;werk;Montiert und verkabelt
+B5;Primär-, Sekundärluft, Zündung;B;M1;EIGEN;STUFE;S5;baustelle;Ansaugkanal anschliessen
+C1;3-Zug-Wärmetauscher (Druckkörper);C;M2;EIGEN;KERN;S3;eigen;Mantel, Rohrböden, Schweissen
+C1;3-Zug-Wärmetauscher (Druckkörper);C;M2;EIGEN;KERN;S3;einkauf;Kesselrohre, Bleche, Prüfstelle
+C1;3-Zug-Wärmetauscher (Druckkörper);C;M2;EIGEN;KERN;S4;werk;Druckprobe, Isolierung
+C1;3-Zug-Wärmetauscher (Druckkörper);C;M2;EIGEN;KERN;S5;baustelle;Auf Feuerung aufsetzen
+C2;Pneumatische Rohrreinigung;C;M2;EIGEN;KERN;S3;eigen;Halterungen, Tür
+C2;Pneumatische Rohrreinigung;C;M2;EIGEN;KERN;S3;einkauf;Ventile, Druckluftbehälter, Kompressor
+C2;Pneumatische Rohrreinigung;C;M2;EIGEN;KERN;S4;werk;Komplett montiert
+C2;Pneumatische Rohrreinigung;C;M2;EIGEN;KERN;S5;baustelle;Druckluft anschliessen
+C3;Verkleidung, Isolierung, Druckentlastungsklappe;C;M2;EIGEN;KERN;S3;eigen;Bleche
+C3;Verkleidung, Isolierung, Druckentlastungsklappe;C;M2;EIGEN;KERN;S3;einkauf;Klappe, Dämmstoff
+C3;Verkleidung, Isolierung, Druckentlastungsklappe;C;M2;EIGEN;KERN;S4;werk;Weitgehend montiert
+C3;Verkleidung, Isolierung, Druckentlastungsklappe;C;M2;EIGEN;KERN;S5;baustelle;Stossbleche
+C4;Unterrost- und Rostentaschung;C;M1;EIGEN;STUFE;S3;eigen;Schubsystem, Schneckentrog
+C4;Unterrost- und Rostentaschung;C;M1;EIGEN;STUFE;S3;einkauf;Antriebe, Aschecontainer
+C4;Unterrost- und Rostentaschung;C;M1;EIGEN;STUFE;S4;werk;Montiert, Probelauf
+C4;Unterrost- und Rostentaschung;C;M1;EIGEN;STUFE;S5;baustelle;Fördererstrecke und Container stellen
+D1;Multizyklon;D;M3;EIGEN;STUFE;S3;eigen;Gehäuse, Trichter
+D1;Multizyklon;D;M3;EIGEN;STUFE;S3;einkauf;Zyklonrohre, Ascheschleuse
+D1;Multizyklon;D;M3;EIGEN;STUFE;S4;werk;Komplett
+D1;Multizyklon;D;M3;EIGEN;STUFE;S5;baustelle;Setzen, flanschen
+D2;Elektrofilter;D;M3;EIGEN;LAND;S3;eigen;Unterbau, Kanäle
+D2;Elektrofilter;D;M3;EIGEN;LAND;S3;einkauf;Filter als Paket
+D2;Elektrofilter;D;M3;EIGEN;LAND;S4;werk;Beim Lieferanten vorgeprüft
+D2;Elektrofilter;D;M3;EIGEN;LAND;S5;baustelle;Aufstellen, Hochspannung, Isolierung
+D3;Rauchgasventilator, Rezirkulation;D;M3;EIGEN;STUFE;S3;eigen;Kanäle, Konsolen
+D3;Rauchgasventilator, Rezirkulation;D;M3;EIGEN;STUFE;S3;einkauf;Ventilator, Klappen, Frequenzumrichter
+D3;Rauchgasventilator, Rezirkulation;D;M3;EIGEN;STUFE;S4;werk;Auf Skid
+D3;Rauchgasventilator, Rezirkulation;D;M3;EIGEN;STUFE;S5;baustelle;Kanäle verbinden
+D4;Rauchgaskanäle;D;M3;EIGEN;STUFE;S3;eigen;Kanäle vorgefertigt
+D4;Rauchgaskanäle;D;M3;EIGEN;STUFE;S4;werk;Mit Modul M3
+D4;Rauchgaskanäle;D;M3;EIGEN;STUFE;S5;baustelle;Flanschen
+D5;SNCR-Entstickung (Option);D;M3;EIGEN;LAND;S3;eigen;Halterungen
+D5;SNCR-Entstickung (Option);D;M3;EIGEN;LAND;S3;einkauf;Dosiereinheit, Düsen, Harnstofftank
+D5;SNCR-Entstickung (Option);D;M3;EIGEN;LAND;S4;werk;Dosierschrank vormontiert
+D5;SNCR-Entstickung (Option);D;M3;EIGEN;LAND;S5;baustelle;Leitungen, Tank
+D6;Kamin;D;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Fundament, Kran, Montage; Schnittstelle Rauchgasanschluss"
+E1;Hydraulikgruppe mit Rücklaufhochhaltung;E;M4;EIGEN;KERN;S3;eigen;Rohrspools, Gestell
+E1;Hydraulikgruppe mit Rücklaufhochhaltung;E;M4;EIGEN;KERN;S3;einkauf;Pumpen, Ventile, Wärmezähler
+E1;Hydraulikgruppe mit Rücklaufhochhaltung;E;M4;EIGEN;KERN;S4;werk;Skid verrohrt, gedämmt, abgedrückt
+E1;Hydraulikgruppe mit Rücklaufhochhaltung;E;M4;EIGEN;KERN;S5;baustelle;Vor- und Rücklauf anschliessen
+E2;Sicherheitstechnik und Druckhaltung;E;M4;EIGEN;KERN;S3;eigen;Verrohrung
+E2;Sicherheitstechnik und Druckhaltung;E;M4;EIGEN;KERN;S3;einkauf;Sicherheitsventile, Expansionsanlage, Löscheinrichtung
+E2;Sicherheitstechnik und Druckhaltung;E;M4;EIGEN;KERN;S4;werk;Auf Skid
+E2;Sicherheitstechnik und Druckhaltung;E;M4;EIGEN;KERN;S5;baustelle;Wasser und Abfluss anschliessen
+E3;Wärmespeicher;E;;EIGEN;STUFE;S3;eigen;Behälter, falls transportierbar
+E3;Wärmespeicher;E;;EIGEN;STUFE;S3;einkauf;Dämmung, Fühler
+E3;Wärmespeicher;E;;EIGEN;STUFE;S4;werk;Druckprobe
+E3;Wärmespeicher;E;;EIGEN;STUFE;S5;baustelle;Einbringen, verrohren
+E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S3;einkauf;"Schaltschrank komplett mit SPS und Bedienpanel; Umrichter, Sensoren"
+E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S4;werk;I/O-Test mit den Modulen
+E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S5;baustelle;Einspeisung, Steckverbindungen
+E5;Kabel und Kabelwege;E;M5;EIGEN;KERN;S3;einkauf;Steckfertige Kabelsätze
+E5;Kabel und Kabelwege;E;M5;EIGEN;KERN;S4;werk;Kabelsätze konfektioniert
+E5;Kabel und Kabelwege;E;M5;EIGEN;KERN;S5;baustelle;Kabelwege, Stecken
+E6;Software und Leittechnik;E;M5;EIGEN;KERN;S3;eigen;offen
+E6;Software und Leittechnik;E;M5;EIGEN;KERN;S3;einkauf;offen
+E6;Software und Leittechnik;E;M5;EIGEN;KERN;S4;werk;Simulation der Steuerung
+E6;Software und Leittechnik;E;M5;EIGEN;KERN;S6;ibn;Parametrierung, Optimierung
+F1;Gebäude, Fundament, Silo;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Fundament, Gebäude, Silo; Schnittstelle Einbringung"
+F2;Einbringöffnung und Kran;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Einbringöffnung, Kran; Masse von uns"
+F3;Durchbrüche;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;Bauseitig: Durchbrüche nach unseren Massangaben
+F4;Netzanschluss;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Anschluss Fernwärmenetz; Schnittstelle Vor- und Rücklauf"
+F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;EIGEN;STUFE;S3;eigen;Bühnen, Tragrahmen
+F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;EIGEN;STUFE;S3;einkauf;Lüftung, Türen
+F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;EIGEN;STUFE;S4;werk;Module auf Tragrahmen
+F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;EIGEN;STUFE;S5;baustelle;Einbringen, Setzen

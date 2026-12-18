@@ -14,6 +14,9 @@
     { "id": "A_04", "block": "A", "komponente": "A3", "stern": false, "stufe": "S5", "hebel": ["H1"], "kpi": ["K1","K2"], "eigen_sub": true,
       "frage": "War die Einheit mit Brandschutzschieber und Sensoren im Werk verkabelt und getestet?",
       "messgroessen": [ { "id": "verdrahtung_stunden", "art": "stunden", "einheit": "h" } ] },
+    { "id": "A_05", "block": "A", "komponente": "A4", "stern": false, "stufe": "S5", "hebel": ["H1","H2"], "kpi": ["K2","K4"], "eigen_sub": true, "ergaenzt": "18.12.2026, Fördertechnik je Brennstoff",
+      "frage": "Für welchen Brennstoff ist die Fördertechnik ausgelegt, und welche Teile davon waren Sonderanfertigung für dieses Silo?",
+      "messgroessen": [ { "id": "brennstoff", "art": "text", "einheit": null }, { "id": "sonderteile", "art": "anzahl", "einheit": "Stk" }, { "id": "stunden", "art": "stunden", "einheit": "h" } ] },
 
     { "id": "B_01", "block": "B", "komponente": "B1", "stern": true,  "stufe": "S5", "hebel": ["H1"], "kpi": ["K1","K2"], "eigen_sub": true,
       "frage": "Kam der Rost montiert und hubgetestet an, oder wurden Roststäbe und Antrieb vor Ort eingebaut?",
