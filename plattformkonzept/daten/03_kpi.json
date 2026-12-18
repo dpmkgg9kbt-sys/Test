@@ -1,0 +1,10 @@
+{
+  "_beschreibung": "Fünf KPI als Treiber des Projekt-EBIT. 'formel' nennt die Messgrössen aus messwerte (Feld 'messgroesse' der Fragen).",
+  "kpi": [
+    { "id": "K1", "name": "Vorfertigungsgrad", "einheit": "%", "richtung": "hoch", "formel": "werkstunden / (werkstunden + baustellenstunden)", "baseline_bloecke": ["A","B","C","D","E"], "hebel": "H1" },
+    { "id": "K2", "name": "Baustellenstunden", "einheit": "h/MW", "richtung": "tief", "formel": "summe(stunden auf S5+S6) / installierte_leistung_mw", "baseline_bloecke": ["A","B","C","D","E","F"], "hebel": "H1" },
+    { "id": "K3", "name": "Durchlaufzeit", "einheit": "Wochen", "richtung": "tief", "formel": "datum_abnahme - datum_design_freeze", "baseline_bloecke": ["F","X"], "hebel": "H3" },
+    { "id": "K4", "name": "Änderungs- und Nacharbeitskosten", "einheit": "% Auftragswert", "richtung": "tief", "formel": "summe(nacharbeit_kosten + aenderung_kosten) / auftragswert", "baseline_bloecke": ["A","B","C","D","E","F","X"], "hebel": "H2" },
+    { "id": "K5", "name": "Serviceanteil", "einheit": "%", "richtung": "hoch", "formel": "anlagen_mit_wartungsvertrag / anlagen_total", "baseline_bloecke": ["X"], "hebel": "H4" }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "_beschreibung": "Referenzdaten Schmid Holzfeuerungen (ohne Wärmepumpen). Dienen zur Bildung der Leistungsstufen und zur Prüfung Modulgrösse gegen Einbringöffnung. Werte wurden automatisch aus Datenblättern ausgelesen und sind vor Verwendung am Original zu prüfen. Für rund 2 MW kommt als Einzelkessel nur die UTSR visio in Frage.",
+  "quellen": [
+    { "id": "UTSR_DB", "titel": "UTSR visio, Technisches Vertriebsdatenblatt", "url": "https://schmid-mawera.ch/app/uploads/2026/03/20260217-Technisches-Vertriebs-Datenblatt-UTSR-visio_DE.pdf" },
+    { "id": "UTSR_PROD", "titel": "Produktseite UTSR visio", "url": "https://schmid-mawera.ch/produkte/vorschubrostfeuerung-utsr-visio" },
+    { "id": "STUECK", "titel": "Stückholz", "url": "https://schmid-mawera.ch/app/uploads/2026/03/2023_Stueckholz_DE.pdf" },
+    { "id": "GROSS", "titel": "Broschüre Grossanlagen", "url": "https://schmid-mawera.ch/app/uploads/2026/03/Broschuere-Grossanlagen-Industrial-Systems.pdf" },
+    { "id": "DB_BEILAGE", "titel": "Beigelegte Datenblätter UTSD (Stand 18.02.2026), UTSK/UTSP", "url": null }
+  ],
+  "baureihen": [
+    { "id": "UTSD", "feuerung": "Unterschubfeuerung mit Drehrost", "brennstoff": "Hackgut, Pellets", "kw_min": 25, "kw_max": 260, "bauform": "Kompaktkessel, zusammengebaut oder geteilt", "fuer_2mw": false },
+    { "id": "UTSK", "feuerung": "Unterschubfeuerung", "brennstoff": "Hackschnitzel, Restholz (M10 bis 50)", "kw_min": 180, "kw_max": 900, "bauform": "3-Zug-Rauchrohrkessel", "fuer_2mw": false },
+    { "id": "UTSP", "feuerung": "Unterschubfeuerung", "brennstoff": "Pellets (M10)", "kw_min": 180, "kw_max": 900, "bauform": "3-Zug-Rauchrohrkessel", "fuer_2mw": false },
+    { "id": "UTSR", "feuerung": "Vorschubrost, luftgekühlt", "brennstoff": "Hackschnitzel, Pellets, Rinde, Restholz", "kw_min": 300, "kw_max": 8000, "kw_hinweis": "Produktseite nennt 180 kW, Datenblatt 300 kW", "bauform": "nicht angegeben", "fuer_2mw": true },
+    { "id": "STUECKHOLZ", "feuerung": "Holzvergaser, handbeschickt", "brennstoff": "Stückholz", "kw_min": 15, "kw_max": 80, "bauform": "Kompaktkessel", "fuer_2mw": false }
+  ],
+  "utsr_typen": {
+    "_hinweis": "Masse für 6 bar. Von 700 bis 2400 kW gelten Höhe und Gewicht für die LowNOx-Variante; DeNOx mit SNCR ist höher.",
+    "spalten": ["typ_kw", "kw_min", "laenge_mm", "breite_mm", "hoehe_mm", "gewicht_mit_wasser_kg", "wasserinhalt_l"],
+    "zeilen": [
+      [300, 60, 3597, 1250, 2700, 7100, 885],
+      [360, 72, 3597, 1250, 2700, 7100, 885],
+      [450, 90, 4247, 1440, 2950, 11100, 1315],
+      [500, 100, 4247, 1440, 2950, 11100, 1315],
+      [550, 110, 4247, 1440, 2950, 11100, 1315],
+      [700, 140, 4867, 1800, 3600, 17200, 2355],
+      [900, 180, 4867, 1800, 3600, 17200, 2355],
+      [1200, 240, 5187, 2000, 4150, 23700, 3426],
+      [1600, 320, 5787, 2000, 4200, 26900, 3815],
+      [2000, 400, 6427, 2320, 5070, 39700, 5590],
+      [2400, 480, 7027, 2320, 5070, 45000, 6480],
+      [3200, 640, 8374, 2800, 7450, 84700, 16045],
+      [3800, 760, 8374, 2800, 7450, 86400, 17005],
+      [4200, 840, 8384, 2800, 7955, 102200, 17635],
+      [4600, 840, 8384, 2800, 7955, 102200, 17635],
+      [5000, 1000, 8684, 2800, 7955, 104300, 18730],
+      [5500, 1100, 9352, 2800, 8555, 127300, 24750],
+      [6000, 1200, 9352, 2800, 8555, 127300, 24750],
+      [6500, 1300, 9352, 3260, 8880, 143600, 24750],
+      [7000, 1400, 9295, 3260, 9330, 163800, 34080],
+      [8000, 1600, 9795, 3260, 9330, 168100, 36010]
+    ]
+  },
+  "utsk_utsp_typen": {
+    "_hinweis": "Höhe mit * plus 120 mm mit 800-Liter-Container. Je zwei Leistungstypen teilen sich eine Baugrösse.",
+    "spalten": ["typ_kw", "kw_min_m45", "laenge_mm", "breite_mm", "hoehe_mm", "wasserinhalt_l", "gewicht_mit_wasser_kg"],
+    "zeilen": [
+      [180, 54, 3275, 1150, 2290, 645, 5410],
+      [240, 72, 3275, 1150, 2290, 645, 5410],
+      [300, 90, 3495, 1250, 2340, 855, 6455],
+      [360, 108, 3495, 1250, 2340, 855, 6455],
+      [450, 135, 4005, 1440, 2540, 1315, 8815],
+      [550, 165, 4005, 1440, 2540, 1315, 8815],
+      [700, 210, 4625, 1600, 3090, 2355, 10640],
+      [900, 270, 4625, 1600, 3090, 2355, 10640]
+    ]
+  },
+  "utsd_baugroessen": {
+    "_hinweis": "Gleiche Technik (Drehrost, modulare Brennkammersteine, 3 bar, 95 °C, Brennraumöffnung 460 × 460 mm). Stoker und Entaschung separat geliefert; geteilte Lieferung bei Bestellung angeben; links/rechts; optional Pellet-Saugmodul (Höhe 1775 mm).",
+    "zeilen": [
+      { "id": "UTSD45",  "kw_min": 25,  "kw_max": 45,  "kessel_bxtxh_mm": [675, 1056, 1492],  "mit_stoker_bxt_mm": [2123, 1633], "hoehe_mit_abscheider_mm": 1723, "gewicht_kg": 876,  "wasser_l": 105, "anschluss_zoll": "1½", "min_raumhoehe_mm": 2000, "einbringen_ungeteilt": { "bxhxt_mm": [704, 1485, 1056],  "kg": 720 },  "geteilt_waermetauscher": { "bxhxt_mm": [704, 1171, 990],  "kg": 528 },  "geteilt_kesselfuss": { "bxhxt_mm": [675, 530, 1056],  "kg": 192 }, "typen_hackgut_pellets": [35,40,45], "typen_nur_pellets": [25,30] },
+      { "id": "UTSD80",  "kw_min": 30,  "kw_max": 80,  "kessel_bxtxh_mm": [794, 1056, 1492],  "mit_stoker_bxt_mm": [2183, 1636], "hoehe_mit_abscheider_mm": 1723, "gewicht_kg": 990,  "gewicht_hinweis": "990 / 998", "wasser_l": 115, "anschluss_zoll": "1½", "min_raumhoehe_mm": 2000, "einbringen_ungeteilt": { "bxhxt_mm": [814, 1485, 1056],  "kg": 814 },  "geteilt_waermetauscher": { "bxhxt_mm": [814, 1070, 990],  "kg": 613 },  "geteilt_kesselfuss": { "bxhxt_mm": [794, 530, 1056],  "kg": 201 }, "typen_hackgut_pellets": [35,40,45,50,60,65,70,80], "typen_nur_pellets": [30] },
+      { "id": "UTSD140", "kw_min": 65,  "kw_max": 140, "kessel_bxtxh_mm": [794, 1221, 1642],  "mit_stoker_bxt_mm": [2183, 1845], "hoehe_mit_abscheider_mm": 1873, "gewicht_kg": 1185, "gewicht_hinweis": "1185 / 1195", "wasser_l": 215, "anschluss_zoll": "1½", "min_raumhoehe_mm": 2150, "einbringen_ungeteilt": { "bxhxt_mm": [814, 1636, 1163],  "kg": 979 },  "geteilt_waermetauscher": { "bxhxt_mm": [814, 1221, 1155], "kg": 760 },  "geteilt_kesselfuss": { "bxhxt_mm": [794, 530, 1056],  "kg": 219 }, "typen_hackgut_pellets": [65,70,80,90,100,109,110,115,120,140], "typen_nur_pellets": [] },
+      { "id": "UTSD240", "kw_min": 110, "kw_max": 260, "kessel_bxtxh_mm": [1060, 1484, 2014], "mit_stoker_bxt_mm": [2409, 1996], "hoehe_mit_abscheider_mm": 2245, "gewicht_kg": 2025, "wasser_l": 350, "anschluss_zoll": "2",  "min_raumhoehe_mm": 2500, "einbringen_ungeteilt": { "bxhxt_mm": [1084, 2007, 1484], "kg": 1791 }, "geteilt_waermetauscher": { "bxhxt_mm": [1084, 1548, 1418], "kg": 1479 }, "geteilt_kesselfuss": { "bxhxt_mm": [1060, 575, 1484], "kg": 312 }, "typen_hackgut_pellets": [145,150,160,180,200,220,240,250,260], "typen_nur_pellets": [110,115,120,140] }
+    ]
+  },
+  "stueckholz": [
+    { "serie": "Zyklotronic XV²",  "typen_kw": [20,25,30], "bxtxh_mm": [1095, 968, 1520], "gewicht_kg": 703, "scheitlaenge_cm": 50, "wasser_l": 120 },
+    { "serie": "Easytronic XV²",   "typen_kw": [15,20,25,30], "bxtxh_mm": [733, 1249, 1564], "gewicht_kg": 757, "scheitlaenge_cm": 50, "wasser_l": 154 },
+    { "serie": "Novatronic XV 35", "typen_kw": [26,30,35,40,45,49,50], "bxtxh_mm": [875, 1324, 1250], "gewicht_kg": 930, "scheitlaenge_cm": 50, "wasser_l": 190 },
+    { "serie": "Novatronic XV 55", "typen_kw": [27.5,30,35,40,45,49,50,55], "bxtxh_mm": [875, 1253, 1430], "gewicht_kg": 1045, "scheitlaenge_cm": 50, "wasser_l": 245 },
+    { "serie": "Novatronic XV 80", "typen_kw": [49,50,55,60,63,65,70,75,80], "bxtxh_mm": [1405, 1116, 1345], "gewicht_kg": 1480, "scheitlaenge_cm": 100, "wasser_l": 240 }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_beschreibung": "Auslieferung in Modulen. Abmessungen und Gewichte sind offen; zusammen mit der Einbringöffnung (Frage F_01) entscheiden sie, ob M1 und M2 getrennt oder als Einheit geliefert werden.",
+  "module": [
+    { "id": "M1", "name": "Feuerung",   "inhalt": "Rost, Brennkammer, Beschickung, Luft",               "pruefung_werk": "Funktions- und Hubtest",     "rest_baustelle": "Einbringen, lose Ausmauerungselemente einsetzen", "masse_mm": null, "gewicht_kg": null },
+    { "id": "M2", "name": "Kessel",     "inhalt": "Wärmetauscher, Reinigung, Isolierung",               "pruefung_werk": "Druckprobe",                 "rest_baustelle": "Mit M1 verbinden",           "masse_mm": null, "gewicht_kg": null },
+    { "id": "M3", "name": "Abgas",      "inhalt": "Multizyklon, Ventilator, Kanäle; Elektrofilter separat", "pruefung_werk": "Drehrichtung, Dichtheit", "rest_baustelle": "Flanschen, Kamin",           "masse_mm": null, "gewicht_kg": null },
+    { "id": "M4", "name": "Hydraulik",  "inhalt": "Pumpen, Armaturen, Sicherheit",                      "pruefung_werk": "Abdrücken, I/O-Test",        "rest_baustelle": "Netz und Speicher anschliessen", "masse_mm": null, "gewicht_kg": null },
+    { "id": "M5", "name": "Elektro",    "inhalt": "Schaltschrank, Leittechnik, Kabelsätze",             "pruefung_werk": "Simulation der Steuerung",   "rest_baustelle": "Stecken, Einspeisung",       "masse_mm": null, "gewicht_kg": null },
+    { "id": "M6", "name": "Brennstoff", "inhalt": "Schubboden, Förderer, Hydraulikaggregat",            "pruefung_werk": "Probelauf der Antriebe",     "rest_baustelle": "Einbau ins Silo",            "masse_mm": null, "gewicht_kg": null }
+  ],
+  "option_m1_m2_als_einheit": { "status": "offen", "entscheid_durch": ["F_01"], "referenz_gesamtkessel_mm": { "laenge": 6427, "breite": 2320, "hoehe": 5070, "gewicht_mit_wasser_kg": 39700, "typ": "UTSR 2000" } }
+}

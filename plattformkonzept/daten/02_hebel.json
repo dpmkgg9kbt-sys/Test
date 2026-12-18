@@ -1,0 +1,19 @@
+{
+  "_beschreibung": "Vier Hebel bestimmen das Mehr-Ergebnis (Werttreiberbaum). Das Diagramm liegt im Quelldokument nur als Titel vor; die Hebel sind aus Einleitung und KPI-Tabelle abgeleitet (quelle: annahme). Finanzgrössen kommen aus dem Controlling, nicht aus der Besichtigung.",
+  "ergebnisziel": { "id": "EBIT", "name": "Projekt-EBIT je Anlage und Jahr" },
+  "hebel": [
+    { "id": "H1", "name": "Baustellenstunden ins Werk verlagern", "wirkung": "Kosten je Anlage sinken (Werkstunde günstiger und planbarer als Baustellenstunde)", "kpi": ["K1", "K2"], "quelle": "annahme" },
+    { "id": "H2", "name": "Änderungen und Nacharbeit senken",      "wirkung": "Weniger ungeplante Kosten durch Standard-Schnittstellen und Design-Freeze", "kpi": ["K4"], "quelle": "annahme" },
+    { "id": "H3", "name": "Durchlaufzeit und Wartetage verkürzen", "wirkung": "Mehr Projekte pro Jahr mit gleicher Projektleitungs-Kapazität", "kpi": ["K3"], "quelle": "annahme" },
+    { "id": "H4", "name": "Serviceertrag ausbauen",                "wirkung": "Wiederkehrender Ertrag aus Wartungsverträgen", "kpi": ["K5"], "quelle": "annahme" }
+  ],
+  "controlling_parameter": [
+    { "id": "P_PROJEKTE",   "name": "Projekte pro Jahr",  "einheit": "Anzahl", "quelle": "controlling", "wert": null },
+    { "id": "P_AUFTRAG",    "name": "Auftragswert",       "einheit": "CHF",    "quelle": "controlling", "wert": null },
+    { "id": "P_DB",         "name": "Deckungsbeitrag",    "einheit": "%",      "quelle": "controlling", "wert": null },
+    { "id": "P_RAMPUP",     "name": "Ramp-up (Jahre bis Volleffekt)", "einheit": "Jahre", "quelle": "controlling", "wert": null },
+    { "id": "P_SATZ_WERK",  "name": "Stundensatz Werk Polen", "einheit": "CHF/h", "quelle": "controlling", "wert": null },
+    { "id": "P_SATZ_BAU",   "name": "Stundensatz Baustelle eigen", "einheit": "CHF/h", "quelle": "controlling", "wert": null },
+    { "id": "P_SATZ_SUB",   "name": "Stundensatz Subunternehmer", "einheit": "CHF/h", "quelle": "controlling", "wert": null }
+  ]
+}

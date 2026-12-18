@@ -1,0 +1,28 @@
+{
+  "phasen": [
+    { "id": "PH1", "nr": 1, "name": "Baseline", "inhalt": "Stunden, Kosten und Änderungen aus drei bis vier Projekten erheben", "gate": "Potenzial beziffert" },
+    { "id": "PH2", "nr": 2, "name": "Baukasten und Schnittstelle", "inhalt": "Module, Design-Freeze, gemeinsames Datenmodell, FAT-Standard", "gate": "Investition ins Werk freigegeben" },
+    { "id": "PH3", "nr": 3, "name": "Pilotanlage", "inhalt": "Ein Projekt vollständig nach neuem Ablauf abwickeln", "gate": "KPI gegenüber Baseline erreicht" },
+    { "id": "PH4", "nr": 4, "name": "Rollout", "inhalt": "Weitere Standorte und Leistungsklassen, Serviceangebot ausbauen", "gate": "Ramp-up im Budget" }
+  ],
+  "risiken": [
+    { "id": "R1", "text": "Module sind zu gross für Transport oder Einbringung.", "betrifft": { "module": ["M1","M2"], "fragen": ["F_01","B_02"] } },
+    { "id": "R2", "text": "Das Werk wird zum Engpass, bevor die Baustelle entlastet ist.", "betrifft": { "stufen": ["S3","S4"] } },
+    { "id": "R3", "text": "Standardisierung scheitert an Vertriebszusagen für Sonderlösungen.", "betrifft": { "rollen": ["KERN","STUFE"], "fragen": ["QS_01","QS_02"] } },
+    { "id": "R4", "text": "Verantwortung für CE, Gewährleistung und Schnittstellen bleibt ungeklärt.", "betrifft": { "fragen": ["QN_01"] } }
+  ],
+  "besichtigung": {
+    "route": ["A", "B", "C", "D", "C4", "E", "E4"],
+    "route_text": "Dem Stofffluss folgen: Brennstofflager, Austragung, Kessel, Rauchgasreinigung und Kamin, Entaschung, Hydraulik und Speicher, Schaltschrank und Leittechnik.",
+    "standardfragen_je_station": ["Was wurde hier vor Ort gebaut?", "Was würdet ihr beim nächsten Mal anders machen?"],
+    "unterlagen": [
+      { "id": "U1", "text": "Anlagenschema (R&I), Layout, 3D-Modell und Stückliste", "erledigt": false },
+      { "id": "U2", "text": "Terminplan Soll und Ist", "erledigt": false, "fuer_fragen": ["F_02","X_03"] },
+      { "id": "U3", "text": "Nachkalkulation mit Stunden je Gewerk", "erledigt": false, "fuer_kpi": ["K1","K2"] },
+      { "id": "U4", "text": "Liste der Änderungsanträge und Nacharbeiten", "erledigt": false, "fuer_fragen": ["X_02"], "fuer_kpi": ["K4"] },
+      { "id": "U5", "text": "Abnahmeprotokoll, Mängelliste und Emissionsmessung", "erledigt": false, "fuer_fragen": ["X_03","QN_02"] },
+      { "id": "U6", "text": "Störungs- und Wartungshistorie, Wartungsvertrag", "erledigt": false, "fuer_fragen": ["X_04"], "fuer_kpi": ["K5"] },
+      { "id": "U7", "text": "Fotoerlaubnis, Schutzausrüstung und Teilnehmer (Betreiber, Projektleitung, IBN, Service)", "erledigt": false }
+    ]
+  }
+}

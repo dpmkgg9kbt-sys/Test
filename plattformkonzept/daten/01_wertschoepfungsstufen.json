@@ -1,0 +1,12 @@
+{
+  "_beschreibung": "Wertschöpfungskette in 7 Stufen. Ziel des Plattformkonzepts: Arbeit aus den Stufen 5 und 6 (Baustelle) in die Stufen 3 und 4 (Werk Polen) ziehen. Die Stufennamen sind aus der Komponentenanalyse rekonstruiert, weil das Diagramm im Quelldokument nur als Titel vorliegt (quelle: annahme).",
+  "stufen": [
+    { "id": "S1", "nr": 1, "name": "Auslegung und Angebot",          "ort": "DACH",       "rolle": "planung",   "ziel": "halten",      "quelle": "annahme" },
+    { "id": "S2", "nr": 2, "name": "Engineering und Design-Freeze",  "ort": "DACH",       "rolle": "planung",   "ziel": "halten",      "quelle": "annahme" },
+    { "id": "S3", "nr": 3, "name": "Eigenfertigung und Einkauf",     "ort": "Werk Polen", "rolle": "werk",      "ziel": "aufnehmen",   "quelle": "dokument" },
+    { "id": "S4", "nr": 4, "name": "Vormontage und Werksprüfung (FAT)", "ort": "Werk Polen", "rolle": "werk",   "ziel": "aufnehmen",   "quelle": "dokument" },
+    { "id": "S5", "nr": 5, "name": "Transport, Einbringung und Montage", "ort": "Baustelle", "rolle": "baustelle", "ziel": "entlasten", "quelle": "dokument" },
+    { "id": "S6", "nr": 6, "name": "Inbetriebsetzung und Abnahme",   "ort": "Baustelle",  "rolle": "baustelle", "ziel": "entlasten",   "quelle": "dokument" },
+    { "id": "S7", "nr": 7, "name": "Betrieb und Service",            "ort": "DACH",       "rolle": "service",   "ziel": "ausbauen",    "quelle": "annahme" }
+  ]
+}

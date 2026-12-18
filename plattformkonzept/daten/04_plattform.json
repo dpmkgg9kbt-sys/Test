@@ -1,0 +1,42 @@
+{
+  "_beschreibung": "Plattformkonzept. Arbeitshypothese aus dem Dokument: fester Kern (Kessel, Hydraulik, Schaltschrank, Steuerung) + wenige Leistungsstufen + Länderpakete; individuell bleiben Gebäude, Silo, Netzanschluss und Kamin. Jede Komponente in 05_komponenten.json trägt eine dieser Rollen.",
+  "rollen": [
+    { "id": "KERN",       "name": "Fester Kern",     "beschreibung": "Unverändert über Projekte und Leistungsstufen, im Werk gefertigt und geprüft", "farbe": "#1f5f8b" },
+    { "id": "STUFE",      "name": "Leistungsstufe",  "beschreibung": "Skaliert mit der Baugrösse, je Stufe standardisiert", "farbe": "#3a8fb7" },
+    { "id": "LAND",       "name": "Länderpaket",     "beschreibung": "Varianten nach Emissionsrecht, Normen, Netzbetreiber oder Versicherer", "farbe": "#d08c2b" },
+    { "id": "INDIVIDUELL","name": "Individuell",     "beschreibung": "Projektspezifisch, bleibt auf der Baustelle bzw. bauseitig", "farbe": "#9a9a9a" }
+  ],
+  "leistungsstufen": {
+    "_hinweis": "Vorschlag: Leistungstypen derselben Baugrösse (gleiche Abmessungen in 09_referenz_schmid.json) bilden eine Leistungsstufe. Referenzanlage liegt in LS6.",
+    "stufen": [
+      { "id": "LS4", "name": "Baugrösse 1200",      "typen_kw": [1200],       "referenz_baureihe": "UTSR" },
+      { "id": "LS5", "name": "Baugrösse 1600",      "typen_kw": [1600],       "referenz_baureihe": "UTSR" },
+      { "id": "LS6", "name": "Baugrösse 2000/2400", "typen_kw": [2000, 2400], "referenz_baureihe": "UTSR", "referenzanlage": true },
+      { "id": "LS7", "name": "Baugrösse 3200/3800", "typen_kw": [3200, 3800], "referenz_baureihe": "UTSR" }
+    ]
+  },
+  "laenderpakete": [
+    {
+      "id": "DE", "name": "Deutschland, Neuanlage", "status": "geklaert",
+      "emission": { "staub_mg_m3": 35, "nox_mg_m3": 370, "co_mg_m3": 220, "o2_bezug_pct": 6 },
+      "geltung": "44. BImSchV § 10: naturbelassenes Holz, 1 bis unter 5 MW Feuerungswärmeleistung",
+      "quelle_url": "https://www.gesetze-im-internet.de/bimschv_44/__10.html"
+    },
+    {
+      "id": "CH", "name": "Schweiz", "status": "geklaert",
+      "emission": { "staub_mg_m3": 20, "nox_mg_m3": null, "nox_hinweis": "kein Konzentrationswert bis 3 MW", "co_mg_m3": 250, "o2_bezug_pct": 11 },
+      "geltung": "Cercl'Air, Stand April 2023: über 1 bis 3 MW",
+      "quelle_url": "https://cerclair.ch/assets/pdf/31p-2023-04-D-Holzfeuerungen-%C3%BCber-70kW.pdf"
+    },
+    {
+      "id": "AT", "name": "Österreich", "status": "offen",
+      "emission": { "staub_mg_m3": null, "nox_mg_m3": null, "co_mg_m3": null, "o2_bezug_pct": null },
+      "geltung": "Feuerungsanlagen-Verordnung und Landesrecht, noch zu prüfen",
+      "quelle_url": null
+    }
+  ],
+  "laenderpaket_hinweis": "Grenzwerte haben unterschiedliche O2-Bezüge und sind nicht direkt vergleichbar. Massgebend ist die Feuerungswärmeleistung, die bei 2 MW Nutzwärme höher liegt.",
+  "regulatorik_eu": [
+    { "id": "MVO", "name": "Maschinenverordnung (EU) 2023/1230", "gilt_ab": "2027-01-20", "betrifft": "neu in der EU in Verkehr gebrachte Maschinen", "quelle_url": "https://www.wko.at/ooe/umwelt/neue-maschinenverordnung-eu-2023-1230" }
+  ]
+}
