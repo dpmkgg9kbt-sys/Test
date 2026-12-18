@@ -12,7 +12,7 @@ Jede Information hängt an **einer Komponente** und **einer Wertschöpfungsstufe
 | --- | --- | --- |
 | Wo entsteht die Arbeit? | Stufen S1–S7 (Planung, Werk, Baustelle, Service) | `01_wertschoepfungsstufen.json` |
 | Was wird gebaut, von wem? | Gruppen A–F → 30 Komponenten → Module M1–M6; Leistungsumfang EIGEN / BAUSEITIG | `05_komponenten.json`, `06_module.json` |
-| Wie weit ist es standardisiert? | Plattformrolle KERN / STUFE / LAND / BRENNSTOFF / BAUSEITIG, Leistungsstufe, Länderpaket, Brennstoffpaket | `04_plattform.json` |
+| Wie weit ist es standardisiert? | Plattformrolle KERN / STUFE / LAND / BRENNSTOFF / PROJEKT / BAUSEITIG, Leistungsstufe, Länderpaket, Brennstoffpaket | `04_plattform.json` |
 
 Die **Fragen** der Besichtigung sind Messpunkte, die diese Achsen mit Ist-Werten füllen. Über **Hebel** und **KPI** wirkt das Ergebnis aufs Projekt-EBIT.
 
@@ -85,7 +85,7 @@ python3 plattformkonzept/werkzeuge/pruefe_daten.py --matrix plattformkonzept/dat
 | --- | --- | --- |
 | **Wertschöpfungs-Matrix**: Komponenten (Zeilen) × Stufen S1–S7 (Spalten), Zelle = Tätigkeit bzw. Stunden | `05`, `08` | Plattformrolle, Modul, Gruppe, Szenario |
 | **Verlagerung Baustelle → Werk**: Stunden S5/S6 im IST gegen S3/S4 im ZIEL, als Balken oder Sankey | `08`, `05` | Projekt, Leistungsstufe, eigen/Sub |
-| **Plattform-Landkarte**: Anteil Komponenten bzw. Stunden je Rolle KERN/STUFE/LAND/BRENNSTOFF/BAUSEITIG | `04`, `05`, `08` | Leistungsbereich (von–bis Leistungsstufe), Land, Brennstoff, eigen/bauseitig |
+| **Plattform-Landkarte**: Anteil Komponenten bzw. Stunden je Rolle KERN/STUFE/LAND/BRENNSTOFF/PROJEKT/BAUSEITIG | `04`, `05`, `08` | Leistungsbereich (von–bis Leistungsstufe), Land, Brennstoff, eigen/bauseitig |
 | **Schnittstellen bauseitig**: Wartetage und Nacharbeit, die an bauseitigen Komponenten (Gebäude, Silo, Netz, Kamin) entstehen | `05`, `07`, `08` | Projekt |
 | **Werttreiberbaum**: EBIT ← KPI ← Hebel ← Fragen, mit Füllstand (wie viele Fragen gemessen/geschätzt/offen) | `02`, `03`, `07`, `08` | Projekt, ★ |
 | **KPI-Cockpit**: K1–K5 Baseline gegen Ziel, je Projekt | `03`, `08` | Projekt, Szenario |
@@ -107,19 +107,19 @@ KPI-Berechnung für die Applikation (siehe `03_kpi.json`):
 | --- | --- | --- |
 | 7 Wertschöpfungsstufen | Rekonstruktion S1–S7 bestätigt | `01`, `quelle: "bestaetigt"` |
 | 4 Hebel | H1–H4 bestätigt | `02`, `quelle: "bestaetigt"` |
-| Gebäude, Silo, Netz, Kamin, Wärmespeicher | **Bauseitig** (Leistung des Kunden). Sie bleiben im Modell, weil ihre Schnittstellen Wartetage und Nacharbeit verursachen, zählen aber nicht zum eigenen Lieferumfang. | Rolle und Umfang `BAUSEITIG`: D6, E3, F1–F4 |
+| Gebäude, Silo, Netz, Kamin, Wärmespeicher, Bühnen und Tragrahmen | **Bauseitig** (Leistung des Kunden). Sie bleiben im Modell, weil ihre Schnittstellen Wartetage und Nacharbeit verursachen, zählen aber nicht zum eigenen Lieferumfang. | Rolle und Umfang `BAUSEITIG`: D6, E3, F1–F5 |
 | Fördereinrichtungen für Pellets, Hackschnitzel usw. | **Eigenleistung**, Varianten je Brennstoff | Rolle `BRENNSTOFF`: A1–A4, Brennstoffpakete `BS_*`, neue Frage A_05 |
 | Standard-Fördertechnik je Brennstoff | **Bewusst nicht festgelegt.** Jedes Brennstoffpaket nennt nur `moegliche_foerdertechnik`; jedes Projekt hält in `foerdertechnik` fest, was es tatsächlich nutzt. | `04` `standard_festgelegt: false`, `08` Projekte |
 | Feuerung und Abgas | **Leistungsstufe**: Rost, Brennkammer, Ausmauerung (fest und Elemente), Multizyklon, Rauchgasventilator | B1–B4, D1, D3 |
 | Elektrofilter, SNCR | **Länderpaket** | D2, D5 |
+| Rohrreinigung, Kesselverkleidung | **Fester Kern** | C2, C3 |
+| Beschickung, Luft und Zündung, Entaschung | **Leistungsstufe** | A3, B5, C4 |
+| Rauchgaskanäle, Kabel und Kabelwege | **Projektspezifisch** (neue Rolle `PROJEKT`): Eigenleistung, aber je Projekt ausgelegt, weil vom Gebäude abhängig; nur Schnittstellen und Steckverbinder sind Standard | D4, E5 |
 
-Folgen daraus: Kamin und Wärmespeicher waren in der Komponentenanalyse als Zukauf bzw. Eigenfertigung angenommen und sind jetzt bauseitig. Bühnen, Tragrahmen und Heizraumausbau sind als F5 (Eigenleistung) vom bauseitigen Gebäude F1 getrennt. Die Pellet-Raumaustragung A4 ist neu.
+Folgen daraus: Kamin und Wärmespeicher waren in der Komponentenanalyse als Zukauf bzw. Eigenfertigung angenommen und sind jetzt bauseitig. Bühnen, Tragrahmen und Heizraumausbau (F5) sind bauseitig; die Module brauchen daher eigene Grundrahmen bzw. definierte Auflagerpunkte als Schnittstelle. Die Pellet-Raumaustragung A4 ist neu.
 
 ## Noch offen
 
 1. **Leistungsbereich der Plattform.** Konnte noch nicht entschieden werden. Alle 13 UTSR-Baugrössen sind als Kandidaten `LS1`–`LS13` hinterlegt (Typen mit gleichen Abmessungen = eine Stufe), `im_umfang` ist leer. Die Applikation soll den Bereich als Parameter wählbar machen. Die Referenzanlage liegt in LS6 (2000/2400 kW).
-2. **Rollen der Nebenkomponenten** (`rolle_quelle: "annahme"`), abgeleitet aus der jeweiligen Hauptkomponente:
-   - Leistungsstufe: Beschickung A3 (zugleich Brennstoffpaket), Luft und Zündung B5, Entaschung C4, Rauchgaskanäle D4, Bühnen und Tragrahmen F5
-   - Fester Kern (wie Kessel bzw. Schaltschrank): Rohrreinigung C2, Verkleidung C3, Kabel E5
-3. **Ergänzte Komponenten.** Rauchgaskanäle (D4), Kabel (E5), Software (E6) und Durchbrüche (F3) kommen nur in den Fragen vor und sind als eigene Komponenten angelegt, damit jede Frage an einer Komponente hängt.
-4. **Schmid-Werte** wurden laut Quelldokument automatisch ausgelesen und sind vor Verwendung am Original zu prüfen.
+2. **Ergänzte Komponenten.** Rauchgaskanäle (D4), Kabel (E5), Software (E6) und Durchbrüche (F3) kommen nur in den Fragen vor und sind als eigene Komponenten angelegt, damit jede Frage an einer Komponente hängt.
+3. **Schmid-Werte** wurden laut Quelldokument automatisch ausgelesen und sind vor Verwendung am Original zu prüfen.

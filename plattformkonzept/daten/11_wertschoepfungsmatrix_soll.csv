@@ -7,10 +7,10 @@ A2;Förderschnecke oder Kettenförderer;A;M6;EIGEN;BRENNSTOFF;S3;eigen;Trog, Geh
 A2;Förderschnecke oder Kettenförderer;A;M6;EIGEN;BRENNSTOFF;S3;einkauf;Schneckenwendel, Kette, Getriebemotor
 A2;Förderschnecke oder Kettenförderer;A;M6;EIGEN;BRENNSTOFF;S4;werk;Komplett montiert, Probelauf
 A2;Förderschnecke oder Kettenförderer;A;M6;EIGEN;BRENNSTOFF;S5;baustelle;Flanschen, ausrichten
-A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;BRENNSTOFF;S3;eigen;Gehäuse, Stokerkanal
-A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;BRENNSTOFF;S3;einkauf;Zylinder, Brandschutzschieber, Sensoren
-A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;BRENNSTOFF;S4;werk;An Brennkammer angepasst, Funktionstest
-A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;BRENNSTOFF;S5;baustelle;Koppeln an Förderer
+A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;STUFE;S3;eigen;Gehäuse, Stokerkanal
+A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;STUFE;S3;einkauf;Zylinder, Brandschutzschieber, Sensoren
+A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;STUFE;S4;werk;An Brennkammer angepasst, Funktionstest
+A3;Beschickung (Schnecke oder hydraulischer Einschieber);A;M1;EIGEN;STUFE;S5;baustelle;Koppeln an Förderer
 A4;Pellet-Raumaustragung (Rührwerk oder Saugsystem);A;M6;EIGEN;BRENNSTOFF;S3;eigen;Trog, Rahmen, Abdeckung
 A4;Pellet-Raumaustragung (Rührwerk oder Saugsystem);A;M6;EIGEN;BRENNSTOFF;S3;einkauf;Rührwerk oder Saugturbine, Getriebemotor, Sensoren
 A4;Pellet-Raumaustragung (Rührwerk oder Saugsystem);A;M6;EIGEN;BRENNSTOFF;S4;werk;Montiert, Probelauf
@@ -61,9 +61,9 @@ D3;Rauchgasventilator, Rezirkulation;D;M3;EIGEN;STUFE;S3;eigen;Kanäle, Konsolen
 D3;Rauchgasventilator, Rezirkulation;D;M3;EIGEN;STUFE;S3;einkauf;Ventilator, Klappen, Frequenzumrichter
 D3;Rauchgasventilator, Rezirkulation;D;M3;EIGEN;STUFE;S4;werk;Auf Skid
 D3;Rauchgasventilator, Rezirkulation;D;M3;EIGEN;STUFE;S5;baustelle;Kanäle verbinden
-D4;Rauchgaskanäle;D;M3;EIGEN;STUFE;S3;eigen;Kanäle vorgefertigt
-D4;Rauchgaskanäle;D;M3;EIGEN;STUFE;S4;werk;Mit Modul M3
-D4;Rauchgaskanäle;D;M3;EIGEN;STUFE;S5;baustelle;Flanschen
+D4;Rauchgaskanäle;D;M3;EIGEN;PROJEKT;S3;eigen;Kanäle nach Projektlayout vorgefertigt
+D4;Rauchgaskanäle;D;M3;EIGEN;PROJEKT;S4;werk;Mit Modul M3
+D4;Rauchgaskanäle;D;M3;EIGEN;PROJEKT;S5;baustelle;Flanschen
 D5;SNCR-Entstickung (Option);D;M3;EIGEN;LAND;S3;eigen;Halterungen
 D5;SNCR-Entstickung (Option);D;M3;EIGEN;LAND;S3;einkauf;Dosiereinheit, Düsen, Harnstofftank
 D5;SNCR-Entstickung (Option);D;M3;EIGEN;LAND;S4;werk;Dosierschrank vormontiert
@@ -81,9 +81,9 @@ E3;Wärmespeicher;E;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Speicher einbr
 E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S3;einkauf;"Schaltschrank komplett mit SPS und Bedienpanel; Umrichter, Sensoren"
 E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S4;werk;I/O-Test mit den Modulen
 E4;Schaltschrank und Steuerung;E;M5;EIGEN;KERN;S5;baustelle;Einspeisung, Steckverbindungen
-E5;Kabel und Kabelwege;E;M5;EIGEN;KERN;S3;einkauf;Steckfertige Kabelsätze
-E5;Kabel und Kabelwege;E;M5;EIGEN;KERN;S4;werk;Kabelsätze konfektioniert
-E5;Kabel und Kabelwege;E;M5;EIGEN;KERN;S5;baustelle;Kabelwege, Stecken
+E5;Kabel und Kabelwege;E;M5;EIGEN;PROJEKT;S3;einkauf;Kabel und Steckverbinder (Standard)
+E5;Kabel und Kabelwege;E;M5;EIGEN;PROJEKT;S4;werk;Kabelsätze nach Projektlängen konfektioniert
+E5;Kabel und Kabelwege;E;M5;EIGEN;PROJEKT;S5;baustelle;Kabelwege, Stecken
 E6;Software und Leittechnik;E;M5;EIGEN;KERN;S3;eigen;offen
 E6;Software und Leittechnik;E;M5;EIGEN;KERN;S3;einkauf;offen
 E6;Software und Leittechnik;E;M5;EIGEN;KERN;S4;werk;Simulation der Steuerung
@@ -92,7 +92,4 @@ F1;Gebäude, Fundament, Silo;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Fun
 F2;Einbringöffnung und Kran;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Einbringöffnung, Kran; Masse von uns"
 F3;Durchbrüche;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;Bauseitig: Durchbrüche nach unseren Massangaben
 F4;Netzanschluss;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Anschluss Fernwärmenetz; Schnittstelle Vor- und Rücklauf"
-F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;EIGEN;STUFE;S3;eigen;Bühnen, Tragrahmen
-F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;EIGEN;STUFE;S3;einkauf;Lüftung, Türen
-F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;EIGEN;STUFE;S4;werk;Module auf Tragrahmen
-F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;EIGEN;STUFE;S5;baustelle;Einbringen, Setzen
+F5;Bühnen, Tragrahmen, Ausbau Heizraum;F;;BAUSEITIG;BAUSEITIG;S5;baustelle;"Bauseitig: Bühnen, Tragrahmen, Lüftung, Türen; Schnittstelle Auflagerpunkte und Lasten der Module"
