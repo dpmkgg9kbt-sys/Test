@@ -4,6 +4,23 @@ Quelle: «Biomasse-Anlage: Business Case Struktur und Fragen zur Besichtigung» 
 
 Die Daten sind so gegliedert, dass eine Applikation die Wertschöpfung **je Komponente, Stufe und Plattformparameter** zeigen kann. Dazu gehört vor allem, wie viel Arbeit von der Baustelle (Stufen 5 und 6) ins Werk Polen (Stufen 3 und 4) wandert und was das für Projekt-EBIT und KPI bedeutet.
 
+## Applikation
+
+`index.html` liest die JSON-Dateien aus `daten/` und zeigt vier Ansichten:
+
+- **Wertschöpfung**: Kette S1–S7, Matrix Komponente × Stufe (Werk/Baustelle), Detail je Komponente mit Fragen, Stunden Ist gegen Ziel. Filter: Plattformrolle, Leistungsumfang, Modul, Brennstoff, Szenario.
+- **Plattform**: Rollenverteilung, Module M1–M6, Leistungsbereich wählbar mit Prüfung gegen die Einbringöffnung, Länder- und Brennstoffpakete.
+- **Werttreiber**: Hebel mit Erhebungsstand und berechneten KPI je Projekt und Szenario, Phasen und Risiken.
+- **Erhebung**: Messwerte und Projektdaten erfassen (nur im Browser gespeichert), als JSON kopieren und in `daten/08_projekte_messwerte.json` übernehmen.
+
+Lokal starten (der Browser lädt JSON nur über einen Webserver):
+
+```bash
+cd plattformkonzept && python3 -m http.server 8000
+```
+
+Dann `http://localhost:8000` öffnen.
+
 ## Leitidee der Gliederung
 
 Jede Information hängt an **einer Komponente** und **einer Wertschöpfungsstufe**. Daraus ergeben sich drei Achsen, nach denen die Applikation filtern und aggregieren kann:
@@ -57,6 +74,7 @@ erDiagram
 | `daten/09_referenz_schmid.json` | Baureihen und Typentabellen (UTSR, UTSK/UTSP, UTSD, Stückholz) zur Prüfung Leistungsstufe und Einbringmasse | — |
 | `daten/10_projekt_risiken_unterlagen.json` | 4 Projektphasen mit Gates, 4 Risiken mit Bezug auf Fragen/Module, Besichtigungsroute, Unterlagen-Checkliste | `PH*`, `R*`, `U*` |
 | `daten/11_wertschoepfungsmatrix_soll.csv` | Generiert: flache Tabelle Komponente × Stufe × Tätigkeit (Soll) | — |
+| `index.html` | Applikation zur Visualisierung | — |
 | `werkzeuge/pruefe_daten.py` | Prüft alle Verweise und erzeugt die Matrix-CSV | — |
 
 ## Messwerte erfassen

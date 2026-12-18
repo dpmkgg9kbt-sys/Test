@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plattformkonzept Biomasse-Heizzentrale</title>
+<meta name="claude:search" content="Interaktive Applikation zum Plattformkonzept einer Biomasse-Heizzentrale um 2 MW. Zeigt die Wertschöpfungskette in sieben Stufen, eine Matrix der Komponenten nach Werk und Baustelle, Plattformrollen, Module, Leistungsstufen, Länder- und Brennstoffpakete sowie Werttreiber und KPI. Messwerte einer Anlagenbesichtigung lassen sich erfassen und als JSON kopieren.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#5b636b,#9aa6a8);
+--rule:light-dark(#dfe3e6,#26343a);--soft:light-dark(#f3f6f6,#132024);
+--teal:#0b5d63;--teal2:light-dark(#d7ebec,#163b3f);--ember:#d9622b;--ember2:light-dark(#fbe6dc,#3d2316);
+--band:light-dark(#0b5d63,#0a3d41);--bandink:#f2fbfb;
+--KERN:#0b5d63;--STUFE:#4f9aa0;--LAND:#c8912b;--BRENNSTOFF:#5f8f3e;--PROJEKT:#7d6aa8;--BAUSEITIG:#8b9298}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top p{color:#cfe6e7}
+.top .lead{font-size:17px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:20px}
+nav a{padding:10px 16px;border-radius:999px;text-decoration:none;color:#dff1f1;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:#f2fbfb;color:#0b5d63}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible,tr[tabindex]:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}.small{font-size:14px}
+.chain{display:grid;grid-template-columns:repeat(7,minmax(108px,1fr));gap:6px;min-width:780px;margin-top:22px}
+.st{background:rgba(255,255,255,.1);border-radius:8px;padding:12px 12px 14px;color:#eaf6f6}
+.st.werk{background:#f2fbfb;color:#0b3c40}
+.st.baustelle{background:var(--ember);color:#fff}
+.st b{display:block;font-size:13px;opacity:.8;font-weight:600}
+.st strong{display:block;font-size:15px;line-height:1.25;margin:2px 0 8px;hyphens:auto;overflow-wrap:break-word}
+.st .n{font-family:"Libre Caslon Text",Georgia,serif;font-size:30px;line-height:1}
+.st .u{font-size:13px;opacity:.85}
+.shift{grid-column:3/7;display:flex;align-items:center;gap:10px;font-size:14px;color:#f2fbfb;font-weight:600}
+.shift i{flex:1;height:2px;background:#f2fbfb;position:relative}
+.shift i::before{content:"";position:absolute;left:-2px;top:-6px;border:7px solid transparent;border-right:10px solid #f2fbfb;border-left:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;padding:14px 0 6px;border-bottom:1px solid var(--rule)}
+.filters label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:9px 10px;min-height:44px}
+textarea{width:100%;min-height:120px;font-size:14px;font-family:ui-monospace,monospace}
+button{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:6px;padding:10px 16px;min-height:44px;background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;cursor:pointer;background:var(--bg);color:var(--ink);font-weight:500}
+.chip[aria-pressed=false]{opacity:.45}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.finding{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:22px 0 6px;max-width:34ch}
+.finding em{font-style:normal;color:var(--ember)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule);font-size:14px}
+th{font-weight:600;color:var(--mut);font-size:13px}
+.mx{min-width:760px}
+@media(min-width:901px){.grid2 aside{position:sticky;top:12px;align-self:start}}
+.mx td.c{width:15%}
+.mx td.w{background:var(--teal2)}.mx td.b{background:var(--ember2)}
+.mx th.w{border-top:4px solid var(--teal)}.mx th.b{border-top:4px solid var(--ember)}
+.mx tr.g td{background:var(--soft);font-weight:600;font-size:13px;color:var(--mut)}
+.mx tr[tabindex]{cursor:pointer}
+.mx tr[tabindex]:hover td:first-child{text-decoration:underline}
+.mx tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--ember)}
+.mx .nm{font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{border-top:3px solid var(--teal);padding-top:12px}
+.panel ul{padding-left:18px;margin:6px 0}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:22px;background:var(--soft);border-radius:3px;display:flex;overflow:hidden}
+.bar .tr span{height:100%}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.stack1{display:flex;height:36px;border-radius:4px;overflow:hidden;margin:10px 0}
+.stack1 span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:12px}
+.card{border-top:1px solid var(--rule);padding-top:12px}
+.card h3{margin-bottom:4px}
+.kpi .val{font-family:"Libre Caslon Text",Georgia,serif;font-size:38px;line-height:1.05}
+.kpi .val.na{font-size:20px;color:var(--mut)}
+.tree{display:grid;gap:18px;margin-top:14px}
+.hb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr);gap:18px;border-top:1px solid var(--rule);padding-top:14px}
+@media(max-width:760px){.hb{grid-template-columns:minmax(0,1fr)}}
+.prog{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft);margin:6px 0}
+.prog span{height:100%}
+.ebit{background:var(--band);color:var(--bandink);border-radius:8px;padding:16px 18px;margin-top:10px}
+.ebit h3{margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:var(--soft);padding:12px;border-radius:6px;font-size:14px}
+.steps b{display:block;font-size:16px}
+.fit{font-weight:700}.fit.ja{color:#2e7d4f}.fit.nein{color:var(--ember)}
+.q{border-top:1px solid var(--rule);padding:12px 0}
+.q summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;min-height:44px;list-style:none}
+.q summary::-webkit-details-marker{display:none}
+.q .id{font-weight:700;color:var(--teal);flex:none;width:3.6em}
+.q .st2{margin-left:auto;flex:none}
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin:8px 0 0 3.6em;padding:10px;background:var(--soft);border-radius:6px}
+@media(max-width:600px){.mrow{margin-left:0}}
+.mrow label{display:grid;gap:3px;font-size:13px;color:var(--mut)}
+.mrow .lbl{grid-column:1/-1;font-weight:600;color:var(--ink);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.note{font-size:14px;color:var(--mut)}
+.empty{padding:16px;background:var(--soft);border-radius:6px;font-size:15px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.bar .tr span,.prog span{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top band">
+<div class="in">
+<h1>Plattformkonzept Biomasse-Heizzentrale</h1>
+<p class="lead">Rund 2 MW, Referenz Vorschubrost UTSR visio. Ziel: Arbeit von der Baustelle (Stufen 5 und 6) ins Werk Polen (Stufen 3 und 4) ziehen.</p>
+<div class="scroll"><div class="chain" id="chain"></div></div>
+<nav id="nav">
+<a href="#wertschoepfung">Wertschöpfung</a>
+<a href="#plattform">Plattform</a>
+<a href="#werttreiber">Werttreiber</a>
+<a href="#erhebung">Erhebung</a>
+</nav>
+</div>
+</header>
+
+<main>
+<p class="band in" id="laden">Daten werden geladen …</p>
+
+<section class="band" id="v-wertschoepfung" hidden>
+<div class="in">
+<div class="filters">
+<label>Plattformrolle<span class="chips" id="f-rolle"></span></label>
+<label for="f-umfang">Leistungsumfang<select id="f-umfang"><option value="">Alle</option><option value="EIGEN">Eigenleistung</option><option value="BAUSEITIG">Bauseitig</option></select></label>
+<label for="f-modul">Modul<select id="f-modul"><option value="">Alle</option></select></label>
+<label for="f-brenn">Brennstoff<select id="f-brenn"><option value="">Alle</option></select></label>
+<label for="f-szen">Stunden<select id="f-szen"><option value="IST">Ist (Baseline)</option><option value="ZIEL">Ziel (Plattform)</option></select></label>
+</div>
+<p class="finding" id="finding"></p>
+<div class="grid2">
+<div>
+<h2>Wo die Arbeit je Komponente anfällt</h2>
+<p class="note">Soll-Zuordnung gemäss Komponentenanalyse. Zeile anklicken für Fragen und Messwerte.</p>
+<div class="scroll"><table class="mx" id="mx"></table></div>
+</div>
+<aside>
+<div class="panel" id="detail"></div>
+<div class="panel" style="margin-top:28px">
+<h3>Stunden je Stufe</h3>
+<p class="note" id="h-note"></p>
+<div class="bars" id="h-bars"></div>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="band" id="v-plattform" hidden>
+<div class="in">
+<h2>Baukasten: Rollen, Module, Pakete</h2>
+<div class="stack1" id="rollenbar"></div>
+<div class="cards" id="rollen"></div>
+
+<h2 style="margin-top:40px">Module aus dem Werk</h2>
+<div class="cards" id="module"></div>
+
+<h2 style="margin-top:40px">Leistungsbereich und Einbringung</h2>
+<p>Der Leistungsbereich ist noch nicht entschieden. Wähle die Baugrössen, die zur Plattform gehören sollen, und gib die lichte Einbringöffnung ein: die Tabelle zeigt, ob der ganze Kessel (Schmid-Masse, LowNOx, 6 bar) durchpasst. Module M1 und M2 getrennt sind kleiner.</p>
+<div class="row">
+<label class="small" for="oe-b">Lichte Breite (mm) <input id="oe-b" type="number" inputmode="numeric" min="0" step="10" style="width:9em"></label>
+<label class="small" for="oe-h">Lichte Höhe (mm) <input id="oe-h" type="number" inputmode="numeric" min="0" step="10" style="width:9em"></label>
+<span class="note" id="ls-sum"></span>
+</div>
+<div class="scroll"><table class="stack" id="ls"></table></div>
+<p class="note">Schmid-Werte wurden automatisch aus Datenblättern ausgelesen und sind vor Verwendung am Original zu prüfen.</p>
+
+<div class="grid2" style="margin-top:40px">
+<div>
+<h2>Länderpakete</h2>
+<div class="scroll"><table class="stack" id="laender"></table></div>
+<p class="note" id="laender-note"></p>
+</div>
+<div>
+<h2>Brennstoffpakete</h2>
+<p class="note">Standard-Fördertechnik bewusst nicht festgelegt. Mögliche Varianten:</p>
+<div id="brenn"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="v-werttreiber" hidden>
+<div class="in">
+<h2>Vom Messpunkt zum Projekt-EBIT</h2>
+<div class="row">
+<label class="small" for="w-proj">Projekt <select id="w-proj"></select></label>
+<label class="small" for="w-szen">Szenario <select id="w-szen"><option value="IST">Ist (Baseline)</option><option value="ZIEL">Ziel (Plattform)</option></select></label>
+</div>
+<div class="ebit"><h3>Projekt-EBIT je Anlage und Jahr</h3><span id="ebit-p" class="small"></span></div>
+<div class="tree" id="tree"></div>
+<h2 style="margin-top:40px">Projekt in vier Phasen</h2>
+<div class="steps" id="phasen"></div>
+<h2 style="margin-top:40px">Grösste Risiken</h2>
+<div class="cards" id="risiken"></div>
+</div>
+</section>
+
+<section class="band" id="v-erhebung" hidden>
+<div class="in">
+<h2>Erhebung bei der Besichtigung</h2>
+<p>Jede Antwort als gemessen, geschätzt oder offen notieren, Stunden getrennt nach eigenem Personal und Subunternehmern. Eingaben bleiben nur in diesem Browser. Mit «JSON kopieren» übernimmst du sie in <code>daten/08_projekte_messwerte.json</code>.</p>
+<div class="filters">
+<label for="e-proj">Projekt<select id="e-proj"></select></label>
+<label for="e-szen">Szenario<select id="e-szen"><option value="IST">Ist (Baseline)</option><option value="ZIEL">Ziel (Plattform)</option></select></label>
+<label for="e-block">Block<select id="e-block"><option value="">Alle</option></select></label>
+<label for="e-stern">Auswahl<select id="e-stern"><option value="">Alle Fragen</option><option value="1">Nur ★</option></select></label>
+<label for="e-such">Suche<input id="e-such" type="search" placeholder="Wort in der Frage"></label>
+</div>
+<details style="margin:14px 0" id="pdet">
+<summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Projektdaten für KPI (aus Controlling)</summary>
+<div class="mrow" style="margin-left:0" id="pform"></div>
+</details>
+<div class="row">
+<span id="e-stand" class="small"></span>
+<span style="flex:1"></span>
+<button class="ghost" id="b-bsp" type="button">Fiktive Beispielwerte laden</button>
+<button class="ghost" id="b-leer" type="button">Eingaben löschen</button>
+<button id="b-copy" type="button">JSON kopieren</button>
+</div>
+<p class="note" id="copy-msg" role="status"></p>
+<div id="fragen"></div>
+<details style="margin-top:24px">
+<summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Messwerte einfügen (JSON)</summary>
+<textarea id="imp" aria-label="Messwerte als JSON-Array"></textarea>
+<div class="row"><button id="b-imp" type="button">Übernehmen</button><span class="note" id="imp-msg"></span></div>
+</details>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>n==null||!isFinite(n)?'–':n.toLocaleString('de-CH',{maximumFractionDigits:d,minimumFractionDigits:d});
+const FILES=['01_wertschoepfungsstufen','02_hebel','03_kpi','04_plattform','05_komponenten','06_module','07_fragen','08_projekte_messwerte','09_referenz_schmid','10_projekt_risiken_unterlagen'];
+const COLS=[['S3_eigen','Eigenfertigung','S3','w'],['S3_einkauf','Einkauf','S3','w'],['S4_werk','Vormontage, FAT','S4','w'],['S5_baustelle','Baustelle','S5','b'],['S6_ibn','IBN','S6','b']];
+const KEY='pk-zustand-v1';
+let D,S,F,FR,KO,PR;
+
+const def={rollen:[],umfang:'',modul:'',brenn:'',szen:'IST',sel:'A1',ls:{},oe:{b:'',h:''},mw:[],proj:{},e:{proj:'P01',szen:'IST',block:'',stern:'',such:''},w:{proj:'P01',szen:'IST'}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const boot=async hot=>{
+  try{
+    const js=await Promise.all(FILES.map(f=>fetch('daten/'+f+'.json').then(r=>{if(!r.ok)throw new Error(f);return r.json()})));
+    D=Object.fromEntries(FILES.map((f,i)=>[f.slice(3),js[i]]));
+  }catch(e){$('laden').textContent='Die Daten konnten nicht geladen werden ('+e.message+'). Die Seite muss über einen Webserver laufen, z. B. python3 -m http.server im Ordner plattformkonzept.';return}
+  let ls={};try{ls=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  S={...structuredClone(def),...ls,...(hot&&Object.keys(hot).length?hot:{})};
+  S.e={...def.e,...S.e};S.w={...def.w,...S.w};S.oe={...def.oe,...S.oe};
+  if(!S.rollen.length)S.rollen=D.plattform.rollen.map(r=>r.id);
+  FR=Object.fromEntries(D.fragen.fragen.map(f=>[f.id,f]));
+  KO=Object.fromEntries(D.komponenten.komponenten.map(k=>[k.id,k]));
+  PR=Object.fromEntries(D.projekte_messwerte.projekte.map(p=>[p.id,p]));
+  $('laden').remove();
+  window.claude?.hot?.snapshot?.(()=>S);
+  setup();route();
+};
+
+const rolle=id=>D.plattform.rollen.find(r=>r.id===id);
+const pillR=id=>{const r=rolle(id);return `<span class="pill"><span class="dot" style="background:var(--${esc(id)})"></span>${esc(r?.name||id)}</span>`};
+const allMW=()=>[...D.projekte_messwerte.messwerte.map(m=>({...m,_q:'datei'})),...S.mw];
+const art=m=>FR[m.frage]?.messgroessen.find(x=>x.id===m.messgroesse);
+const isH=m=>{const a=art(m);return a&&a.art==='stunden'&&a.einheit==='h'&&m.wert!=null&&m.wert!==''};
+const projP=id=>({...PR[id],...(S.proj[id]||{})});
+const status=(proj,szen,fid)=>{
+  const rs=allMW().filter(m=>m.projekt===proj&&m.szenario===szen&&m.frage===fid&&m.wert!==''&&m.wert!=null);
+  if(rs.some(r=>r.status==='gemessen'))return'gemessen';
+  if(rs.some(r=>r.status==='geschaetzt'))return'geschaetzt';
+  return'offen';
+};
+
+const comps=()=>D.komponenten.komponenten.filter(k=>S.rollen.includes(k.rolle)&&(!S.umfang||k.umfang===S.umfang)&&(!S.modul||k.modul===S.modul)&&(!S.brenn||!k.brennstoffe||k.brennstoffe.includes(S.brenn)));
+
+const hoursBy=(szen,proj,kid)=>{
+  const o={};for(const s of D.wertschoepfungsstufen.stufen)o[s.id]=0;
+  for(const m of allMW()){if(m.szenario!==szen||(proj&&m.projekt!==proj)||!isH(m))continue;
+    if(kid&&FR[m.frage]?.komponente!==kid)continue;
+    if(kid===undefined){const k=FR[m.frage]?.komponente;if(k&&!vis.has(k))continue}
+    o[m.stufe||FR[m.frage].stufe]+=+m.wert}
+  return o;
+};
+let vis=new Set();
+
+const chain=()=>{
+  const cs=comps();vis=new Set(cs.map(k=>k.id));
+  const h=hoursBy(S.szen,null);
+  const cnt=sid=>cs.reduce((a,k)=>a+Object.entries(k.soll).filter(([key,v])=>v&&key.startsWith(sid+'_')).length,0);
+  const fq=sid=>D.fragen.fragen.filter(f=>f.stufe===sid).length;
+  $('chain').innerHTML=D.wertschoepfungsstufen.stufen.map(s=>{
+    const n=cnt(s.id),hs=h[s.id];
+    return `<div class="st ${esc(s.rolle)}"><b>${esc(s.nr)} · ${esc(s.ort)}</b><strong>${esc(s.name)}</strong>${
+      hs?`<span class="n">${fmt(hs)}</span> <span class="u">h ${S.szen==='IST'?'Ist':'Ziel'}</span>`:n?`<span class="n">${n}</span> <span class="u">Tätigkeiten</span>`:`<span class="n">${fq(s.id)}</span> <span class="u">Fragen</span>`}</div>`}).join('')+
+    `<div class="shift" style="grid-row:2"><i></i>verlagern</div>`;
+};
+
+const matrix=()=>{
+  const cs=comps();
+  const eig=cs.filter(k=>k.umfang==='EIGEN'),w=eig.filter(k=>k.soll.S4_werk),b=eig.filter(k=>k.soll.S5_baustelle||k.soll.S6_ibn);
+  $('finding').innerHTML=cs.length?`${w.length} von ${eig.length} eigenen Komponenten kommen vormontiert und geprüft aus dem Werk, <em>${b.length} brauchen noch eigene Arbeit auf der Baustelle</em>.`:'Keine Komponente passt zu den Filtern.';
+  let g='',rows='';
+  for(const k of cs){
+    if(k.gruppe!==g){g=k.gruppe;rows+=`<tr class="g"><td colspan="6">${esc(g)} · ${esc(D.komponenten.gruppen.find(x=>x.id===g)?.name)}</td></tr>`}
+    rows+=`<tr tabindex="0" data-k="${esc(k.id)}" class="${k.id===S.sel?'sel':''}"><td><span class="nm">${esc(k.id)} ${esc(k.name)}</span><br>${pillR(k.rolle)} ${k.modul?`<span class="pill">${esc(k.modul)}</span>`:''}</td>${
+      COLS.map(([key,, ,c])=>{const v=k.soll[key];return `<td class="c ${v?c:''}">${esc(v||'')}</td>`}).join('')}</tr>`;
+  }
+  $('mx').innerHTML=`<thead><tr><th>Komponente</th>${COLS.map(([,n,s,c])=>`<th class="${c}">${esc(s)} ${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+};
+
+const detail=()=>{
+  const k=KO[S.sel];if(!k){$('detail').innerHTML='';return}
+  const qs=D.fragen.fragen.filter(f=>f.komponente===k.id);
+  const pk=D.plattform.brennstoffpakete.pakete;
+  const h=hoursBy('IST',null,k.id),hz=hoursBy('ZIEL',null,k.id);
+  const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+  $('detail').innerHTML=`<h3>${esc(k.id)} ${esc(k.name)}</h3>
+  <p>${pillR(k.rolle)} <span class="pill">${k.umfang==='EIGEN'?'Eigenleistung':'Bauseitig'}</span> ${k.modul?`<span class="pill">Modul ${esc(k.modul)}</span>`:''}</p>
+  ${k.brennstoffe?`<p class="small">Brennstoffe: ${k.brennstoffe.map(b=>esc(pk.find(p=>p.id===b)?.name||b)).join(', ')}</p>`:''}
+  ${['festgelegt','hinweis','offen','ergaenzt'].filter(x=>k[x]).map(x=>`<p class="small"><b>${x==='offen'?'Offen':x==='festgelegt'?'Festgelegt':x==='ergaenzt'?'Ergänzt':'Hinweis'}:</b> ${esc(k[x])}</p>`).join('')}
+  <p class="small">Einordnung: ${k.rolle_quelle==='bestaetigt'?'bestätigt':k.rolle_quelle==='dokument'?'laut Dokument':'Annahme'}</p>
+  <p class="small"><b>Stunden</b> Ist ${fmt(sum(h))} h · Ziel ${fmt(sum(hz))} h</p>
+  <b class="small">Fragen zur Besichtigung</b>
+  ${qs.length?`<ul class="small">${qs.map(f=>`<li>${f.stern?'★ ':''}${esc(f.frage)} <span class="mut">(${esc(f.messgroessen.map(m=>m.einheit||m.art).join(', '))})</span></li>`).join('')}</ul>`:'<p class="small mut">Keine Frage direkt an diese Komponente.</p>'}`;
+};
+
+const hbars=()=>{
+  const ist=hoursBy('IST',null),zi=hoursBy('ZIEL',null);
+  const mx=Math.max(1,...Object.values(ist),...Object.values(zi));
+  const tot=Object.values(ist).reduce((a,b)=>a+b,0)+Object.values(zi).reduce((a,b)=>a+b,0);
+  $('h-note').textContent=tot?'Summe aller Projekte, Ist gegen Ziel, gefiltert wie die Matrix.':'Noch keine Stundenwerte. Erfasse sie unter «Erhebung».';
+  $('h-bars').innerHTML=tot?D.wertschoepfungsstufen.stufen.map(s=>`<div class="bar"><span>${esc(s.nr)} ${esc(s.name.split(' ')[0])}</span><div><div class="tr"><span style="width:${ist[s.id]/mx*100}%;background:var(--ember)"></span></div><div class="tr" style="margin-top:3px"><span style="width:${zi[s.id]/mx*100}%;background:var(--teal)"></span></div></div><span class="v">${fmt(ist[s.id])}<br>${fmt(zi[s.id])}</span></div>`).join('')+'<p class="note"><span class="dot" style="background:var(--ember)"></span> Ist &nbsp; <span class="dot" style="background:var(--teal)"></span> Ziel</p>':'';
+};
+
+const vWert=()=>{chain();matrix();detail();hbars()};
+
+const vPlatt=()=>{
+  const ks=D.komponenten.komponenten,n=ks.length;
+  $('rollenbar').innerHTML=D.plattform.rollen.map(r=>{const c=ks.filter(k=>k.rolle===r.id).length;return c?`<span style="width:${c/n*100}%;background:var(--${esc(r.id)})" title="${esc(r.name)}">${c}</span>`:''}).join('');
+  $('rollen').innerHTML=D.plattform.rollen.map(r=>{const l=ks.filter(k=>k.rolle===r.id);return `<div class="card"><h3><span class="dot" style="background:var(--${esc(r.id)})"></span> ${esc(r.name)}</h3><p class="small mut">${esc(r.beschreibung)}</p><p class="small">${l.map(k=>esc(k.id+' '+k.name)).join('<br>')}</p></div>`}).join('');
+  $('module').innerHTML=D.module.module.map(m=>{const l=ks.filter(k=>k.modul===m.id);return `<div class="card"><h3>${esc(m.id)} ${esc(m.name)}</h3><p class="small">${esc(m.inhalt)}</p><p class="small"><b>Prüfung im Werk:</b> ${esc(m.pruefung_werk)}<br><b>Rest Baustelle:</b> ${esc(m.rest_baustelle)}</p><p class="small mut">${l.map(k=>esc(k.id)).join(', ')} · Masse ${m.masse_mm?esc(m.masse_mm):'offen'}</p></div>`}).join('');
+  const ut=D.referenz_schmid.utsr_typen,ix=c=>ut.spalten.indexOf(c);
+  const B=+S.oe.b,H=+S.oe.h;
+  const rows=D.plattform.leistungsstufen.stufen.map(s=>{
+    const t=ut.zeilen.find(z=>z[0]===s.typen_kw[0]);
+    const fit=B&&H?(t[ix('breite_mm')]<=B&&t[ix('hoehe_mm')]<=H):null;
+    return {s,t,fit};
+  });
+  const inU=rows.filter(r=>S.ls[r.s.id]);
+  $('ls-sum').textContent=inU.length?`${inU.length} Baugrössen gewählt, ${fmt(Math.min(...inU.map(r=>r.s.typen_kw[0])))} bis ${fmt(Math.max(...inU.map(r=>r.s.typen_kw.at(-1))))} kW`:'Noch keine Baugrösse gewählt';
+  $('ls').innerHTML=`<thead><tr><th>Zur Plattform</th><th>Baugrösse</th><th>Typen kW</th><th>L × B × H mm</th><th>Gewicht mit Wasser</th><th>Passt durch Öffnung</th></tr></thead><tbody>${rows.map(({s,t,fit})=>`<tr${s.referenzanlage?' style="background:var(--teal2)"':''}><td><input type="checkbox" id="ls-${esc(s.id)}" data-ls="${esc(s.id)}" ${S.ls[s.id]?'checked':''} aria-label="${esc(s.name)} zur Plattform" style="width:22px;height:22px;min-height:0"></td><td>${esc(s.id)}${s.referenzanlage?' · Referenz':''}</td><td>${esc(s.typen_kw.join(' / '))}</td><td>${fmt(t[ix('laenge_mm')])} × ${fmt(t[ix('breite_mm')])} × ${fmt(t[ix('hoehe_mm')])}</td><td>${fmt(t[ix('gewicht_mit_wasser_kg')]/1000,1)} t</td><td>${fit==null?'<span class="mut">Öffnung eingeben</span>':`<span class="fit ${fit?'ja':'nein'}">${fit?'Ja':'Nein, teilen'}</span>`}</td></tr>`).join('')}</tbody>`;
+  $('laender').innerHTML=`<thead><tr><th>Land</th><th>Staub</th><th>NOx</th><th>CO</th><th>O₂-Bezug</th><th>Geltung</th></tr></thead><tbody>${D.plattform.laenderpakete.map(l=>{const e=l.emission,v=x=>x==null?'–':fmt(x)+' mg/m³';return `<tr><td><b>${esc(l.name)}</b>${l.status==='offen'?' <span class="pill">offen</span>':''}</td><td>${v(e.staub_mg_m3)}</td><td>${e.nox_hinweis?esc(e.nox_hinweis):v(e.nox_mg_m3)}</td><td>${v(e.co_mg_m3)}</td><td>${e.o2_bezug_pct==null?'–':esc(e.o2_bezug_pct)+' %'}</td><td>${l.quelle_url?`<a href="${esc(l.quelle_url)}">${esc(l.geltung)}</a>`:esc(l.geltung)}</td></tr>`}).join('')}</tbody>`;
+  $('laender-note').textContent=D.plattform.laenderpaket_hinweis+' '+D.plattform.regulatorik_eu.map(r=>`${r.name} gilt ab ${r.gilt_ab.split('-').reverse().join('.')} für ${r.betrifft}.`).join(' ');
+  $('brenn').innerHTML=D.plattform.brennstoffpakete.pakete.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><p class="small mut">${p.wassergehalt?'Wassergehalt '+esc(p.wassergehalt):''}</p><p class="small">${p.moegliche_foerdertechnik.map(k=>esc(k+' '+(KO[k]?.name||''))).join('<br>')}</p></div>`).join('');
+};
+
+const kpis=(proj,szen)=>{
+  const p=projP(proj),h=hoursBy(szen,proj,null);
+  const h3=h.S3+h.S4,bau=h.S5+h.S6;
+  const kosten=allMW().filter(m=>m.projekt===proj&&m.szenario===szen&&art(m)?.art==='kosten'&&FR[m.frage].hebel.includes('H2')&&m.wert!=='').reduce((a,m)=>a+ +m.wert,0);
+  const ps=Object.keys(PR).map(projP).filter(x=>x.wartungsvertrag!=null&&x.wartungsvertrag!=='');
+  const dz=p.datum_design_freeze&&p.datum_abnahme?(new Date(p.datum_abnahme)-new Date(p.datum_design_freeze))/6048e5:null;
+  return{
+    K1:h3+bau?{v:h3/(h3+bau)*100,t:fmt(h3/(h3+bau)*100)+' %'}:{t:'Stunden fehlen'},
+    K2:bau&&+p.leistung_mw?{t:fmt(bau/p.leistung_mw)+' h/MW'}:{t:bau?'Leistung fehlt':'Stunden fehlen'},
+    K3:dz!=null?{t:fmt(dz,1)+' Wochen'}:{t:'Daten fehlen'},
+    K4:kosten&&+p.auftragswert?{t:fmt(kosten/p.auftragswert*100,1)+' %'}:{t:kosten?'Auftragswert fehlt':'Kosten fehlen'},
+    K5:ps.length?{t:fmt(ps.filter(x=>x.wartungsvertrag===true||x.wartungsvertrag==='ja').length/ps.length*100)+' %'}:{t:'Daten fehlen'}
+  };
+};
+
+const vTreib=()=>{
+  const {proj,szen}=S.w,K=kpis(proj,szen);
+  $('ebit-p').textContent='Aus dem Controlling: '+D.hebel.controlling_parameter.map(c=>c.name).join(', ')+'.';
+  $('tree').innerHTML=D.hebel.hebel.map(h=>{
+    const qs=D.fragen.fragen.filter(f=>f.hebel.includes(h.id));
+    const c={gemessen:0,geschaetzt:0,offen:0};qs.forEach(f=>c[status(proj,szen,f.id)]++);
+    const n=qs.length||1;
+    return `<div class="hb"><div><h3>${esc(h.id)} ${esc(h.name)}</h3><p class="small mut">${esc(h.wirkung)}</p></div>
+    <div class="small"><b>${qs.length} ${qs.length===1?'Frage':'Fragen'}</b>, davon ${qs.filter(f=>f.stern).length} ★<div class="prog"><span style="width:${c.gemessen/n*100}%;background:var(--teal)"></span><span style="width:${c.geschaetzt/n*100}%;background:var(--STUFE)"></span></div>${c.gemessen} gemessen · ${c.geschaetzt} geschätzt · ${c.offen} offen</div>
+    <div>${h.kpi.map(k=>{const d=D.kpi.kpi.find(x=>x.id===k);return `<div class="kpi"><span class="small mut">${esc(k)} ${esc(d.name)} (${d.richtung==='hoch'?'höher ist besser':'tiefer ist besser'})</span><div class="val${K[k].v==null&&!/\d/.test(K[k].t)?' na':''}">${esc(K[k].t)}</div><span class="small mut">${esc(d.formel)}</span></div>`}).join('')}</div></div>`}).join('');
+  const r=D.projekt_risiken_unterlagen;
+  $('phasen').innerHTML=r.phasen.map(p=>`<div><b>${esc(p.nr)} ${esc(p.name)}</b>${esc(p.inhalt)}<br><span class="mut">Gate: ${esc(p.gate)}</span></div>`).join('');
+  $('risiken').innerHTML=r.risiken.map(x=>`<div class="card"><p>${esc(x.text)}</p><p class="small mut">${Object.entries(x.betrifft).map(([k,v])=>esc(k[0].toUpperCase()+k.slice(1))+': '+esc(v.join(', '))).join(' · ')}</p></div>`).join('');
+};
+
+const getV=(f,mg,pers)=>S.mw.find(m=>m.projekt===S.e.proj&&m.szenario===S.e.szen&&m.frage===f&&m.messgroesse===mg&&(m.personal??null)===pers);
+const vErh=()=>{
+  const {proj,szen,block,stern,such}=S.e;
+  const qs=D.fragen.fragen.filter(f=>(!block||f.block===block)&&(!stern||f.stern)&&(!such||f.frage.toLowerCase().includes(such.toLowerCase())));
+  const all=D.fragen.fragen,c={gemessen:0,geschaetzt:0,offen:0};all.forEach(f=>c[status(proj,szen,f.id)]++);
+  $('e-stand').textContent=`${PR[proj].name}: ${c.gemessen} gemessen, ${c.geschaetzt} geschätzt, ${c.offen} offen von ${all.length} Fragen`;
+  const open=new Set([...document.querySelectorAll('#fragen details[open]')].map(d=>d.dataset.f));
+  $('fragen').innerHTML=qs.length?qs.map(f=>{
+    const st=status(proj,szen,f.id);
+    const kn=f.komponente?KO[f.komponente]?.name:f.thema;
+    const lines=f.messgroessen.flatMap(m=>m.art==='stunden'&&f.eigen_sub?[[m,'eigen'],[m,'sub']]:[[m,null]]);
+    return `<details class="q" data-f="${esc(f.id)}" ${open.has(f.id)?'open':''}><summary><span class="id">${esc(f.id)}</span><span>${f.stern?'★ ':''}${esc(f.frage)}<br><span class="small mut">${esc(kn||'')} · Stufe ${esc(f.stufe.slice(1))}${f.wen_fragen?' · '+esc(f.wen_fragen):''}</span></span><span class="st2 pill" style="background:${st==='gemessen'?'var(--teal)':st==='geschaetzt'?'var(--STUFE)':'var(--soft)'};color:${st==='offen'?'inherit':'#fff'}">${st==='geschaetzt'?'geschätzt':st}</span></summary>
+    ${lines.map(([m,p])=>{const v=getV(f.id,m.id,p)||{},id=`${f.id}-${m.id}-${p||'x'}`;return `<div class="mrow" data-f="${esc(f.id)}" data-m="${esc(m.id)}" data-p="${esc(p||'')}"><span class="lbl">${esc(m.id.replace(/_/g,' '))}${p?' · '+(p==='eigen'?'eigenes Personal':'Subunternehmer'):''}${m.einheit?' ('+esc(m.einheit)+')':''}</span>
+    <label for="w-${id}">Wert<input id="w-${id}" data-x="wert" ${m.art==='text'?'type="text"':'type="number" inputmode="decimal" step="any"'} value="${esc(v.wert??'')}"></label>
+    <label for="s-${id}">Status<select id="s-${id}" data-x="status">${['offen','geschaetzt','gemessen'].map(o=>`<option value="${o}" ${(v.status||'offen')===o?'selected':''}>${o==='geschaetzt'?'geschätzt':o}</option>`).join('')}</select></label>
+    ${f.messgroessen.length&&m.art!=='text'?`<label for="t-${id}">Stufe<select id="t-${id}" data-x="stufe">${D.wertschoepfungsstufen.stufen.map(s=>`<option value="${s.id}" ${(v.stufe||f.stufe)===s.id?'selected':''}>${s.nr} ${esc(s.name.split(' ')[0])}</option>`).join('')}</select></label>`:''}
+    <label for="q-${id}">Quelle<input id="q-${id}" data-x="quelle" type="text" value="${esc(v.quelle??'')}" placeholder="z. B. Nachkalkulation"></label></div>`}).join('')}</details>`}).join(''):'<p class="empty">Keine Frage passt zu den Filtern.</p>';
+  const p=projP(proj);
+  $('pform').innerHTML=[['leistung_mw','Leistung (MW)','number'],['auftragswert','Auftragswert (CHF)','number'],['datum_design_freeze','Design-Freeze','date'],['datum_abnahme','Abnahme','date']].map(([k,l,t])=>`<label for="p-${k}">${l}<input id="p-${k}" data-p="${k}" type="${t}" ${t==='number'?'step="any" inputmode="decimal"':''} value="${esc(p[k]??'')}"></label>`).join('')+`<label for="p-wv">Wartungsvertrag<select id="p-wv" data-p="wartungsvertrag"><option value="">offen</option><option value="ja" ${p.wartungsvertrag===true||p.wartungsvertrag==='ja'?'selected':''}>ja</option><option value="nein" ${p.wartungsvertrag===false||p.wartungsvertrag==='nein'?'selected':''}>nein</option></select></label>`;
+};
+
+const setMW=(row,x,val)=>{
+  const {proj,szen}=S.e,f=row.dataset.f,mg=row.dataset.m,p=row.dataset.p||null;
+  let m=getV(f,mg,p);
+  if(!m){const a=FR[f].messgroessen.find(z=>z.id===mg);m={projekt:proj,szenario:szen,frage:f,messgroesse:mg,personal:p,stufe:FR[f].stufe,wert:null,einheit:a.einheit,status:'offen',quelle:null,bemerkung:null};S.mw.push(m)}
+  m[x]=x==='wert'?(val===''?null:(FR[f].messgroessen.find(z=>z.id===mg).art==='text'?val:+val)):(val||null);
+  if(x==='wert'&&val!==''&&m.status==='offen'){m.status='geschaetzt';row.querySelector('[data-x=status]').value='geschaetzt'}
+  if(x==='status'&&!val)m.status='offen';
+  S.mw=S.mw.filter(z=>z.wert!=null||z.quelle);
+  save();
+};
+
+const views={wertschoepfung:vWert,plattform:vPlatt,werttreiber:vTreib,erhebung:vErh};
+const route=()=>{
+  let v=location.hash.slice(1);if(!views[v])v='wertschoepfung';
+  for(const k in views)$('v-'+k).hidden=k!==v;
+  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  chain();views[v]();
+};
+
+const opts=(sel,list,val)=>{$(sel).insertAdjacentHTML('beforeend',list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(''));$(sel).value=val??''};
+
+const setup=()=>{
+  $('f-rolle').innerHTML=D.plattform.rollen.map(r=>`<button type="button" class="chip" data-r="${esc(r.id)}" aria-pressed="${S.rollen.includes(r.id)}"><span class="dot" style="background:var(--${esc(r.id)})"></span>${esc(r.name)}</button>`).join('');
+  opts('f-modul',D.module.module.map(m=>[m.id,m.id+' '+m.name]),S.modul);
+  opts('f-brenn',D.plattform.brennstoffpakete.pakete.map(p=>[p.id,p.name]),S.brenn);
+  $('f-umfang').value=S.umfang;$('f-szen').value=S.szen;
+  const pl=D.projekte_messwerte.projekte.map(p=>[p.id,p.id+' '+p.name]);
+  opts('w-proj',pl,S.w.proj);opts('e-proj',pl,S.e.proj);$('w-szen').value=S.w.szen;$('e-szen').value=S.e.szen;
+  opts('e-block',[['A','A Brennstoff'],['B','B Feuerung'],['C','C Kessel'],['D','D Abgas'],['E','E Hydraulik, Elektro'],['F','F Gebäude'],['X','Ablauf'],['Q','Querschnitt']],S.e.block);
+  $('e-stern').value=S.e.stern;$('e-such').value=S.e.such;$('oe-b').value=S.oe.b;$('oe-h').value=S.oe.h;
+
+  $('f-rolle').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;S.rollen=S.rollen.includes(r)?S.rollen.filter(x=>x!==r):[...S.rollen,r];b.setAttribute('aria-pressed',S.rollen.includes(r));save();vWert()});
+  for(const [id,k] of [['f-umfang','umfang'],['f-modul','modul'],['f-brenn','brenn'],['f-szen','szen']])$(id).addEventListener('change',e=>{S[k]=e.target.value;save();vWert()});
+  const pick=e=>{const t=e.target.closest('tr[data-k]');if(!t)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();S.sel=t.dataset.k;save();matrix();detail()};
+  $('mx').addEventListener('click',pick);$('mx').addEventListener('keydown',pick);
+  $('ls').addEventListener('change',e=>{const c=e.target.closest('[data-ls]');if(!c)return;S.ls[c.dataset.ls]=c.checked;save();vPlatt()});
+  for(const k of ['b','h'])$('oe-'+k).addEventListener('input',e=>{S.oe[k]=e.target.value;save();vPlatt()});
+  for(const [id,k] of [['w-proj','proj'],['w-szen','szen']])$(id).addEventListener('change',e=>{S.w[k]=e.target.value;save();vTreib()});
+  for(const [id,k] of [['e-proj','proj'],['e-szen','szen'],['e-block','block'],['e-stern','stern']])$(id).addEventListener('change',e=>{S.e[k]=e.target.value;save();vErh()});
+  $('e-such').addEventListener('input',e=>{S.e.such=e.target.value;save();vErh()});
+  $('fragen').addEventListener('change',e=>{const row=e.target.closest('.mrow');if(!row)return;setMW(row,e.target.dataset.x,e.target.value);const d=row.closest('details'),st=status(S.e.proj,S.e.szen,d.dataset.f),p=d.querySelector('.st2');p.textContent=st==='geschaetzt'?'geschätzt':st;p.style.background=st==='gemessen'?'var(--teal)':st==='geschaetzt'?'var(--STUFE)':'var(--soft)';p.style.color=st==='offen'?'inherit':'#fff';const c={gemessen:0,geschaetzt:0,offen:0};D.fragen.fragen.forEach(f=>c[status(S.e.proj,S.e.szen,f.id)]++);$('e-stand').textContent=`${PR[S.e.proj].name}: ${c.gemessen} gemessen, ${c.geschaetzt} geschätzt, ${c.offen} offen von ${D.fragen.fragen.length} Fragen`});
+  $('pform').addEventListener('change',e=>{const k=e.target.dataset.p;if(!k)return;const id=S.e.proj;S.proj[id]={...(S.proj[id]||{}),[k]:e.target.type==='number'?(e.target.value===''?null:+e.target.value):(e.target.value||null)};save()});
+  $('b-copy').addEventListener('click',async()=>{
+    const out=JSON.stringify({messwerte:S.mw.map(({_q,...m})=>m),projekte:S.proj},null,1);
+    try{await navigator.clipboard.writeText(out);$('copy-msg').textContent=`${S.mw.length} Messwerte und Projektdaten kopiert.`}
+    catch(e){$('imp').value=out;$('imp').closest('details').open=true;$('copy-msg').textContent='Kopieren nicht erlaubt: der Text steht unten im Feld zum Markieren.'}
+  });
+  $('b-leer').addEventListener('click',()=>{if($('b-leer').dataset.ok){S.mw=[];S.proj={};save();delete $('b-leer').dataset.ok;$('b-leer').textContent='Eingaben löschen';vErh()}else{$('b-leer').dataset.ok=1;$('b-leer').textContent='Wirklich löschen?'}});
+  $('b-bsp').addEventListener('click',()=>{
+    const q='Beispiel, fiktiv',r=(f,mg,p,stufe,w,sz='IST')=>({projekt:'P01',szenario:sz,frage:f,messgroesse:mg,personal:p,stufe,wert:w,einheit:'h',status:'geschaetzt',quelle:q,bemerkung:null});
+    const ist=[['A_01','stunden','eigen',64],['A_01','stunden','sub',40],['B_01','montage_stunden','sub',120],['C_01','pruef_stunden','eigen',32],['C_03','stunden','sub',180],['D_01','stunden','eigen',96],['E_04','stunden','sub',420],['B_05','stunden_je_gewerk','eigen',48]];
+    S.mw=S.mw.filter(m=>m.quelle!==q);
+    for(const [f,mg,p,w] of ist){S.mw.push(r(f,mg,p,'S5',w));S.mw.push(r(f,mg,p,'S4',Math.round(w*.7),'ZIEL'));S.mw.push(r(f,mg,p,'S5',Math.round(w*.3),'ZIEL'))}
+    save();vErh();$('copy-msg').textContent='Fiktive Beispielwerte für P01 geladen (Quelle «Beispiel, fiktiv»). Vor dem Kopieren löschen.';
+  });
+  $('b-imp').addEventListener('click',()=>{
+    try{const j=JSON.parse($('imp').value);const a=Array.isArray(j)?j:j.messwerte;if(!Array.isArray(a))throw 0;
+      const ok=a.filter(m=>FR[m.frage]&&PR[m.projekt]);S.mw=[...S.mw,...ok.map(m=>({...m}))];if(j.projekte)S.proj={...S.proj,...j.projekte};save();vErh();$('imp-msg').textContent=`${ok.length} Messwerte übernommen.`}
+    catch(e){$('imp-msg').textContent='Kein gültiges JSON mit Messwerten.'}
+  });
+  addEventListener('hashchange',route);
+  addEventListener('claude:export',e=>e.detail.setRows('#mx',D.komponenten.komponenten.map(k=>({Komponente:k.id+' '+k.name,Rolle:rolle(k.rolle)?.name,Umfang:k.umfang,Modul:k.modul||'',...Object.fromEntries(COLS.map(([key,n,s])=>[s+' '+n,k.soll[key]||'']))}))));
+};
+
+const h=window.claude?.hot;
+h?.ready?h.ready(d=>boot(d)):boot(h?.data??{});
+}
+</script>
+</body>
+</html>
