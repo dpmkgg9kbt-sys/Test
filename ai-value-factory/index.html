@@ -159,8 +159,6 @@ dt{font-weight:700}dd{color:var(--mute)}
 .path li:nth-child(3) a{background:var(--fir);color:#fff}.path li:nth-child(3) .time{color:var(--champ)}
 .path b{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin-block:6px 8px}.path .time{margin:0}.path a>span:not(.time){font-size:16px;line-height:1.4}
 .path .det{margin-top:auto;padding-top:14px;align-self:flex-start;font-style:normal;font-weight:700;font-size:16px;color:var(--hot)}.path li:nth-child(3) .det{color:var(--champ)}
-.opt{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;align-items:center;margin-top:28px;padding-top:24px;border-top:1px solid #a9b5ac}
-.opt ul{display:flex;flex-wrap:wrap;gap:8px}.opt a{display:inline-block;padding:9px 17px;border:1px solid #9aa89f;border-radius:99px;font-size:16px;text-decoration:none}.opt a:hover{border-color:var(--hot);color:var(--hot)}
 .line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.1fr);gap:10px 40px;padding-block:24px;border-top:1px solid #a9b5ac}
 .line h3{font-size:22px;line-height:1.2;letter-spacing:-.02em}.line .time{margin-top:4px;font-size:16px}.line .state{margin-top:8px}
 .line>div>p:not(.time){font-weight:600}
@@ -229,7 +227,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  footer .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:860px){.frame{gap:34px}.frame>li+li::before{left:50%}.frame>li+li::after{left:calc(50% - 4px)}}
-@media(max-width:1000px){.path{grid-template-columns:minmax(0,1fr)}.path li,.path li:nth-child(n){min-height:0}.path a{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 18px}.path b{margin:0}.path a>span:not(.time){grid-column:2}.path .det{grid-row:1;grid-column:3;margin:0;padding:0;align-self:center}.opt,.line,.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.path{grid-template-columns:minmax(0,1fr)}.path li,.path li:nth-child(n){min-height:0}.path a{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 18px}.path b{margin:0}.path a>span:not(.time){grid-column:2}.path .det{grid-row:1;grid-column:3;margin:0;padding:0;align-self:center}.line,.row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  .path a{grid-template-columns:minmax(0,1fr) auto}.path b,.path a>span:not(.time){grid-column:1/-1}.path .det{grid-column:2}.line dl{grid-template-columns:minmax(0,1fr)}
  .frame ul{grid-auto-flow:row;grid-template-columns:1fr 1fr}.frame ul li:last-child:nth-child(odd){grid-column:1/-1}
@@ -382,7 +380,6 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
   <h2>Die Übersicht.</h2>
   <ol class="path gap" id="path"></ol>
   <div class="beg"><h3>Transformationsbegleitung über alle Schritte</h3><p>Consultants begleiten Führung und Fachbereich vom Zielbild bis zur Verankerung im Alltag. Ein Transformationsagent unterstützt dabei: Er macht Fortschritt, offene Entscheide und Schulungsbedarf sichtbar und dokumentiert Freigaben.</p></div>
-  <div class="opt"><h3>Sieben Hebel für Ihren Value Sprint</h3><ul id="opt"></ul></div>
  </div>
  <div class="white band"><div class="w">
   <h2>Die Leistungen im Detail.</h2>
@@ -392,15 +389,6 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
   <h2>Wählen Sie den Hebel, <em>der sich zuerst lohnt.</em></h2>
   <p class="lead">Ein Value Sprint löst ein konkretes Kosten-, Margen- oder Cash-Problem. Umfang und Ziele legen wir nach dem Value Diagnostic gemeinsam fest.</p>
   <div class="gap" id="sprintlist"></div>
- </div></div>
- <div class="stone band"><div class="w">
-  <h2>Der Sprint in 20 Tagen, <em>am Beispiel Cash &amp; Value.</em></h2>
-  <ol class="steps gap">
-   <li><span>Tag 1 bis 2</span><h3>Daten und Baseline</h3><p>Datenfreigabe, finanzielle Ausgangslage und erster Forecast.</p></li>
-   <li><span>Tag 3 bis 6</span><h3>Potenziale und Massnahmen</h3><p>Werthebel bewerten, Regeln festlegen, Massnahmen priorisieren.</p></li>
-   <li><span>Tag 7 bis 20</span><h3>Umsetzung und Nachweis</h3><p>Massnahmen umsetzen, Wirkung überwachen, Prüfung durch Finance.</p></li>
-  </ol>
-  <p class="mute small gap">Geplanter Rahmen ab Kickoff nach Datenfreigabe.</p>
  </div></div>
  <div class="white band"><div class="w">
   <h2>Der Ausbau folgt den Erträgen.</h2>
@@ -426,6 +414,15 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <li><h3>Abnehmen und messen</h3><p>Nach der Abnahme wird die Wirkung laufend gegen die Baseline gemessen.</p></li>
   </ol>
  </div>
+ <div class="stone band"><div class="w">
+  <h2>Der Sprint in 20 Tagen, <em>am Beispiel Cash &amp; Value.</em></h2>
+  <ol class="steps gap">
+   <li><span>Tag 1 bis 2</span><h3>Daten und Baseline</h3><p>Datenfreigabe, finanzielle Ausgangslage und erster Forecast.</p></li>
+   <li><span>Tag 3 bis 6</span><h3>Potenziale und Massnahmen</h3><p>Werthebel bewerten, Regeln festlegen, Massnahmen priorisieren.</p></li>
+   <li><span>Tag 7 bis 20</span><h3>Umsetzung und Nachweis</h3><p>Massnahmen umsetzen, Wirkung überwachen, Prüfung durch Finance.</p></li>
+  </ol>
+  <p class="mute small gap">Geplanter Rahmen ab Kickoff nach Datenfreigabe.</p>
+ </div></div>
  <div class="dark band"><div class="w">
   <h2>Gezählt wird nur, <em>was Finance bestätigt.</em></h2>
   <p class="lead mute">Der finanzielle Wirkungsnachweis führt jeden Effekt von der Erwartung bis zum Nachweis.</p>
@@ -665,7 +662,7 @@ const line = (id, name, time, st, lab, intro, cells) => `<article class="line" i
 $('sprintlist').innerHTML = SPR.map(s => line(slug(s[0]), s[0], s[2], s[6], s[7], s[1], [['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])).join('');
 $('leist').innerHTML = LEI.map((l, i) => line('l-' + i, l[0], l[1], l[7] || 'ok', l[8], l[3], [['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])).join('');
 $('path').innerHTML = LEI.map((l, i) => `<li><a href="#l-${i}"><span class="time">${['120 Minuten', '10 Tage', '20 Tage', 'Je Prozess', 'Laufend'][i]}</span><b>${l[0]}</b><span>${l[2]}</span><em class="det">Details →</em></a></li>`).join('');
-$('wegs').innerHTML = $('opt').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}">${esc(s[0])}</a></li>`).join('');
+$('wegs').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}">${esc(s[0])}</a></li>`).join('');
 
 // Situationswähler
 let cur = 0;
