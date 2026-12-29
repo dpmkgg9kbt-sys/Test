@@ -215,7 +215,8 @@ label output{float:right;color:var(--hot)}
 .bars .neg i{background:#e2917a}.bars .sum i{background:var(--champ)}
 .bars output{text-align:right;font-weight:700}
 
-form{display:grid;gap:20px}
+form{display:grid;gap:20px}.ways h2{font-size:28px;outline:none}.lead+.ways{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}.ways p{margin:8px 0 20px}.two[hidden]{display:none}
+.ways .more{margin-top:8px;padding:0;background:none;border-width:0 0 1px;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer}.ways .more[hidden]{display:none}
 .err{color:#a3341a;font-weight:700}.err:empty{display:none}
 #note{white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:6px;background:var(--mist);font-size:16px}
 
@@ -598,19 +599,20 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  <div class="w band split">
   <div>
    <p class="lead" style="margin-top:0">Im Scoping-Gespräch von 120 Minuten stehen Ihre Erwartungen und Potenziale im Zentrum. Sie lernen den Ansatz mit Value Diagnostic und Value Sprint kennen und erfahren, welche Informationen dafür nötig sind.</p>
-   <p id="termin" hidden style="margin-top:26px"><a class="btn" target="_blank" rel="noopener">Termin vereinbaren</a></p>
+   <div class="ways"><h2>Direkt einen Termin vereinbaren</h2><p class="mute">Wählen Sie ein Datum für Ihr Scoping-Gespräch.</p><a class="btn" id="termin" href="#kontakt">Termin vereinbaren</a></div>
   </div>
   <div>
    <form id="form" novalidate>
-    <h2 style="font-size:28px">Anfrage stellen</h2>
+    <div class="ways"><h2 id="f-titel" tabindex="-1">Oder eine Anfrage stellen</h2><button class="more" id="f-weg" type="button" hidden>Stattdessen eine Anfrage stellen</button></div>
+    <div class="two" id="f-wunsch" hidden><label for="f-dat">Wunschdatum<input id="f-dat" type="date"></label><label for="f-zeit">Tageszeit<select id="f-zeit"><option>Vormittag</option><option>Nachmittag</option></select></label></div>
     <div class="two"><label for="f-name">Name<input id="f-name" autocomplete="name"></label><label for="f-firma">Unternehmen<input id="f-firma" autocomplete="organization"></label></div>
     <label for="f-mail">Geschäftliche E-Mail<input id="f-mail" type="email" autocomplete="email"></label>
     <div class="two"><label for="f-sit">Ihre Situation<select id="f-sit"></select></label><label for="f-heb">Interesse<select id="f-heb"></select></label></div>
     <label for="f-text">Ihre Nachricht<textarea id="f-text" rows="4"></textarea></label>
     <p class="err" id="err" role="alert"></p>
-    <div><button class="btn">Anfrage erstellen</button></div>
+    <div><button class="btn" id="f-los">Anfrage erstellen</button></div>
    </form>
-   <div id="done" hidden><h3>Ihre Anfrage ist bereit.</h3><p class="mute" style="margin-block:8px 18px" id="donetxt"></p><div id="note"></div><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><button class="btn" id="copy" type="button">Text kopieren</button><button class="more" id="back" type="button" style="margin:0;background:none;border-width:0 0 1px;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer">Angaben ändern</button></p></div>
+   <div id="done" hidden><h3 id="donetit"></h3><p class="mute" style="margin-block:8px 18px" id="donetxt"></p><div id="note"></div><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><button class="btn" id="copy" type="button">Text kopieren</button><button class="more" id="back" type="button" style="margin:0;background:none;border-width:0 0 1px;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer">Angaben ändern</button></p></div>
   </div>
  </div>
 </section>
@@ -696,15 +698,22 @@ const calc = () => {
 };
 document.querySelector('.calc').addEventListener('input', calc); calc();
 
-// Kontakt
-if (TERMIN) { $('termin').firstElementChild.href = TERMIN; $('termin').hidden = false; }
+// Kontakt: mit Buchungslink öffnet der Knopf den Kalender, sonst fragt das Formular den Wunschtermin ab
+let wunsch = false;
+const weg = t => { wunsch = t; $('done').hidden = true; $('form').hidden = false; $('form').style.display = ''; $('err').textContent = '';
+ $('f-titel').textContent = t ? 'Ihr Wunschtermin' : 'Oder eine Anfrage stellen'; $('f-wunsch').hidden = $('f-weg').hidden = !t; $('f-los').textContent = t ? 'Terminwunsch erstellen' : 'Anfrage erstellen'; $('f-titel').focus({ preventScroll: true }); $('f-titel').scrollIntoView({ block: 'center' }); };
+if (TERMIN) { $('termin').href = TERMIN; $('termin').target = '_blank'; $('termin').rel = 'noopener'; }
+else $('termin').onclick = e => { e.preventDefault(); weg(true); };
+$('f-weg').onclick = () => weg(false);
+{ const d = new Date(Date.now() + 864e5); $('f-dat').min = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 $('form').onsubmit = e => {
  e.preventDefault();
  const v = i => $(i).value.trim();
- const bad = !v('f-name') ? ['f-name', 'Bitte geben Sie Ihren Namen an.'] : !v('f-firma') ? ['f-firma', 'Bitte geben Sie Ihr Unternehmen an.'] : !/^\S+@\S+\.\S+$/.test(v('f-mail')) ? ['f-mail', 'Bitte geben Sie eine gültige E-Mail-Adresse an.'] : 0;
+ const bad = !v('f-name') ? ['f-name', 'Bitte geben Sie Ihren Namen an.'] : !v('f-firma') ? ['f-firma', 'Bitte geben Sie Ihr Unternehmen an.'] : !/^\S+@\S+\.\S+$/.test(v('f-mail')) ? ['f-mail', 'Bitte geben Sie eine gültige E-Mail-Adresse an.'] : wunsch && (!v('f-dat') || v('f-dat') < $('f-dat').min) ? ['f-dat', 'Bitte wählen Sie ein Datum ab morgen.'] : 0;
  $('err').textContent = bad ? bad[1] : ''; if (bad) return $(bad[0]).focus();
- $('note').textContent = `Anfrage Scoping-Gespräch (120 Minuten)\n\nName: ${v('f-name')}\nUnternehmen: ${v('f-firma')}\nE-Mail: ${v('f-mail')}\nSituation: ${v('f-sit')}\nInteresse: ${v('f-heb')}` + (v('f-text') ? `\n\nNachricht:\n${v('f-text')}` : '');
- $('donetxt').textContent = EMAIL ? 'Kopieren Sie den Text und senden Sie ihn an ' + EMAIL + '.' : 'Sie wurde noch nicht gesendet. Kopieren Sie den Text für Ihre Nachricht an uns.';
+ $('note').textContent = `${wunsch ? 'Terminwunsch' : 'Anfrage'} Scoping-Gespräch (120 Minuten)\n${wunsch ? `\nWunschtermin: ${v('f-dat').split('-').reverse().join('.')}, ${v('f-zeit')}` : ''}\nName: ${v('f-name')}\nUnternehmen: ${v('f-firma')}\nE-Mail: ${v('f-mail')}\nSituation: ${v('f-sit')}\nInteresse: ${v('f-heb')}` + (v('f-text') ? `\n\nNachricht:\n${v('f-text')}` : '');
+ $('donetit').textContent = wunsch ? 'Ihr Terminwunsch ist bereit.' : 'Ihre Anfrage ist bereit.';
+ $('donetxt').textContent = EMAIL ? 'Kopieren Sie den Text und senden Sie ihn an ' + EMAIL + '.' : 'Noch nicht gesendet: Kopieren Sie den Text für Ihre Nachricht an uns.';
  $('form').hidden = true; $('done').hidden = false; $('form').style.display = 'none';
 };
 $('back').onclick = () => { $('done').hidden = true; $('form').hidden = false; $('form').style.display = ''; };
