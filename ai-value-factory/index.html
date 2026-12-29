@@ -209,6 +209,9 @@ form{display:grid;gap:20px}
 .err{color:#a3341a;font-weight:700}.err:empty{display:none}
 #note{white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:6px;background:var(--mist);font-size:16px}
 
+.five{grid-template-columns:repeat(4,minmax(0,1fr))}.five>:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 3fr;align-items:baseline;padding-block:26px}.five>:last-child p{margin:0}
+@media(max-width:1000px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five>:last-child{display:block}.five>:last-child p{margin-top:10px}}
+@media(max-width:560px){.five{grid-template-columns:minmax(0,1fr)}}
 .end{padding-block:clamp(72px,9vw,136px);background:radial-gradient(90% 130% at 82% 0,#235042 0,var(--deep) 62%)}
 .end .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px clamp(40px,7vw,112px);align-items:center}
 .end h2{max-width:16em}.end p{max-width:38em;margin-top:22px;color:#c2d1c8;text-wrap:pretty}
@@ -253,7 +256,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <p class="kick">Industrie- und AI-Kompetenz aus einer Hand</p>
    <h1 class="motto"><span>Industrielle Performance steigern.</span> <span>Transformation beschleunigen.</span> <em>Wertschöpfung nachhaltig verankern.</em></h1>
    <p class="lead">Wir bauen Ihren AI-Performance Layer über Ihren bestehenden Systemen – ohne Systemwechsel, ohne Migration und ohne interne Entwicklungsressourcen zu blockieren. Mit passenden Factory Workflows, Skills und Agents werden Analyse, Beurteilung, Planung und Steuerung end-to-end automatisierbar – getrimmt auf Performance, gesteuert nach Erträgen, Kostenvorgaben und Zielbudgets.</p>
-   <div class="acts"><a class="btn" href="#leistungen">Leistung &amp; Sprints ansehen</a><a class="btn ghost" href="#warum-jetzt">Warum jetzt &amp; wie es wirkt</a></div>
+   <div class="acts"><a class="btn" href="#leistungen">Leistung &amp; Sprints ansehen</a><a class="btn ghost" href="#warum-jetzt">So rechnet sich Ihr Einstieg</a></div>
   </div>
   <canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale fliessen durch einen Ring, den Performance Layer, und folgen danach als ruhiges Band einem wechselnden goldenen Zielwert, ohne ihn zu unterschreiten."></canvas><button type="button" aria-label="Animation anhalten"></button>
  </div>
@@ -321,12 +324,13 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  </div></div>
 
  <div class="w band" id="warum-jetzt">
-  <h2>Warum sich der Einstieg gerade jetzt rechnet.</h2>
-  <div class="cells gap">
-   <div><h3>AI liest mit, was bisher liegen blieb.</h3><p>Verträge, Belege, Rückmeldungen und Richtlinien lassen sich heute im Zusammenhang auswerten. Ihre Fachpersonen erhalten einen begründeten Vorschlag statt einer weiteren Liste.</p></div>
-   <div><h3>Die Betriebskosten sind messbar.</h3><p>Jeder Durchlauf hat einen Preis, den Sie sehen. So lässt sich der Aufwand laufend gegen den bestätigten Ertrag stellen.</p></div>
-   <div><h3>Sie sehen früh, was Sie bekommen.</h3><p>Geprüfte Bausteine verkürzen den Bau. Sie beurteilen einen lauffähigen Stand, nicht ein Pflichtenheft.</p></div>
-   <div><h3>Ihre Systeme bleiben, wo sie sind.</h3><p>ERP, Finance, CRM und MES werden über freigegebene Schnittstellen angebunden. Eine Migration ist nicht nötig.</p></div>
+  <h2>So rechnet sich Ihr Einstieg.</h2>
+  <div class="cells five gap">
+   <div><h3>Ein Hebel, ein Ertragsziel.</h3><p>Wir starten dort, wo Cashflow, Ertragskraft oder Herstellkosten am stärksten profitieren. Das Ziel ist vor dem Start vereinbart.</p></div>
+   <div><h3>Kalkulierter Einsatz.</h3><p>10 Tage Value Diagnostic, 20 Tage Value Sprint. Nach jeder Phase entscheiden Sie über den nächsten Schritt.</p></div>
+   <div><h3>Transparente Betriebskosten.</h3><p>Sie sehen laufend, was Ihr Performance Layer kostet und welches kalkulierte Potenzial dem gegenübersteht.</p></div>
+   <div><h3>Jeder Schritt baut auf dem vorherigen auf.</h3><p>Schnittstellen, Regeln und Firmenwissen sind bereits vorhanden und werden wiederverwendet. So wird der Ausbau skalierbar.</p></div>
+   <div><h3>Kein Systemwechsel nötig.</h3><p>Ihre Systeme bleiben, wie sie sind. ERP, Finance, CRM und MES werden über freigegebene Schnittstellen angebunden.</p></div>
   </div>
  </div>
 </section>
