@@ -608,7 +608,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
     <div class="two"><label for="f-sit">Ihre Situation<select id="f-sit"></select></label><label for="f-heb">Interesse<select id="f-heb"></select></label></div>
     <label for="f-text">Ihre Nachricht<textarea id="f-text" rows="4"></textarea></label>
     <p class="err" id="err" role="alert"></p>
-    <div><button class="btn">Anfrage erstellen</button><p class="mute small" style="margin-top:12px" id="hint">Die Anfrage entsteht nur in Ihrem Browser. Es wird nichts übermittelt.</p></div>
+    <div><button class="btn">Anfrage erstellen</button></div>
    </form>
    <div id="done" hidden><h3>Ihre Anfrage ist bereit.</h3><p class="mute" style="margin-block:8px 18px" id="donetxt"></p><div id="note"></div><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><button class="btn" id="copy" type="button">Text kopieren</button><button class="more" id="back" type="button" style="margin:0;background:none;border-width:0 0 1px;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer">Angaben ändern</button></p></div>
   </div>
@@ -698,7 +698,6 @@ document.querySelector('.calc').addEventListener('input', calc); calc();
 
 // Kontakt
 if (TERMIN) { $('termin').firstElementChild.href = TERMIN; $('termin').hidden = false; }
-if (EMAIL) $('hint').textContent = 'Sie senden die Anfrage anschliessend selbst per E-Mail an ' + EMAIL + '.';
 $('form').onsubmit = e => {
  e.preventDefault();
  const v = i => $(i).value.trim();
