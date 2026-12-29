@@ -162,12 +162,6 @@ dt{font-weight:700}dd{color:var(--mute)}
 .line dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:12px}
 .line dt{font-size:14px;color:var(--hot)}.line dd{font-size:15px;line-height:1.45}
 
-/* Sprint-Hebel */
-.lev a{display:grid;grid-template-columns:1.15fr 1.5fr 1.25fr auto;gap:10px 28px;align-items:center;padding-block:23px;border-top:1px solid #a9b5ac;text-decoration:none}
-.lev li:last-child a{border-bottom:1px solid #a9b5ac}
-.lev b{font-size:clamp(20px,1.9vw,25px);line-height:1.2;letter-spacing:-.02em}
-.lev a:hover b,.lev i{color:var(--hot)}.lev i{font-style:normal;font-weight:700;font-size:22px}
-.lev .mute{font-size:16px}
 
 /* Prinzipbild */
 .frame{display:grid;gap:30px}
@@ -221,7 +215,6 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 @media(max-width:860px){
  .split,.sit,.calc,.lane,.frame>li{grid-template-columns:minmax(0,1fr)}
  .lane{gap:10px;margin-top:26px}.lane li{padding-inline:4px;font-size:14px}
- .lev a{grid-template-columns:minmax(0,1fr) auto}.lev a>.mute{grid-column:1/-1}.lev i{grid-row:1;grid-column:2}
  footer .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:860px){.frame{gap:34px}.frame>li+li::before{left:50%}.frame>li+li::after{left:calc(50% - 4px)}}
@@ -320,11 +313,6 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <div class="lane us"><div><b>Unser Weg</b><span>Sie entscheiden unterwegs</span></div><ol><li style="flex:2">Value Diagnostic</li><li class="hit" style="flex:1">Ihr Entscheid</li><li style="flex:2.4">Value Sprint</li><li class="hit" style="flex:1">Ihr Entscheid</li><li style="flex:3">Rollout Performance Layer End-to-End</li></ol></div>
   </div>
  </div></div>
-
- <div class="w band">
-  <h2>Sieben Hebel, bei denen ein Sprint ansetzen kann.</h2>
-  <ul class="lev gap" id="lev"></ul>
- </div>
 
  <div class="stone band"><div class="w split">
   <div><h2>Ihre Daten bleiben getrennt. <em>Ihre Leute behalten die Kontrolle.</em></h2><a class="more" href="#technologie">Technologie und Sicherheit →</a></div>
@@ -655,7 +643,6 @@ const LEI = [
 const slug = s => 's-' + s.toLowerCase().replace(/[^a-z]+/g, '-');
 const kv = a => '<dl class="kv">' + a.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
 
-$('lev').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}"><b>${esc(s[0])}</b><span class="mute">${esc(s[1])}</span><span class="mute">${s[2]}</span><i aria-hidden="true">→</i></a></li>`).join('');
 const line = (id, name, time, st, lab, intro, cells) => `<article class="line" id="${id}"><div><h3>${esc(name)}</h3><p class="time">${time}</p>${st ? `<span class="state ${st}">${lab}</span>` : ''}</div><div><p>${esc(intro)}</p><dl>${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></article>`;
 $('sprintlist').innerHTML = SPR.map(s => line(slug(s[0]), s[0], s[2], s[6], s[7], s[1], [['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])).join('');
 $('leist').innerHTML = LEI.map((l, i) => line('l-' + i, l[0], l[1], l[7] || 'ok', l[8], l[3], [['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])).join('');
