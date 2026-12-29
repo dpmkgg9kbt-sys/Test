@@ -60,15 +60,19 @@ nav .btn{display:none}
 /* Seiten */
 .page{display:none}.page.on{display:block}
 .top{padding-top:clamp(40px,5.5vw,84px)}
-.stage{position:relative;height:clamp(640px,61vw,900px);margin-top:-77px;padding-top:calc(77px + clamp(36px,5vw,76px));overflow:hidden;background:#0b1c17}
+.stage{--zone:clamp(300px,25vw,400px);position:relative;margin-top:-77px;padding:calc(77px + clamp(32px,3.6vw,56px)) 0 var(--zone);overflow:hidden;background:#0b1c17}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage::after{content:"";position:absolute;inset:0 0 auto;height:58%;background:linear-gradient(#081511d9,#08151199 45%,#08151100);pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0 0 calc(var(--zone)*.72);background:linear-gradient(#081511d9,#081511c4 70%,#08151100);pointer-events:none}
+.kick{margin-bottom:16px;font-size:clamp(15px,1.35vw,19px);font-weight:600;color:#a6f0d2}
+.stage .lead{max-width:50em;color:#d3dfd7}
+.acts{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:30px}.acts .btn{min-height:54px;padding:14px 28px;border:1px solid #0000;border-radius:8px;background:#7fe0b8;color:var(--deep);font-size:17px}
+.acts .btn:hover{background:#b5f3d8}.acts .ghost{background:#20362fe6;border-color:#ffffff59;color:#fff}.acts .ghost:hover{background:#ffffff2e}
 .stage .w{position:relative;z-index:1}
 .stage button{position:absolute;z-index:1;right:max(16px,3vw);bottom:20px;width:44px;height:44px;border:1px solid #ffffff33;border-radius:50%;background:none;cursor:pointer;opacity:.7}
 .stage button:hover{opacity:1}
 .stage button::before{content:"";display:block;width:12px;height:14px;margin:auto;border:solid #fff;border-width:0 4px}
 .stage button.off::before{border-color:#0000 #0000 #0000 #fff;border-width:7px 0 7px 12px;width:0;height:0;transform:translateX(2px)}
-@media(max-width:760px){.stage{height:760px}}
+@media(max-width:560px){.acts .btn{width:100%}}
 /* Kopf über der Bühne */
 .night{background:none;border-color:#0000;color:#fff}.night.solid{background:#0b1f19f2}
 .night .logo path:first-child{fill:#fff}.night .logo path+path{fill:var(--champ)}
@@ -227,7 +231,12 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 <!-- ───────── START ───────── -->
 <section class="page on" id="p-start">
  <div class="stage dark" id="hero">
-  <div class="w"><h1 class="motto"><span>Industrielle Performance steigern.</span> <span>Transformation beschleunigen.</span> <em>Wertschöpfung nachhaltig verankern.</em></h1></div>
+  <div class="w">
+   <p class="kick">Industrie- und AI-Kompetenz aus einer Hand</p>
+   <h1 class="motto"><span>Industrielle Performance steigern.</span> <span>Transformation beschleunigen.</span> <em>Wertschöpfung nachhaltig verankern.</em></h1>
+   <p class="lead">Wir bauen Ihren Performance Layer über Ihren bestehenden Systemen – ohne Systemwechsel, ohne Migration und ohne interne Entwicklungsressourcen zu blockieren. Mit passenden Factory Workflows, Skills und Agents werden Analyse, Beurteilung, Planung und Steuerung end-to-end automatisierbar – getrimmt auf Performance, gesteuert nach Erträgen, Kostenvorgaben und Zielbudgets.</p>
+   <div class="acts"><a class="btn" href="#leistungen">Leistung &amp; Sprints ansehen</a><a class="btn ghost" href="#warum-jetzt">Warum jetzt &amp; wie es wirkt</a></div>
+  </div>
   <canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale fliessen durch einen Ring, den Performance Layer, und folgen danach als ruhiges Band einem wechselnden goldenen Zielwert, ohne ihn zu unterschreiten."></canvas><button type="button" aria-label="Animation anhalten"></button>
  </div>
 
@@ -253,7 +262,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
   <div class="sit" id="sit" role="tabpanel" aria-live="polite"></div>
  </div></div>
 
- <div class="w band">
+ <div class="w band" id="warum-jetzt">
   <h2>Warum sich der Einstieg gerade jetzt rechnet.</h2>
   <div class="cells gap">
    <div><h3>AI liest mit, was bisher liegen blieb.</h3><p>Verträge, Belege, Rückmeldungen und Richtlinien lassen sich heute im Zusammenhang auswerten. Ihre Fachpersonen erhalten einen begründeten Vorschlag statt einer weiteren Liste.</p></div>
@@ -677,7 +686,7 @@ document.addEventListener('keydown', e => e.key === 'Escape' && menu(false));
 const head = document.querySelector('header'), tone = () => { head.classList.toggle('night', $('hero').getBoundingClientRect().bottom > 77); head.classList.toggle('solid', scrollY > 16); };
 addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone);
 const route = () => {
- const h = location.hash.slice(1), sub = (h === 'sprints' || /^[sl]-/.test(h)) && $(h), id = sub ? 'leistungen' : $('p-' + h) ? h : h === 'business-case' ? 'cases' : 'start';
+ const h = location.hash.slice(1), sub = (/^(sprints|warum-jetzt)$|^[sl]-/.test(h)) && $(h), id = sub ? sub.closest('.page').id.slice(2) : $('p-' + h) ? h : h === 'business-case' ? 'cases' : 'start';
  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
  document.querySelectorAll('#nav a:not(.btn)').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
  $('end').hidden = id === 'kontakt'; menu(false);
@@ -709,13 +718,13 @@ const mount = (box, draw) => {
  b.onclick = () => { on = !on; go(); }; go();
 };
 // Künstlerisch: ungeordnete Ströme treten in den Performance Layer (Ring) ein und fliessen als ruhiges Band knapp über dem Zielwert (Gold) weiter
-const XG = -.36, NS = 74, NP = 128, XA = -2.1, XB = 1.9;
+const XG = -.36, NS = 74;
 const strom = (x, w, h, t) => {
- const nar = w < 620, zoom = min(w * (nar ? .74 : .43), h * .8), P = camera(w, h, -.3 + .05 * sin(t * .13), .3 + .03 * sin(t * .17), zoom, nar ? .56 : .6, nar ? .84 : .9);
+ const nar = w < 620, zone = clamp(w * .25, 300, 400), zoom = min(zone * 1.15, w * .68), ox = nar ? .5 : .55, XA = XG - ox * w / zoom * 1.6, XB = XG + (1 - ox) * w / zoom * 1.25 + .3, NP = Math.round((XB - XA) * 34), P = camera(w, h, -.3 + .05 * sin(t * .13), .3 + .03 * sin(t * .17), zoom, ox + .3 * zoom / w, 1 - (zone * .5 - zoom * .24) / h);
  const lift = .46, S = X => t * .62 - (X - XG) * 2.8, T = X => target(S(X)) * lift, R = X => held(S(X)) * lift + .045, now = R(XG);
  const Y = (X, z) => { const d = X - XG; if (d >= 0) return R(X) + ease(d * 9) * exp(-d * 6) * .05 * sin(z * 21 + t * 3) + (z * .035 * sin(X * 2.1 - t * .45) + .016 * sin(z * 7 + X * 5 - t * 1.4) + .018) * ease(d * 2); const k = ease(-d / .95); return now + k * (z * .16 + .3 * sin(X * 4.1 + z * 9.3 + t * .8) + .2 * sin(X * 8.7 - z * 17 - t * 1.25) + .11 * sin(X * 17 + z * 41 + t * 2.1)); };
  const Z = (X, z) => { const d = XG - X; return z * .46 + (d > 0 ? ease(d / .95) * (.62 * z + .22 * sin(X * 5 + z * 23 + t * .6)) : z * .16 * ease(-d)); };
- ground(x, w, h, .48, .66); x.lineJoin = 'round'; x.lineCap = 'round';
+ ground(x, w, h, .5, 1 - zone * .5 / h); x.lineJoin = 'round'; x.lineCap = 'round';
  const c0 = P(XG, now, 0), rr = zoom * .34 * c0[2], halo = x.createRadialGradient(c0[0], c0[1], 0, c0[0], c0[1], rr * 2.7); halo.addColorStop(0, `rgba(${MINT},.34)`); halo.addColorStop(.35, `rgba(${MINT},.1)`); halo.addColorStop(1, `rgba(${MINT},0)`); x.fillStyle = halo; x.fillRect(0, 0, w, h);
  // Zielwert als goldene Bahn
  const N = 90, xs = k => XG + (XB - XG) * k / N, zt = X => .56 + .17 * ease(X - XG), eg = [[], []];
