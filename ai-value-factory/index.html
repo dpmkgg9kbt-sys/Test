@@ -265,7 +265,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <p class="kick">Industrie- und AI-Kompetenz aus einer Hand</p>
    <h1 class="motto"><span>Industrielle Performance steigern.</span> <span>Transformation beschleunigen.</span> <em>Wertschöpfung nachhaltig verankern.</em></h1>
    <p class="lead">Wir bauen Ihren AI-Performance Layer über Ihren bestehenden Systemen – ohne Systemwechsel, ohne Migration und ohne interne Entwicklungsressourcen zu blockieren. Mit passenden Factory Workflows, Skills und Agents werden Analyse, Entscheidungen und Steuerung end-to-end automatisierbar – getrimmt auf Performance, gesteuert nach Erträgen, Kostenvorgaben und Zielbudgets.</p>
-   <div class="acts"><a class="btn" href="#leistungen">Leistung &amp; Sprints ansehen</a><a class="btn ghost" href="#warum-jetzt">So rechnet sich Ihr Einstieg</a></div>
+   <div class="acts"><a class="btn" href="#uebersicht">Leistung &amp; Sprints ansehen</a><a class="btn ghost" href="#warum-jetzt">So rechnet sich Ihr Einstieg</a></div>
   </div>
   <canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale beruhigen sich in der Mitte und fliessen danach als geordnetes Band entlang einem goldenen Zielwert."></canvas><button type="button" aria-label="Animation anhalten"></button>
  </div>
@@ -387,7 +387,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 <section class="page" id="p-leistungen">
  <div class="w top"><h1>Vom ersten Werthebel zum <em>eigenen Performance Layer.</em></h1>
  <p class="lead">Fünf Leistungen, die aufeinander aufbauen. Sie beauftragen immer nur die nächste und wissen vorher, was am Ende auf dem Tisch liegt.</p></div>
- <div class="w band">
+ <div class="w band" id="uebersicht" style="scroll-margin-top:-8px">
   <h2>Die Übersicht.</h2>
   <ol class="path gap" id="path"></ol>
   <div class="beg"><h3>Transformationsbegleitung über alle Schritte</h3><p>Consultants begleiten Führung und Fachbereich vom Zielbild bis zur Verankerung im Alltag. Ein Transformationsagent unterstützt dabei: Er macht Fortschritt, offene Entscheide und Schulungsbedarf sichtbar und dokumentiert Freigaben.</p></div>
@@ -731,7 +731,7 @@ document.addEventListener('keydown', e => e.key === 'Escape' && menu(false));
 const head = document.querySelector('header'), tone = () => { head.classList.toggle('night', $('hero').getBoundingClientRect().bottom > 77); head.classList.toggle('solid', scrollY > 16); };
 addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone);
 const route = () => {
- const h = location.hash.slice(1), sub = (/^(sprints|warum-jetzt)$|^[sl]-/.test(h)) && $(h), id = sub ? sub.closest('.page').id.slice(2) : $('p-' + h) ? h : h === 'business-case' ? 'cases' : 'start';
+ const h = location.hash.slice(1), sub = (/^(sprints|uebersicht|warum-jetzt)$|^[sl]-/.test(h)) && $(h), id = sub ? sub.closest('.page').id.slice(2) : $('p-' + h) ? h : h === 'business-case' ? 'cases' : 'start';
  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
  document.querySelectorAll('#nav a:not(.btn)').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
  $('end').hidden = id === 'kontakt'; menu(false);
