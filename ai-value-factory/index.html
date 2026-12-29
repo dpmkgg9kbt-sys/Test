@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Value Factory</title>
-<meta name="claude:search" content="Website der AI Value Factory auf Deutsch: Industrieberatung und AI Performance Layer für Industrieunternehmen. Startseite mit abstrakter 3D-Animation einer adaptiven Regelung und Situationswähler, dazu Unterseiten für Ihre Plattform, Leistungen mit Value Sprints, Zusammenarbeit, Technologie, Cases mit Rechner, Über uns und eine Anfrage für das Scoping-Gespräch. Tannengrün, helles Steingrau und Champagner.">
+<meta name="claude:search" content="Website der AI Value Factory auf Deutsch: Industrieberatung und AI Performance Layer für Industrieunternehmen. Startseite mit abstrakter Animation eines Linienstroms und Situationswähler, dazu Unterseiten für Ihre Plattform, Leistungen mit Value Sprints, Zusammenarbeit, Technologie, Cases mit Rechner, Über uns und eine Anfrage für das Scoping-Gespräch. Tannengrün, helles Steingrau und Champagner.">
 <meta name="description" content="Industrielle Performance steigern. Transformation beschleunigen. Wertschöpfung nachhaltig verankern. In 10 Tagen zur Entscheidungsgrundlage, auf Ihren bestehenden Systemen.">
 <meta name="theme-color" content="#17332b">
 <style>
@@ -267,7 +267,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <p class="lead">Wir bauen Ihren AI-Performance Layer über Ihren bestehenden Systemen – ohne Systemwechsel, ohne Migration und ohne interne Entwicklungsressourcen zu blockieren. Mit passenden Factory Workflows, Skills und Agents werden Analyse, Entscheidungen und Steuerung end-to-end automatisierbar – getrimmt auf Performance, gesteuert nach Erträgen, Kostenvorgaben und Zielbudgets.</p>
    <div class="acts"><a class="btn" href="#leistungen">Leistung &amp; Sprints ansehen</a><a class="btn ghost" href="#warum-jetzt">So rechnet sich Ihr Einstieg</a></div>
   </div>
-  <canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale fliessen durch einen Ring, den Performance Layer, und folgen danach als ruhiges Band einem wechselnden goldenen Zielwert, ohne ihn zu unterschreiten."></canvas><button type="button" aria-label="Animation anhalten"></button>
+  <canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale beruhigen sich in der Mitte und fliessen danach als geordnetes Band entlang einem goldenen Zielwert."></canvas><button type="button" aria-label="Animation anhalten"></button>
  </div>
 
  <div class="w band">
@@ -742,15 +742,12 @@ addEventListener('hashchange', route); route();
 </script>
 <script>
 {
-// Titelanimation: eigene 3D-Projektion auf Canvas, mit Pause, hält ausserhalb des Bildschirms an
+// Titelanimation: Linienstrom auf Canvas, mit Pause, hält ausserhalb des Bildschirms an
 const MINT = '127,224,184', GOLD = '232,213,162', TAU = Math.PI * 2, { sin, cos, exp, floor, min, max } = Math;
 const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); }, hash = i => { const v = sin(i * 127.1 + 11.7) * 43758.5453; return v - floor(v); };
 const ground = (x, w, h, gx, gy) => { const g = x.createRadialGradient(w * gx, h * gy, 0, w * gx, h * gy, max(w, h) * .68); g.addColorStop(0, '#1d4b3d'); g.addColorStop(.5, '#0f2a22'); g.addColorStop(1, '#07120e'); x.fillStyle = g; x.fillRect(0, 0, w, h); };
-// Kamera: Drehung, Neigung, Perspektive
-const camera = (w, h, yaw, pitch, zoom, ox, oy) => { const a = cos(yaw), b = sin(yaw), c = cos(pitch), d = sin(pitch); return (X, Y, Z) => { const x1 = X * a - Z * b, z1 = X * b + Z * a, y1 = Y * c + z1 * d, z2 = z1 * c - Y * d, k = zoom * 2.6 / (2.6 + z2); return [ox * w + x1 * k, oy * h - y1 * k, k / zoom]; }; };
-// Zielwert: wechselt laufend auf ein neues Niveau. Die Regelung sieht den Anstieg kommen und gibt erst nach, wenn das Ziel gesunken ist
+// Zielwert: wechselt laufend auf ein neues Niveau
 const target = s => { const P = 4.6, i = floor(s / P), f = s / P - i, L = n => (n & 1 ? .6 : .08) + hash(n) * .4; return L(i) + (L(i + 1) - L(i)) * ease((f - .55) / .45); };
-const held = s => max(target(s), target(s + .42), target(s - .3));
 const TEMPO = .36; // 1 = Originaltempo, kleiner = ruhiger
 const mount = (box, draw) => {
  const c = box.querySelector('canvas'), b = box.querySelector('button'), x = c.getContext('2d');
@@ -758,48 +755,29 @@ const mount = (box, draw) => {
  const paint = () => { if (!w) return; const d = min(devicePixelRatio || 1, 2); x.setTransform(d, 0, 0, d, 0, 0); x.globalCompositeOperation = 'source-over'; draw(x, w, h, t); };
  const tick = n => { raf = 0; if (last) t += min(.05, (n - last) / 1000) * TEMPO; last = n; paint(); if (on && vis) raf = requestAnimationFrame(tick); else last = 0; };
  const go = () => { b.className = on ? '' : 'off'; b.setAttribute('aria-label', on ? 'Animation anhalten' : 'Animation abspielen'); if (on && vis && !raf) raf = requestAnimationFrame(tick); };
- const size = new ResizeObserver(() => { const d = min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; const top = box.querySelector('.acts').getBoundingClientRect().top; c.zone = top - box.querySelector('.lead').getBoundingClientRect().bottom; c.ring = box.querySelector('.acts .ghost').getBoundingClientRect().right; c.foot = box.getBoundingClientRect().bottom - top; c.width = w * d; c.height = h * d; paint(); }); size.observe(c);
+ const size = new ResizeObserver(() => { const d = min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; const top = box.querySelector('.acts').getBoundingClientRect().top; c.zone = top - box.querySelector('.lead').getBoundingClientRect().bottom; c.foot = box.getBoundingClientRect().bottom - top; c.width = w * d; c.height = h * d; paint(); }); size.observe(c);
  const seen = new IntersectionObserver(e => { vis = e[0].isIntersecting; go(); }); seen.observe(c);
  b.onclick = () => { on = !on; go(); }; go();
 };
-// Künstlerisch: ungeordnete Ströme treten in den Performance Layer (Ring) ein und fliessen gebündelt entlang dem Zielwert (Gold) weiter. Einzelne stärkere Linien laufen von links bis rechts durch
-const XG = -.36, NS = 74, RI = .045, RA = .44, NR = 9, ZR = .125, SP = .13, STARK = 11, EXTRA = 50; // RI/RA: innerer und äusserer Kreis, NR: Anzahl Kreise
+// Ungeordnete Signale (Kupfer) beruhigen sich in der Bildmitte und folgen danach geordnet (Mint) dem Zielwert (Gold). Zuerst klingen die feinen Bewegungen ab, dann die grossen
 const strom = (x, w, h, t) => {
- const nar = w < 620, { zone, foot, ring: rx } = x.canvas, zoom = min(zone * 1.05, w * .66), ox = w <= 640 ? .42 : (min(rx, w * .54) + zoom * .08) / w, XA = XG - ox * w / zoom * 1.6, XB = XG + (1 - ox) * w / zoom * 1.25 + .3, NP = Math.round((XB - XA) * 34), P = camera(w, h, -.3 + .05 * sin(t * .13), .3 + .03 * sin(t * .17), zoom, ox + .3 * zoom / w, 1 - (foot + zone * .5 - zoom * .17) / h);
- const lift = .46, S = X => t * .62 - (X - XG) * 2.8, XE = XG + (1 - ox) * w / zoom, up = X => ease(((X - XG) / (XE - XG) - .4) / .55), T = X => (target(S(X)) * (1 - up(X)) + up(X)) * lift, R = X => (held(S(X)) * (1 - up(X)) + up(X)) * lift + .045, now = R(XG);
- const Y0 = (X, z) => { const d = X - XG; if (d >= 0) return R(X) + ease(d * 9) * exp(-d * 6) * .05 * sin(z * 21 + t * 3) + ((z * .035 * sin(X * 2.1 - t * .45) + .016 * sin(z * 7 + X * 5 - t * 1.4)) * (1 - .85 * up(X)) + .018 + .075 * (z + .35)) * ease(d * 2); const k = ease(-d / .95); const v = -z * .1 + .3 * sin(X * 4.1 + z * 9.3 + t * .8) + .2 * sin(X * 8.7 - z * 17 - t * 1.25) + .11 * sin(X * 17 + z * 41 + t * 2.1); return now + k * .6 * (v < 0 ? v * .6 : v) + .05 * ease(-d / 2.4); };
- // Linien behalten an der Schicht ihren Abstand, damit kein Engpass entsteht
- const Y = (X, z) => { const d = X - XG, s = SP * z; return d >= 0 ? Y0(X, z) - .075 * (z + .35) * ease(d * 2) - ease(d * 9) * exp(-d * 6) * .05 * sin(z * 21 + t * 3) + s * (1 - .42 * ease(d / 1.1)) : Y0(X, z) + s * (1 - ease(-d / 1.3)); };
- const bend = X => { const d = max(0, X - XG); return .3 * d * d / (d + .5); }, Q = (X, y, z) => { const q = P(X, y, bend(X) + z), e = .92 * ease((X - XG) * 1.2); if (e) q[0] += (P(X, y, bend(X))[0] - q[0]) * e; return q; }; // Band läuft nach dem Ring parallel zum Bild und verdreht sich nicht
- const Z = (X, z) => { const d = XG - X; return z * .242 + (d > 0 ? ease(d / .95) * .7 * (.62 * z + .22 * sin(X * 5 + z * 23 + t * .6)) : z * .16 * ease(-d)); };
- // Beim Durchgang liegen die Linien rund um einen Zylinder, WK ist ihr Winkel darauf
- const WK = z => { const j = (.94 - z) / 1.88 * (STARK - 1), i = Math.round(j), v = Math.abs(i - j) < 1e-6 ? i % 2 : hash(z * 997 + 3) > .5, a = z * 1.5 + .1 * sin(t * .5); return v ? a : Math.PI - a; }, TIEF = z => .72 - .28 * cos(WK(z)), m0 = P(XG, now, 0);
- const merk = f => { const m = new Map(); return k => { let v = m.get(k); if (!v) m.set(k, v = f(k)); return v; }; }; // je Linie und je Stelle nur einmal pro Bild rechnen
- const OZ = merk(z => { const a = WK(z), o = P(XG, now + sin(a) * ZR * 1.22, cos(a) * ZR * 1.95); return [o[0] - m0[0], o[1] - m0[1]]; }), CX = merk(X => { const d = X - XG; return Q(X, d < 0 ? now + .05 * ease(-d / 2.4) : Y(X, 0), 0); });
- const PT = (X, z) => { const d = X - XG, g = 1 - ease(d < 0 ? (-d - .1) / 1.1 : (d - .3) / 1.2); if (g <= 0) return Q(X, Y(X, z), Z(X, z)); const o = OZ(z), c = CX(X); if (g >= 1) return [c[0] + o[0], c[1] + o[1], c[2]]; const q = Q(X, Y(X, z), Z(X, z)); return [q[0] + (c[0] + o[0] - q[0]) * g, q[1] + (c[1] + o[1] - q[1]) * g, q[2]]; };
- ground(x, w, h, .5, 1 - (foot + zone * .5) / h); x.lineJoin = 'round'; x.lineCap = 'round';
- const c0 = P(XG, now, 0), rr = zoom * .34 * c0[2], halo = x.createRadialGradient(c0[0], c0[1], 0, c0[0], c0[1], rr * 2.7); halo.addColorStop(0, `rgba(${MINT},.34)`); halo.addColorStop(.35, `rgba(${MINT},.1)`); halo.addColorStop(1, `rgba(${MINT},0)`); x.fillStyle = halo; x.fillRect(0, 0, w, h);
- // Zielwert als goldene Bahn
- const N = 90, xs = k => XG + (XB - XG) * k / N, eg = [];
- for (let k = 0; k <= N; k++) { const X = xs(k); eg.push(Q(X, T(X), .56 + .17 * ease(X - XG))); }
- const far = P(XB, .3, 0)[0];
+ const nar = w < 620, { zone: H, foot } = x.canvas, cx = w / 2, cy = h - foot - H / 2, U = cx / H, W = min(1.35, U * .72), n = nar ? 22 : 30, NP = Math.round(w / (nar ? 7 : 10));
+ const fade = (u, c, b) => 1 - ease((u - c * W + b * W) / (2 * b * W)); // 1 = ungeordnet, 0 = geordnet
+ const ziel = u => (target(t * .62 - (u + 1) * 1.15) - .5) * .2; // Zielwert um die Mitte
+ const pre = []; for (let k = 0; k <= NP; k++) { const X = -12 + (w + 24) * k / NP, u = (X - cx) / H; pre.push([X, u, fade(u, .02, .98), fade(u, -.14, .8), fade(u, -.34, .6), ease((u + W * .55) / (W * 1.35)), ziel(u)]); }
+ const Y = ([X, u, a, b, c, g, tz], z, s) => { const env = .72 + .28 * ease((u + U) / U);
+  return z * .185 * (.55 + .45 * g) + tz * g + .012 * sin(z * 6 + u * 4 - t * 1.1) * g + 1.05 * env * (a * .13 * sin(u * 2.3 + z * 5.1 + s + t * .55) + b * .1 * sin(u * 4.9 - z * 9.7 + s * 2 - t * .8) + c * .018 * sin(u * 10.5 + z * 19 + s * 3 + t * 1.3)); };
+ ground(x, w, h, .5, cy / h);
+ x.save(); x.translate(cx, cy); x.scale(max(1, W * 1.5), 1); const R = H * .62, ha = x.createRadialGradient(0, 0, 0, 0, 0, R); ha.addColorStop(0, `rgba(${MINT},.3)`); ha.addColorStop(.45, `rgba(${MINT},.08)`); ha.addColorStop(1, `rgba(${MINT},0)`); x.fillStyle = ha; x.fillRect(-R, -R, 2 * R, 2 * R); x.restore();
  x.globalCompositeOperation = 'lighter';
- const gl = x.createLinearGradient(c0[0], 0, far, 0); gl.addColorStop(0, `rgba(${GOLD},0)`); gl.addColorStop(.16, `rgba(${GOLD},1)`); gl.addColorStop(1, `rgba(${GOLD},.75)`); x.strokeStyle = gl;
- for (const [lw, a] of [[9, .1], [2, 1]]) { x.globalAlpha = a; x.lineWidth = lw; x.beginPath(); eg.forEach(q => x.lineTo(q[0], q[1])); x.stroke(); } x.globalAlpha = 1;
- // Ring: Mittelpunkt folgt dem Zielwert, die Segmente verstellen sich
- const ring = front => { for (let q = 0; q < NR; q++) { const f = q / (NR - 1), k0 = RI + (RA - RI) * f; for (let i = 0, n = Math.round(3 + k0 * 26); i < n; i++) { const a0 = (q % 2 ? -1 : 1) * t * (.3 - .16 * f) + i / n * TAU, len = TAU / n * (.5 + .4 * hash(q * 9 + i)); let up = 0; x.beginPath(); for (let k = 0; k <= 10; k++) { const a = a0 + len * k / 10, z = cos(a) * k0 * 1.95; if ((z < 0) !== front) { up = 0; continue; } const p = P(XG, now + sin(a) * k0 * 1.22, z); up ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); up = 1; } x.strokeStyle = `rgba(${MINT},${.6 - .3 * f})`; x.lineWidth = 1.5; x.stroke(); } } };
- ring(false);
- // Ströme
- const xl = P(XA, .4, 0)[0], cg = x.createLinearGradient(xl, 0, far, 0), m = clamp((c0[0] - xl) / (far - xl)); cg.addColorStop(0, 'rgba(244,146,114,.8)'); cg.addColorStop(m * .55, 'rgba(226,170,140,.55)'); cg.addColorStop(m, 'rgba(205,255,234,.75)'); cg.addColorStop(min(1, m + .2), `rgba(${MINT},.55)`); cg.addColorStop(1, `rgba(${MINT},.42)`);
- x.strokeStyle = cg;
- for (let j = 0; j < NS; j++) { const z = 1 - 2 * j / (NS - 1); x.globalAlpha = (.34 + .5 * hash(j)) * .7; x.lineWidth = (.6 + hash(j + 50) * .8); x.beginPath(); for (let k = 0; k <= NP; k++) { const X = XA + (XB - XA) * k / NP, p = PT(X, z); x.lineTo(p[0], p[1]); } x.stroke(); }
- const line = (z, a, n, ...strokes) => { x.beginPath(); for (let k = 0; k <= n; k++) { const X = a + (XB - a) * k / n, p = PT(X, z); x.lineTo(p[0], p[1]); } for (const [lw, al] of strokes) { x.lineWidth = lw; x.globalAlpha = al * TIEF(z); x.stroke(); } };
- for (let j = 0; j < EXTRA; j++) line(1 - 2 * (j + .5) / EXTRA, XG + .02, 44, [.7 + hash(j + 90) * .6, .3 + .35 * hash(j + 20)]);
- for (let j = 0; j < STARK; j++) { const n = nar ? .7 : 1; line(.94 - 1.88 * j / (STARK - 1), XA, NP, [7 * n, .07], [(1.7 + hash(j + 5) * .9) * n, .85]); }
+ const cg = x.createLinearGradient(0, 0, w, 0), at = u => clamp((cx + u * H) / w); cg.addColorStop(0, 'rgba(244,146,114,.8)'); cg.addColorStop(at(-W * .75), 'rgba(236,160,128,.72)'); cg.addColorStop(at(-W * .2), 'rgba(226,205,178,.7)'); cg.addColorStop(at(W * .25), 'rgba(190,245,222,.74)'); cg.addColorStop(at(W * .85), `rgba(${MINT},.7)`); cg.addColorStop(1, `rgba(${MINT},.62)`);
+ const band = (z, s, l0, l1, al, fs) => { const ys = pre.map(p => cy + H * Y(p, z, s)); x.globalAlpha = al; x.fillStyle = fs; x.beginPath(); const e = k => { const d = (ys[min(NP, k + 1)] - ys[max(0, k - 1)]) / (pre[min(NP, k + 1)][0] - pre[max(0, k - 1)][0]); return (l0 + (l1 - l0) * pre[k][5]) / 2 * Math.sqrt(1 + d * d); }; const es = ys.map((_, k) => e(k)); for (let k = 0; k <= NP; k++) x.lineTo(pre[k][0], ys[k] - es[k]); for (let k = NP; k >= 0; k--) x.lineTo(pre[k][0], ys[k] + es[k]); x.fill(); return ys; };
+ const f = nar ? .75 : 1, bahn = [];
+ for (let j = 0; j < n; j++) { const z = 1 - 2 * j / (n - 1), stark = j % 5 === 2, k = (stark ? 1.45 : .8 + .35 * hash(j + 50)) * f; if (stark) band(z, hash(j) * 5, 1.8 * k * 4.5, 2 * k * 4.5, .07, cg); bahn.push([z, hash(j) * 5, band(z, hash(j) * 5, 1.8 * k, 2 * k, stark ? .95 : .5 + .25 * hash(j), cg)]); }
+ const gg = x.createLinearGradient(0, 0, w, 0); gg.addColorStop(at(-W * .15), `rgba(${GOLD},0)`); gg.addColorStop(at(W * .6), `rgba(${GOLD},1)`); gg.addColorStop(1, `rgba(${GOLD},.85)`);
+ for (const [l, a] of [[10, .1], [2.6, 1]]) band(0, 0, l * f, l * f, a, gg);
+ for (let i = 0; i < (nar ? 46 : 90); i++) { const b = bahn[i % n], q = (hash(i + 700) + t * (.035 + .025 * hash(i + 900))) % 1 * NP, k = floor(q), y = b[2][k] + (b[2][min(NP, k + 1)] - b[2][k]) * (q - k), g = pre[k][5]; x.globalAlpha = .9; x.fillStyle = g < .4 ? 'rgb(246,205,180)' : 'rgb(228,255,244)'; x.beginPath(); x.arc(pre[k][0] + (w + 24) / NP * (q - k), y, (1.1 + 1.3 * hash(i)) * f, 0, TAU); x.fill(); }
  x.globalAlpha = 1;
- for (let i = 0; i < 150; i++) { const z = 2 * hash(i + 300) - 1, f = (hash(i + 700) + t * (.05 + .04 * hash(i + 900))) % 1, X = XA + (XB - XA) * f, p = PT(X, z), r = (1 + 1.5 * hash(i)) * p[2]; x.fillStyle = X < XG ? 'rgba(244,190,160,.85)' : 'rgba(225,255,243,.95)'; x.beginPath(); x.arc(p[0], p[1], r, 0, TAU); x.fill(); }
- for (let j = 0; j < STARK; j++) { const p = PT(XG, .94 - 1.88 * j / (STARK - 1)); x.fillStyle = `rgba(${MINT},.16)`; x.beginPath(); x.arc(p[0], p[1], nar ? 5 : 8, 0, TAU); x.fill(); x.fillStyle = 'rgba(235,255,247,1)'; x.beginPath(); x.arc(p[0], p[1], nar ? 1.8 : 2.8, 0, TAU); x.fill(); }
- ring(true);
 };
 mount(document.getElementById('hero'), strom);
 }
