@@ -59,7 +59,7 @@ nav .btn{display:none}
 
 /* Seiten */
 .page{display:none}.page.on{display:block}
-.top{padding-top:clamp(40px,5.5vw,84px)}
+.top{padding-block:clamp(40px,5.5vw,84px);background:var(--white);box-shadow:0 0 0 100vmax var(--white);clip-path:inset(0 -100vmax)} /* weisser Kopfbereich über die ganze Breite */
 .stage{--zone:clamp(290px,100svh - 606px,380px);--foot:86px;position:relative;margin-top:-77px;padding:calc(77px + clamp(26px,2.2vw,34px)) 0 32px;overflow:hidden;background:#0b1c17}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(#081511d9,#081511c4 70%,#08151100) 0 0/100% calc(100% - var(--foot) - var(--zone)*.8) no-repeat,linear-gradient(#08151100,#081511d9 60%) 0 100%/100% calc(var(--foot) + 40px) no-repeat;pointer-events:none}
