@@ -64,6 +64,7 @@ nav .btn{display:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(#081511d9,#081511c4 70%,#08151100) 0 0/100% calc(100% - var(--foot) - var(--zone)*.8) no-repeat,linear-gradient(#08151100,#081511d9 60%) 0 100%/100% calc(var(--foot) + 40px) no-repeat;pointer-events:none}
 .kick{margin-bottom:16px;font-size:clamp(15px,1.35vw,19px);font-weight:600;color:#a6f0d2}
+.white .kick{color:var(--hot)}
 .stage .lead{max-width:50em;color:#d3dfd7}
 .acts{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:var(--zone)}.acts .btn{min-height:54px;padding:14px 28px;border:1px solid #0000;border-radius:8px;background:#7fe0b8;color:var(--deep);font-size:17px}
 .acts .btn:hover{background:#b5f3d8}.acts .ghost{background:#20362fe6;border-color:#ffffff59;color:#fff}.acts .ghost:hover{background:#ffffff2e}
@@ -126,6 +127,17 @@ dt{font-weight:700}dd{color:var(--mute)}
 .dark .steps li{border-color:var(--champ)}
 .steps span{display:block;font-size:15px;font-weight:700;color:var(--hot);margin-bottom:6px}.dark .steps span{color:var(--champ)}
 .steps p{margin-top:8px;font-size:16px;color:var(--mute)}.dark .steps p{color:#b4c4bb}
+
+/* Herausforderungen */
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr;gap:0 14px}
+.pains article{display:grid;grid-row:span 2;grid-template-rows:subgrid;padding:26px 24px 30px;border-radius:6px;background:var(--fir);color:#fff}
+.pains h3{font-size:22px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance;padding-bottom:20px}
+.pains p{padding-top:18px;border-top:1px solid;border-color:color-mix(in srgb,currentColor 28%,#0000);font-size:16px;line-height:1.55;color:#d3dfd7}
+.pains article:nth-child(2){background:#2f5b4b}
+.pains article:nth-child(3){background:var(--bg);color:var(--ink)}.pains article:nth-child(3) p{color:#46544d}
+.pains article:nth-child(4){background:var(--champ);color:var(--deep)}.pains article:nth-child(4) p{color:#443d26}
+@media(max-width:1000px){.pains{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;row-gap:14px}.pains article{row-gap:0}}
+@media(max-width:600px){.pains{grid-template-columns:minmax(0,1fr)}.pains article{display:block}.pains h3{padding-bottom:14px}.pains p{padding-top:14px}}
 
 /* Leistungsübersicht */
 .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
@@ -254,6 +266,20 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <li><b>Herstellkosten senken</b><span class="mute">Ausschuss, Stillstände, Rüstzeiten und Nacharbeit</span></li>
   </ul>
  </div>
+
+ <div class="white band"><div class="w">
+  <p class="kick">Ihre wirtschaftliche Herausforderung</p>
+  <div class="split">
+   <h2>Wo bleibt finanzielle <em>Performance ungenutzt?</em></h2>
+   <p class="lead" style="margin-top:0">Ob Ergebnisdruck, ambitionierter Wachstumsplan oder Wertsteigerungsauftrag: Häufig fehlt nicht das Wissen, sondern die Kapazität, wirtschaftlich relevante Fälle laufend zu erkennen, zu priorisieren und durchgängig wirksam zu bearbeiten.</p>
+  </div>
+  <div class="pains gap">
+   <article><h3>Cash ist gebunden.</h3><p>Bestände sind zu hoch, Forderungen werden zu spät eingezogen oder Investitionen binden mehr Kapital als wirtschaftlich notwendig. Zahlungsentwicklungen sind nicht ausreichend transparent.</p></article>
+   <article><h3>Ertragspotenziale bleiben ungenutzt.</h3><p>Wachstumspotenziale, freie oder fehlende Kapazitäten sowie Preis-, Kosten- und Prozessabweichungen werden nicht rechtzeitig erkannt oder konsequent bearbeitet.</p></article>
+   <article><h3>Performance ist personenabhängig.</h3><p>Betriebliches Kontextwissen, Datenaufbereitung, wiederkehrende Analysen und das Ableiten von Massnahmen binden Fachpersonen und erschweren die Skalierung.</p></article>
+   <article><h3>Der Einstieg in AI ist unklar.</h3><p>Einzelne AI-Anwendungen allein schaffen noch kein wirtschaftlich tragfähiges Operating Model. Der konkrete finanzielle Hebel schafft die Grundlage für die Einführung.</p></article>
+  </div>
+ </div></div>
 
  <div class="stone band"><div class="w">
   <h2>Wo steht Ihr Unternehmen heute?</h2>
