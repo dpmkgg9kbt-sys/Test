@@ -209,8 +209,11 @@ form{display:grid;gap:20px}
 .err{color:#a3341a;font-weight:700}.err:empty{display:none}
 #note{white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:6px;background:var(--mist);font-size:16px}
 
-.end{text-align:center;padding-block:clamp(72px,9vw,136px);background:radial-gradient(90% 130% at 50% 0,#235042 0,var(--deep) 62%)}
-.end h2{margin-inline:auto;max-width:21em;text-wrap:balance}.end p{max-width:40em;margin:22px auto 38px;color:#c2d1c8;text-wrap:pretty}.end .next{display:block;margin-bottom:14px;font-size:16px;font-weight:600;color:#a6f0d2}
+.end{padding-block:clamp(72px,9vw,136px);background:radial-gradient(90% 130% at 82% 0,#235042 0,var(--deep) 62%)}
+.end .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px clamp(40px,7vw,112px);align-items:center}
+.end h2{max-width:16em}.end p{max-width:38em;margin-top:22px;color:#c2d1c8;text-wrap:pretty}
+.endgo b{display:block;margin-bottom:14px;font-size:16px;font-weight:600;color:#a6f0d2}.endgo .btn{min-height:54px;padding-inline:28px}
+@media(max-width:860px){.end .w{grid-template-columns:minmax(0,1fr)}}
 footer{padding-block:60px 34px}
 footer .cols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:32px}
 footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;color:var(--mute);text-decoration:none;font-size:16px}footer li a:hover{color:var(--ink);text-decoration:underline}
@@ -605,7 +608,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  </div>
 </section>
 
-<div class="end dark" id="end"><div class="w"><h2>Welche finanziellen Werthebel <em>stecken in Ihrem Unternehmen oder Portfolio?</em></h2><p>Beginnen Sie mit Ihrer finanziellen Herausforderung oder Wertsteigerungsambition. Im Value Diagnostic klären wir Potenzial, Datenlage und die geeigneten nächsten Schritte zur wirtschaftlich begründeten <span style="white-space:nowrap">AI-Transformation</span>.</p><b class="next">Ihr nächster Schritt</b><a class="btn champ" href="#kontakt">Scoping-Gespräch vereinbaren</a></div></div>
+<div class="end dark" id="end"><div class="w"><div><h2>Welche finanziellen Werthebel <em>stecken in Ihrem Unternehmen oder Portfolio?</em></h2><p>Beginnen Sie mit Ihrer finanziellen Herausforderung oder Wertsteigerungsambition. Im Value Diagnostic klären wir Potenzial, Datenlage und die geeigneten nächsten Schritte zur wirtschaftlich begründeten <span style="white-space:nowrap">AI-Transformation</span>.</p></div><div class="endgo"><b>Ihr nächster Schritt</b><a class="btn champ" href="#kontakt">Scoping-Gespräch vereinbaren</a></div></div></div>
 </main>
 <footer><div class="w"><div class="cols">
  <section><a class="logo" href="#start">AI Value Factory</a><p class="mute small" style="margin-top:12px;max-width:20em">Industrieberatung und AI Performance Layer für Industrieunternehmen und Beteiligungen.</p></section>
