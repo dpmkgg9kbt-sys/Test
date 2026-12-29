@@ -93,8 +93,8 @@ nav .btn{display:none}
 .facts b{font-size:21px;line-height:1.25;color:var(--hot)}
 
 /* Situationswähler */
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{min-height:46px;padding:10px 19px;border:1px solid #9aa89f;border-radius:99px;background:none;color:var(--ink);font-family:inherit;font-weight:500;font-size:16px;line-height:1.2;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:900px){.tabs{grid-template-columns:1fr 1fr;gap:8px}}
+.tabs button{min-height:54px;padding:10px 14px;border:1px solid #9aa89f;border-radius:99px;background:none;color:var(--ink);font-family:inherit;font-weight:500;font-size:16px;line-height:1.2;cursor:pointer}
 .tabs button:hover{border-color:var(--ink)}
 .tabs [aria-selected=true]{background:var(--fir);border-color:var(--fir);color:#fff;font-weight:700}
 .sit{display:grid;grid-template-columns:1fr 1.12fr;margin-top:24px;border-radius:6px;overflow:hidden;background:var(--white)}
@@ -628,8 +628,6 @@ const SIT = [
  ['Liquidität & Turnaround','Liquidität sichern und gebundenes Kapital freisetzen.','Bestände sind zu hoch, Forderungen kommen zu spät herein oder Investitionen binden mehr Kapital als nötig.','Cash, Working Capital, DSO, DPO, DIO','Order-to-Cash, Procure-to-Pay, Plan-to-Produce','AI Cash & Value'],
  ['Ertragskraft & Kosten','Kostenverluste stoppen und operative Ertragskraft steigern.','Preis-, Kosten- und Prozessabweichungen werden zu spät erkannt oder nicht konsequent bearbeitet.','EBIT, ROIC, Engpassdurchsatz, Ausschuss','Procure-to-Pay, Plan-to-Produce, Project-to-Cash','Procurement Excellence, Production Performance oder Project Profitability'],
  ['Produkt & Absatz','Umsatzpotenziale nutzen und Margenverluste vermeiden.','Preise, Konditionen und Angebote werden nicht laufend geprüft. Marge geht unbemerkt verloren.','Preisrealisierung, Deckungsbeitrag, EBIT','Quote-to-Cash','Pricing & Margin'],
- ['Strategie & Stakeholder','Strategische Ziele in messbare Leistung übersetzen.','Die Ziele sind gesetzt, Abweichungen vom Plan werden aber erst spät sichtbar.','Plan-Ist-Abweichung, EBIT, ROIC','Record-to-Report, übergreifende Steuerung','Ergibt sich aus dem Diagnostic'],
- ['Akquisition & Integration','Synergien nicht nur planen, sondern realisieren.','Integrationsziele sind definiert, ihre Umsetzung wird aber nicht durchgängig verfolgt.','Nettosynergien, Integrationskosten, Cash, EBIT','Übergreifende Steuerung','Ergibt sich aus dem Diagnostic'],
  ['Wachstum & Wertsteigerung','Was wirkt, auf weitere Prozesse übertragen.','Verbesserungen bleiben an einzelnen Personen oder Bereichen hängen und lassen sich nicht skalieren.','EBIT, Free Cashflow, ROIC, Skalierungskosten','Alle End-to-End-Prozesse','Ergibt sich aus dem Diagnostic']
 ];
 const SPR = [
