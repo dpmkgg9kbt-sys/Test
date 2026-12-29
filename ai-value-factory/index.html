@@ -267,7 +267,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <p class="lead">Wir bauen Ihren AI-Performance Layer über Ihren bestehenden Systemen – ohne Systemwechsel, ohne Migration und ohne interne Entwicklungsressourcen zu blockieren. Mit passenden Factory Workflows, Skills und Agents werden Analyse, Entscheidungen und Steuerung end-to-end automatisierbar – getrimmt auf Performance, gesteuert nach Erträgen, Kostenvorgaben und Zielbudgets.</p>
    <div class="acts"><a class="btn" href="#uebersicht">Leistung &amp; Sprints ansehen</a><a class="btn ghost" href="#warum-jetzt">So rechnet sich Ihr Einstieg</a></div>
   </div>
-  <canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale beruhigen sich in der Mitte und fliessen danach als geordnetes Band entlang einem goldenen Zielwert."></canvas><button type="button" aria-label="Animation anhalten"></button>
+  <canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale formen in der Mitte eine Kugel aus Linien und fliessen danach als geordnetes Band entlang einem goldenen Zielwert."></canvas><button type="button" aria-label="Animation anhalten"></button>
  </div>
 
  <div class="w band">
@@ -761,23 +761,28 @@ const mount = (box, draw) => {
 };
 // Ungeordnete Signale (Kupfer) beruhigen sich in der Bildmitte und folgen danach geordnet (Mint) dem Zielwert (Gold). Zuerst klingen die feinen Bewegungen ab, dann die grossen
 const strom = (x, w, h, t) => {
+ const RK = .37, wulst = u => 1 - ease(Math.abs(u) / (RK * 1.75)); // In der Mitte weiten sich die Linien und formen die Kugel (Radius RK)
  const nar = w < 620, { zone: H, foot } = x.canvas, cx = w / 2, cy = h - foot - H / 2, U = cx / H, W = min(1.35, U * .72), n = nar ? 22 : 30, NP = Math.round(w / (nar ? 7 : 10));
  const fade = (u, c, b) => 1 - ease((u - c * W + b * W) / (2 * b * W)); // 1 = ungeordnet, 0 = geordnet
  const ziel = u => (target(t * .62 - (u + 1) * 1.15) - .5) * .2; // Zielwert um die Mitte
  const pre = []; for (let k = 0; k <= NP; k++) { const X = -12 + (w + 24) * k / NP, u = (X - cx) / H; pre.push([X, u, fade(u, .02, .98), fade(u, -.14, .8), fade(u, -.34, .6), ease((u + W * .55) / (W * 1.35)), ziel(u)]); }
  const Y = ([X, u, a, b, c, g, tz], z, s) => { const env = .72 + .28 * ease((u + U) / U);
-  return z * .185 * (.55 + .45 * g) + tz * g + .012 * sin(z * 6 + u * 4 - t * 1.1) * g + 1.05 * env * (a * .13 * sin(u * 2.3 + z * 5.1 + s + t * .55) + b * .1 * sin(u * 4.9 - z * 9.7 + s * 2 - t * .8) + c * .018 * sin(u * 10.5 + z * 19 + s * 3 + t * 1.3)); };
+  const q = wulst(u); return (z * .185 * (.55 + .45 * g) + tz * g + .012 * sin(z * 6 + u * 4 - t * 1.1) * g + 1.05 * env * (a * .13 * sin(u * 2.3 + z * 5.1 + s + t * .55) + b * .1 * sin(u * 4.9 - z * 9.7 + s * 2 - t * .8) + c * .018 * sin(u * 10.5 + z * 19 + s * 3 + t * 1.3))) * (1 - q) + q * sin(z * 1.5) * RK * .97; };
  ground(x, w, h, .5, cy / h);
- x.save(); x.translate(cx, cy); x.scale(max(1, W * 1.5), 1); const R = H * .62, ha = x.createRadialGradient(0, 0, 0, 0, 0, R); ha.addColorStop(0, `rgba(${MINT},.3)`); ha.addColorStop(.45, `rgba(${MINT},.08)`); ha.addColorStop(1, `rgba(${MINT},0)`); x.fillStyle = ha; x.fillRect(-R, -R, 2 * R, 2 * R); x.restore();
+ x.save(); x.translate(cx, cy); x.scale(max(1, W * 1.5), 1); const RH = H * .62, ha = x.createRadialGradient(0, 0, 0, 0, 0, RH); ha.addColorStop(0, `rgba(${MINT},.3)`); ha.addColorStop(.45, `rgba(${MINT},.08)`); ha.addColorStop(1, `rgba(${MINT},0)`); x.fillStyle = ha; x.fillRect(-RH, -RH, 2 * RH, 2 * RH); x.restore();
  x.globalCompositeOperation = 'lighter';
  const cg = x.createLinearGradient(0, 0, w, 0), at = u => clamp((cx + u * H) / w); cg.addColorStop(0, 'rgba(244,146,114,.8)'); cg.addColorStop(at(-W * .75), 'rgba(236,160,128,.72)'); cg.addColorStop(at(-W * .2), 'rgba(226,205,178,.7)'); cg.addColorStop(at(W * .25), 'rgba(190,245,222,.74)'); cg.addColorStop(at(W * .85), `rgba(${MINT},.7)`); cg.addColorStop(1, `rgba(${MINT},.62)`);
  const band = (z, s, l0, l1, al, fs) => { const ys = pre.map(p => cy + H * Y(p, z, s)); x.globalAlpha = al; x.fillStyle = fs; x.beginPath(); const e = k => { const d = (ys[min(NP, k + 1)] - ys[max(0, k - 1)]) / (pre[min(NP, k + 1)][0] - pre[max(0, k - 1)][0]); return (l0 + (l1 - l0) * pre[k][5]) / 2 * Math.sqrt(1 + d * d); }; const es = ys.map((_, k) => e(k)); for (let k = 0; k <= NP; k++) x.lineTo(pre[k][0], ys[k] - es[k]); for (let k = NP; k >= 0; k--) x.lineTo(pre[k][0], ys[k] + es[k]); x.fill(); return ys; };
- const f = nar ? .75 : 1, bahn = [];
+ const f = nar ? .75 : 1, bahn = [], R = RK * H;
+ // Feine Längsbögen geben der Kugel Tiefe: hintere Hälfte vor, vordere nach den Linien gezeichnet
+ const warm = x.createLinearGradient(cx - R, 0, cx + R, 0); warm.addColorStop(0, 'rgb(244,176,140)'); warm.addColorStop(.45, 'rgb(232,240,220)'); warm.addColorStop(1, `rgb(${MINT})`);
+ const kugel = vorn => { x.strokeStyle = warm; x.lineWidth = (vorn ? 1.3 : .9) * f; x.globalAlpha = vorn ? .41 : .18; for (let i = 0; i < 6; i++) { const o = i / 6 * Math.PI + t * .32; let up = 0; x.beginPath(); for (let k = 0; k <= 64; k++) { const a = k / 64 * TAU, Z = cos(a) * sin(o), Z1 = sin(a) * sin(.38) + Z * cos(.38); if ((Z1 > 0) !== vorn) { up = 0; continue; } const g = R * .95 / (1 - Z1 * .12), X = cx + cos(a) * cos(o) * g, y = cy + (sin(a) * cos(.38) - Z * sin(.38)) * g; up ? x.lineTo(X, y) : x.moveTo(X, y); up = 1; } x.stroke(); } };
+ const kg = x.createRadialGradient(cx - R * .3, cy - R * .35, 0, cx, cy, R * 1.05); kg.addColorStop(0, `rgba(${MINT},.2)`); kg.addColorStop(.8, `rgba(${MINT},.06)`); kg.addColorStop(1, `rgba(${MINT},0)`); x.globalAlpha = 1; x.fillStyle = kg; x.beginPath(); x.arc(cx, cy, R * 1.05, 0, TAU); x.fill(); kugel(false);
  for (let j = 0; j < n; j++) { const z = 1 - 2 * j / (n - 1), stark = j % 5 === 2, k = (stark ? 1.45 : .8 + .35 * hash(j + 50)) * f; if (stark) band(z, hash(j) * 5, 1.8 * k * 4.5, 2 * k * 4.5, .07, cg); bahn.push([z, hash(j) * 5, band(z, hash(j) * 5, 1.8 * k, 2 * k, stark ? .95 : .5 + .25 * hash(j), cg)]); }
  const gg = x.createLinearGradient(0, 0, w, 0); gg.addColorStop(at(-W * .15), `rgba(${GOLD},0)`); gg.addColorStop(at(W * .6), `rgba(${GOLD},1)`); gg.addColorStop(1, `rgba(${GOLD},.85)`);
  for (const [l, a] of [[10, .1], [2.6, 1]]) band(0, 0, l * f, l * f, a, gg);
  for (let i = 0; i < (nar ? 46 : 90); i++) { const b = bahn[i % n], q = (hash(i + 700) + t * (.035 + .025 * hash(i + 900))) % 1 * NP, k = floor(q), y = b[2][k] + (b[2][min(NP, k + 1)] - b[2][k]) * (q - k), g = pre[k][5]; x.globalAlpha = .9; x.fillStyle = g < .4 ? 'rgb(246,205,180)' : 'rgb(228,255,244)'; x.beginPath(); x.arc(pre[k][0] + (w + 24) / NP * (q - k), y, (1.1 + 1.3 * hash(i)) * f, 0, TAU); x.fill(); }
- x.globalAlpha = 1;
+ kugel(true); x.globalAlpha = 1;
 };
 mount(document.getElementById('hero'), strom);
 }
