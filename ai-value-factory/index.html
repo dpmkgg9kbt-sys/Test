@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Value Factory</title>
-<meta name="claude:search" content="Website der AI Value Factory auf Deutsch: Industrieberatung und AI Performance Layer für Industrieunternehmen. Startseite mit animiertem Regelkreis und Situationswähler, dazu Unterseiten für Ihre Plattform, Leistungen mit Value Sprints, Zusammenarbeit, Technologie, Business Case mit Rechner, Über uns und eine Scope-Check-Anfrage. Tannengrün, helles Steingrau und Champagner.">
+<meta name="claude:search" content="Website der AI Value Factory auf Deutsch: Industrieberatung und AI Performance Layer für Industrieunternehmen. Startseite mit abstrakter 3D-Animation einer adaptiven Regelung und Situationswähler, dazu Unterseiten für Ihre Plattform, Leistungen mit Value Sprints, Zusammenarbeit, Technologie, Cases mit Rechner, Über uns und eine Scope-Check-Anfrage. Tannengrün, helles Steingrau und Champagner.">
 <meta name="description" content="Industrielle Performance steigern. Transformation beschleunigen. Wertschöpfung nachhaltig verankern. In 10 Tagen zum grössten Werthebel, auf Ihren bestehenden Systemen.">
 <meta name="theme-color" content="#17332b">
 <style>
@@ -103,8 +103,7 @@ dt{font-weight:700}dd{color:var(--mute)}
 
 /* Zeilenlisten */
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px clamp(28px,5vw,80px);padding-block:clamp(28px,3.4vw,48px);border-top:1px solid #a9b5ac}
-.row h2,.row .t,.row h3.t{font-size:clamp(24px,2.4vw,32px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
-.b{font-size:20px;line-height:1.28;font-weight:700}
+.row h2,.row .t{font-size:clamp(24px,2.4vw,32px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
 .time{font-weight:700;color:var(--hot);margin-top:8px}
 .state{display:inline-block;margin-top:14px;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:700;background:var(--fir);color:#fff}
 .state.dev{background:var(--champ);color:var(--deep)}.state.plan{background:none;box-shadow:inset 0 0 0 1px #7f8d84;color:var(--mute)}
@@ -116,6 +115,22 @@ dt{font-weight:700}dd{color:var(--mute)}
 .steps span{display:block;font-size:15px;font-weight:700;color:var(--hot);margin-bottom:6px}.dark .steps span{color:var(--champ)}
 .steps p{margin-top:8px;font-size:16px;color:var(--mute)}.dark .steps p{color:#b4c4bb}
 
+/* Leistungsübersicht */
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+.path a{display:flex;flex-direction:column;height:100%;padding:20px 18px;border-radius:6px;background:var(--white);text-decoration:none}
+.path a:hover{box-shadow:inset 0 0 0 2px var(--hot)}
+.path li{height:228px}.path li:nth-child(2){height:252px}.path li:nth-child(3){height:276px}.path li:nth-child(4){height:300px}.path li:nth-child(5){height:324px}
+.path li:nth-child(3) a{background:var(--fir);color:#fff}.path li:nth-child(3) .time{color:var(--champ)}
+.path b{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin-block:6px 8px}.path .time{margin:0}.path a>span:not(.time){font-size:16px;line-height:1.4}
+.path .state{margin-top:auto;align-self:flex-start}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;align-items:center;margin-top:28px;padding-top:24px;border-top:1px solid #a9b5ac}
+.opt ul{display:flex;flex-wrap:wrap;gap:8px}.opt a{display:inline-block;padding:9px 17px;border:1px solid #9aa89f;border-radius:99px;font-size:16px;text-decoration:none}.opt a:hover{border-color:var(--hot);color:var(--hot)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.1fr);gap:10px 40px;padding-block:24px;border-top:1px solid #a9b5ac}
+.line h3{font-size:22px;line-height:1.2;letter-spacing:-.02em}.line .time{margin-top:4px;font-size:16px}.line .state{margin-top:8px}
+.line>div>p:not(.time){font-weight:600}
+.line dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:12px}
+.line dt{font-size:14px;color:var(--hot)}.line dd{font-size:15px;line-height:1.45}
+
 /* Sprint-Hebel */
 .lev a{display:grid;grid-template-columns:1.15fr 1.5fr 1.25fr auto;gap:10px 28px;align-items:center;padding-block:23px;border-top:1px solid #a9b5ac;text-decoration:none}
 .lev li:last-child a{border-bottom:1px solid #a9b5ac}
@@ -123,13 +138,20 @@ dt{font-weight:700}dd{color:var(--mute)}
 .lev a:hover b,.lev i{color:var(--hot)}.lev i{font-style:normal;font-weight:700;font-size:22px}
 .lev .mute{font-size:16px}
 
-/* Schichten */
-.stack4>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 40px;padding:26px 30px;border-radius:6px;margin-top:8px;background:var(--white)}
-.stack4 b{font-size:20px;line-height:1.3}
-.stack4>li:nth-child(1){background:var(--champ)}.stack4>li:nth-child(1) p{color:#3e3a28}
-.stack4>li:nth-child(2){background:var(--fir);color:#fff}.stack4>li:nth-child(3){background:#2c5647;color:#fff}
-.stack4>li:nth-child(2) p,.stack4>li:nth-child(3) p{color:#dbe6df}
-.stack4 p{font-size:16px;color:var(--mute)}
+/* Prinzipbild */
+.frame{display:grid;gap:30px}
+.frame>li{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px 44px;align-items:center}
+.frame>li+li::before{content:"";position:absolute;left:calc((100% - 44px)*.304);top:-25px;width:0;height:20px;border-left:2px solid #8dbfa8}
+.frame>li+li::after{content:"";position:absolute;left:calc((100% - 44px)*.304 - 4px);top:-26px;width:10px;height:10px;border:solid #8dbfa8;border-width:2px 0 0 2px;transform:rotate(45deg)}
+.frame>li>div{padding:20px 22px;border:1px solid #4a7566;border-radius:6px;background:#17332b;text-align:center}
+.frame div>b{display:block;font-size:20px;line-height:1.25}.frame span{display:block;margin-top:4px;font-size:15px;color:#b4c4bb}
+.frame p{font-size:16px;color:#b4c4bb}
+.frame ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:14px}
+.frame ul li{padding:9px 6px;border-radius:4px;background:#ffffff12;font-size:15px;line-height:1.35}.frame ul b{display:block}
+.frame .ev>div{background:#235042;border-color:#8dbfa8}.frame .ev div>b{font-size:25px;color:var(--champ)}
+.frame .led>div{background:var(--champ);border-color:var(--champ);color:var(--deep)}.frame .led span{color:#4a4229}
+.frame .pl>div{border:2px solid #7fe0b8;background:#12382d;box-shadow:0 0 44px #7fe0b82e}.frame .pl div>b{color:#a6f0d2;font-size:23px}
+.frame .sy>div{background:none;border-style:dashed}
 
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{padding:15px 16px 15px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
@@ -166,12 +188,16 @@ footer .cols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:32px}
 footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;color:var(--mute);text-decoration:none;font-size:16px}footer li a:hover{color:var(--ink);text-decoration:underline}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 @media(max-width:860px){
- .split,.sit,.calc,.row,.lane,.stack4>li{grid-template-columns:minmax(0,1fr)}
+ .split,.sit,.calc,.lane,.frame>li{grid-template-columns:minmax(0,1fr)}
  .lane{gap:10px;margin-top:26px}
  .lev a{grid-template-columns:minmax(0,1fr) auto}.lev a>.mute{grid-column:1/-1}.lev i{grid-row:1;grid-column:2}
  footer .cols{grid-template-columns:1fr 1fr}
 }
+@media(max-width:860px){.frame{gap:34px}.frame>li+li::before{left:50%}.frame>li+li::after{left:calc(50% - 4px)}}
+@media(max-width:1000px){.path{grid-template-columns:minmax(0,1fr)}.path li,.path li:nth-child(n){height:auto}.path a{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 18px}.path b{margin:0}.path a>span:not(.time){grid-column:2}.path .state{grid-row:1;grid-column:3;margin:0;align-self:center}.opt,.line,.row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
+ .path a{grid-template-columns:minmax(0,1fr) auto}.path b,.path a>span:not(.time){grid-column:1/-1}.path .state{grid-column:2}.line dl{grid-template-columns:minmax(0,1fr)}
+ .frame ul{grid-auto-flow:row;grid-template-columns:1fr 1fr}.frame ul li:last-child:nth-child(odd){grid-column:1/-1}
  .drivers{grid-template-columns:1fr}.drivers li+li{border-top-width:1px}
  .lane ol{flex-direction:column}.lane li{flex:none!important;min-height:46px}
  dl.kv>div{grid-template-columns:1fr;gap:2px}.facts li{grid-template-columns:1fr;gap:4px}
@@ -184,7 +210,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 <body>
 <header><div class="w">
  <a class="logo" href="#start"><svg viewBox="0 0 46.3 32" aria-hidden="true"><path fill="#17332b" d="M0 32H9L14.1 19.25 19.2 32H22.3L25.25 24.6 18.6 8H9.6z"/><path fill="#a8843a" d="M24.5 32H33.5L46.3 0H37.3z"/></svg>AI Value Factory</a>
- <nav id="nav" aria-label="Hauptmenü"><a href="#plattform">Ihre Plattform</a><a href="#leistungen">Leistungen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#technologie">Technologie</a><a href="#business-case">Business Case</a><a href="#ueber-uns">Über uns</a><a class="btn" href="#kontakt">Scope-Check anfragen</a></nav>
+ <nav id="nav" aria-label="Hauptmenü"><a href="#plattform">Ihre Plattform</a><a href="#leistungen">Leistungen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#technologie">Technologie</a><a href="#cases">Cases</a><a href="#ueber-uns">Über uns</a><a class="btn" href="#kontakt">Scope-Check anfragen</a></nav>
  <a class="btn" href="#kontakt">Scope-Check anfragen</a>
  <button id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
 </div></header>
@@ -194,7 +220,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 <section class="page on" id="p-start">
  <div class="w top">
   <h1 class="motto"><span>Industrielle Performance steigern.</span> <span>Transformation beschleunigen.</span> <em>Wertschöpfung nachhaltig verankern.</em></h1>
-  <figure class="hero" id="hero"><canvas role="img" aria-label="Regelkreis des Performance Layers: Abweichung erkannt, Vorschlag vorbereitet, Fachperson gibt frei, Finance bestätigt. Mit jeder Runde wächst die bestätigte Wirkung."></canvas><button type="button" aria-label="Animation anhalten"></button></figure>
+  <figure class="hero" id="hero"><canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale fliessen durch einen Ring, den Performance Layer, und folgen danach als ruhiges Band einem wechselnden goldenen Zielwert, ohne ihn zu unterschreiten."></canvas><button type="button" aria-label="Animation anhalten"></button></figure>
  </div>
 
  <div class="w band">
@@ -276,13 +302,16 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <div><h3>Wissen bleibt im Haus</h3><p>Regeln, Skills und Dokumentation sind so aufgebaut, dass Ihr Team die Plattform selbst weiterführen kann.</p></div>
   </div>
  </div>
- <div class="stone band"><div class="w">
-  <h2>Vier Schichten über dem, was Sie schon haben.</h2>
-  <ol class="stack4 gap">
-   <li><b>Steuerung und Nachweis</b><p>Finance Value Ledger, Protokolle, Kosten pro Durchlauf und Überwachung aller Workflows und Agents.</p></li>
-   <li><b>Skills, Agents und Kontextwissen</b><p>Geprüfte Fähigkeiten, verankert in Ihren Richtlinien, Verträgen und Regeln. Das AI-Modell läuft in der Cloud oder in Ihrer eigenen Umgebung.</p></li>
-   <li><b>Orchestrierung</b><p>Regel- und ereignisgesteuerte Abläufe, zum Beispiel mit n8n (auch selbst gehostet), Make oder Ihrer bestehenden Workflow-Plattform.</p></li>
-   <li><b>Bestehende Systeme und Daten</b><p>ERP, Finance, CRM, MES und Data Lakes, angebunden über freigegebene APIs, Datenexporte oder Lesezugriffe.</p></li>
+ <div class="dark band"><div class="w">
+  <h2>Von Ihren Systemen <em>bis zum Unternehmenswert.</em></h2>
+  <p class="lead mute">Von unten nach oben gelesen: Daten werden zu Vorschlägen, Vorschläge zu Entscheiden und Entscheide zu bestätigter Wirkung.</p>
+  <ol class="frame gap">
+   <li class="ev"><div><b>Unternehmenswert</b><span>Übergeordnetes Ziel</span></div><p>Cashflow, Ertrag und Rendite wirken zusammen auf den Wert Ihres Unternehmens.</p></li>
+   <li><div><b>Finanzielle Werttreiber</b><ul><li><b>Cashflow</b>FCF</li><li><b>Ertragskraft</b>EBIT / EBITDA</li><li><b>Kapitalrentabilität</b>ROIC</li></ul></div><p>Hier zeigt sich die Wirkung jeder Massnahme.</p></li>
+   <li class="led"><div><b>Finance Value Ledger</b><span>Baseline, Massnahmen, bestätigte Wirkung</span></div><p>Finance prüft jeden Effekt. Auch die Kosten pro Durchlauf sind sichtbar.</p></li>
+   <li><div><b>Management und Fachpersonen</b><span>Entscheiden, umsetzen, verbessern</span></div><p>Kritische Freigaben trifft immer ein Mensch.</p></li>
+   <li class="pl"><div><b>AI Performance Layer</b><ul><li>Kontextwissen</li><li>Skills und Agents</li><li>Analyse und Vorschläge</li><li>Orchestrierung</li></ul></div><p>Geprüfte Fähigkeiten, verankert in Ihren Richtlinien. Abläufe zum Beispiel mit n8n (auch selbst gehostet), Make oder Ihrer Workflow-Plattform. Das AI-Modell läuft in der Cloud oder bei Ihnen.</p></li>
+   <li class="sy"><div><b>Bestehende Systeme und Daten</b><ul><li>ERP</li><li>Finance</li><li>CRM</li><li>MES</li></ul></div><p>Angebunden über freigegebene APIs, Datenexporte oder Lesezugriffe, auch auf Data Lakes.</p></li>
   </ol>
  </div></div>
  <div class="white band"><div class="w">
@@ -312,8 +341,16 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 <section class="page" id="p-leistungen">
  <div class="w top"><h1>Vom ersten Werthebel zum <em>eigenen Performance Layer.</em></h1>
  <p class="lead">Fünf Leistungen, die aufeinander aufbauen. Sie beauftragen immer nur die nächste und wissen vorher, was am Ende auf dem Tisch liegt.</p></div>
- <div class="w band" id="leist"></div>
- <div class="white band" id="sprints"><div class="w">
+ <div class="w band">
+  <h2>Die Übersicht.</h2>
+  <ol class="path gap" id="path"></ol>
+  <div class="opt"><h3>Fünf Hebel für Ihren Value Sprint</h3><ul id="opt"></ul></div>
+ </div>
+ <div class="white band"><div class="w">
+  <h2>Die Leistungen im Detail.</h2>
+  <div class="gap" id="leist"></div>
+ </div></div>
+ <div class="band" id="sprints"><div class="w">
   <h2>Wählen Sie den Hebel, <em>der sich zuerst lohnt.</em></h2>
   <p class="lead">Ein Value Sprint löst ein konkretes Kosten-, Margen- oder Cash-Problem. Umfang und Ziele legen wir nach dem Value Diagnostic gemeinsam fest.</p>
   <div class="gap" id="sprintlist"></div>
@@ -443,8 +480,8 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  </div></div>
 </section>
 
-<!-- ───────── BUSINESS CASE ───────── -->
-<section class="page" id="p-business-case">
+<!-- ───────── CASES ───────── -->
+<section class="page" id="p-cases">
  <div class="w top"><h1>Rechnen Sie nach, <em>was ein Sprint bewegen kann.</em></h1>
  <p class="lead">Voreingestellt ist ein fiktiver Industriehersteller mit CHF 60 Mio. Umsatz und CHF 4,2 Mio. EBITDA. Setzen Sie Ihre eigenen Zahlen ein.</p></div>
  <div class="w band"><div class="calc">
@@ -532,7 +569,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 </main>
 <footer><div class="w"><div class="cols">
  <section><a class="logo" href="#start">AI Value Factory</a><p class="mute small" style="margin-top:12px;max-width:20em">Industrieberatung und AI Performance Layer für Industrieunternehmen und Beteiligungen.</p></section>
- <section><h3>Angebot</h3><ul><li><a href="#plattform">Ihre Plattform</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#business-case">Business Case</a></li></ul></section>
+ <section><h3>Angebot</h3><ul><li><a href="#plattform">Ihre Plattform</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#cases">Cases</a></li></ul></section>
  <section><h3>Arbeitsweise</h3><ul><li><a href="#zusammenarbeit">Zusammenarbeit</a></li><li><a href="#technologie">Technologie</a></li></ul></section>
  <section><h3>Unternehmen</h3><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></section>
 </div><div class="legal"><span>© 2026 AI Value Factory</span><span>Impressum und Datenschutzerklärung folgen vor dem Livegang</span></div></div></footer>
@@ -570,8 +607,11 @@ const slug = s => 's-' + s.toLowerCase().replace(/[^a-z]+/g, '-');
 const kv = a => '<dl class="kv">' + a.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
 
 $('lev').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}"><b>${esc(s[0])}</b><span class="mute">${esc(s[1])}</span><span class="mute">${s[2]}</span><i aria-hidden="true">→</i></a></li>`).join('');
-$('sprintlist').innerHTML = SPR.map(s => `<article class="row" id="${slug(s[0])}"><div><h3 class="t">${esc(s[0])}</h3><p class="time">${s[2]}</p><span class="state ${s[6]}">${s[7]}</span></div><div><p class="b">${esc(s[1])}</p>${kv([['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])}</div></article>`).join('');
-$('leist').innerHTML = LEI.map(l => `<article class="row"><div><h2>${l[0]}</h2><p class="time">${l[1]}</p><span class="state ${l[7]}">${l[8]}</span></div><div><h3>${l[2]}</h3><p class="mute" style="margin-top:8px">${l[3]}</p>${kv([['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])}${l[0] === 'Value Sprint' ? '<a class="more" href="#sprints">Die fünf Sprints ansehen →</a>' : ''}</div></article>`).join('');
+const line = (id, name, time, st, lab, intro, cells) => `<article class="line" id="${id}"><div><h3>${esc(name)}</h3><p class="time">${time}</p>${st ? `<span class="state ${st}">${lab}</span>` : ''}</div><div><p>${esc(intro)}</p><dl>${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></article>`;
+$('sprintlist').innerHTML = SPR.map(s => line(slug(s[0]), s[0], s[2], s[6], s[7], s[1], [['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])).join('');
+$('leist').innerHTML = LEI.map((l, i) => line('l-' + i, l[0], l[1], l[7] || 'ok', l[8], l[3], [['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])).join('');
+$('path').innerHTML = LEI.map((l, i) => `<li><a href="#l-${i}"><span class="time">${['120 Minuten', '10 Tage', '100 Tage', 'Laufend', 'Je Prozess'][i]}</span><b>${l[0]}</b><span>${l[2]}</span><em class="state ${l[7]}">${['Verfügbar', 'Verfügbar', 'In Entwicklung', 'Geplant', 'Geplant'][i]}</em></a></li>`).join('');
+$('opt').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}">${esc(s[0])}</a></li>`).join('');
 
 // Situationswähler
 let cur = 0;
@@ -627,7 +667,7 @@ $('menu').onclick = () => menu(!$('nav').classList.contains('open'));
 $('nav').onclick = e => e.target.closest('a') && menu(false);
 document.addEventListener('keydown', e => e.key === 'Escape' && menu(false));
 const route = () => {
- const h = location.hash.slice(1), sub = (h === 'sprints' || h.startsWith('s-')) && $(h), id = sub ? 'leistungen' : $('p-' + h) ? h : 'start';
+ const h = location.hash.slice(1), sub = (h === 'sprints' || /^[sl]-/.test(h)) && $(h), id = sub ? 'leistungen' : $('p-' + h) ? h : h === 'business-case' ? 'cases' : 'start';
  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
  document.querySelectorAll('#nav a:not(.btn)').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
  $('end').hidden = id === 'kontakt'; menu(false);
@@ -638,49 +678,55 @@ addEventListener('hashchange', route); route();
 </script>
 <script>
 {
-// Titelanimation: Canvas mit Pause, hält ausserhalb des Bildschirms an
-const MINT = '127,224,184', GOLD = '232,213,162', TAU = Math.PI * 2;
-const mod = (a, n) => ((a % n) + n) % n, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
-const mix = (k, a) => { k = clamp(k); return `rgba(${127 + 105 * k | 0},${224 - 11 * k | 0},${184 - 22 * k | 0},${a})`; };
-const dot = (x, px, py, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill(); };
-const say = (x, s, px, py, al = 'center', c = '#f4f1e4', size = 16) => { x.font = `600 ${size}px "Schibsted Grotesk",Arial,sans-serif`; x.textAlign = al; x.textBaseline = 'middle'; x.fillStyle = c; x.fillText(s, px, py); };
-const ground = (x, w, h) => { const g = x.createRadialGradient(w / 2, h * .42, 0, w / 2, h * .42, Math.max(w, h) * .62); g.addColorStop(0, '#1b4438'); g.addColorStop(.55, '#102a22'); g.addColorStop(1, '#091612'); x.fillStyle = g; x.fillRect(0, 0, w, h); };
+// Titelanimation: eigene 3D-Projektion auf Canvas, mit Pause, hält ausserhalb des Bildschirms an
+const MINT = '127,224,184', GOLD = '232,213,162', TAU = Math.PI * 2, { sin, cos, exp, floor, min, max } = Math;
+const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); }, hash = i => { const v = sin(i * 127.1 + 11.7) * 43758.5453; return v - floor(v); };
+const ground = (x, w, h, gx, gy) => { const g = x.createRadialGradient(w * gx, h * gy, 0, w * gx, h * gy, max(w, h) * .68); g.addColorStop(0, '#1d4b3d'); g.addColorStop(.5, '#0f2a22'); g.addColorStop(1, '#07120e'); x.fillStyle = g; x.fillRect(0, 0, w, h); };
+// Kamera: Drehung, Neigung, Perspektive
+const camera = (w, h, yaw, pitch, zoom, ox, oy) => { const a = cos(yaw), b = sin(yaw), c = cos(pitch), d = sin(pitch); return (X, Y, Z) => { const x1 = X * a - Z * b, z1 = X * b + Z * a, y1 = Y * c + z1 * d, z2 = z1 * c - Y * d, k = zoom * 2.6 / (2.6 + z2); return [ox * w + x1 * k, oy * h - y1 * k, k / zoom]; }; };
+// Zielwert: wechselt laufend auf ein neues Niveau. Die Regelung sieht den Anstieg kommen und gibt erst nach, wenn das Ziel gesunken ist
+const target = s => { const P = 4.6, i = floor(s / P), f = s / P - i, L = n => (n & 1 ? .6 : .08) + hash(n) * .4; return L(i) + (L(i + 1) - L(i)) * ease((f - .55) / .45); };
+const held = s => max(target(s), target(s + .42), target(s - .3));
 const mount = (box, draw) => {
  const c = box.querySelector('canvas'), b = box.querySelector('button'), x = c.getContext('2d');
  let w = 0, h = 0, t = 60, last = 0, raf = 0, vis = true, on = !matchMedia('(prefers-reduced-motion:reduce)').matches;
- const paint = () => { if (!w) return; const d = Math.min(devicePixelRatio || 1, 2); x.setTransform(d, 0, 0, d, 0, 0); draw(x, w, h, t); };
- const tick = n => { raf = 0; if (last) t += Math.min(.05, (n - last) / 1000); last = n; paint(); if (on && vis) raf = requestAnimationFrame(tick); else last = 0; };
+ const paint = () => { if (!w) return; const d = min(devicePixelRatio || 1, 2); x.setTransform(d, 0, 0, d, 0, 0); x.globalCompositeOperation = 'source-over'; draw(x, w, h, t); };
+ const tick = n => { raf = 0; if (last) t += min(.05, (n - last) / 1000); last = n; paint(); if (on && vis) raf = requestAnimationFrame(tick); else last = 0; };
  const go = () => { b.className = on ? '' : 'off'; b.setAttribute('aria-label', on ? 'Animation anhalten' : 'Animation abspielen'); if (on && vis && !raf) raf = requestAnimationFrame(tick); };
- const size = new ResizeObserver(() => { const d = Math.min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; paint(); }); size.observe(c);
+ const size = new ResizeObserver(() => { const d = min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; paint(); }); size.observe(c);
  const seen = new IntersectionObserver(e => { vis = e[0].isIntersecting; go(); }); seen.observe(c);
- b.onclick = () => { on = !on; go(); };
- document.fonts?.ready.then(paint); go();
+ b.onclick = () => { on = !on; go(); }; go();
 };
-// Regelkreis: Signale laufen als Schleife durch den Performance Layer, jede Runde erhöht die Wirkung
-const P = Array.from({ length: 240 }, (_, i) => ({ o: Math.sin(i * 12.9898) * .98, p: mod(i * .61803, 1), v: .035 + mod(i * .37, 1) * .035, r: .8 + mod(i * .73, 1) * 1.1 }));
-const ST = [[.625, 'Abweichung erkannt', -1], [.875, 'Vorschlag vorbereitet', 1], [.125, 'Fachperson gibt frei', -1], [.375, 'Finance bestätigt', 1]];
-const regelkreis = (x, w, h, t) => {
- const nar = w < 620, cx = w / 2, cy = h * (nar ? .455 : .4), a = w * (nar ? .37 : .335), b = h * (nar ? .19 : .215), ph = mod(t / 8, 1);
- const at = (p, o) => { const u = p * TAU; return [cx + a * Math.sin(u) * (1 + o * .17), cy - b * Math.sin(2 * u) * (1 + o * .34) + o * h * .028 * Math.cos(u)]; };
- const col = px => (px - cx) / a * .5 + .5;
- ground(x, w, h); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
- const g = x.createLinearGradient(cx - a, 0, cx + a, 0); g.addColorStop(0, `rgba(${MINT},.2)`); g.addColorStop(.5, `rgba(${MINT},.1)`); g.addColorStop(1, `rgba(${GOLD},.22)`);
- x.strokeStyle = g; x.lineWidth = 1;
- for (let i = 0; i < 26; i++) { const o = i / 12.5 - 1; x.beginPath(); for (let k = 0; k <= 110; k++) { const q = at(k / 110, o); k ? x.lineTo(...q) : x.moveTo(...q); } x.stroke(); }
- for (const p of P) { const u = p.p + t * p.v, q = at(u, p.o), r = at(u - .012, p.o); x.strokeStyle = mix(col(q[0]), .62); x.lineWidth = p.r; x.beginPath(); x.moveTo(...r); x.lineTo(...q); x.stroke(); }
- for (let k = 0; k < 44; k++) { const q = at(ph - k * .0034, 0), r = at(ph - (k + 1) * .0034, 0), f = 1 - k / 44; for (const [lw, al] of [[14, .09], [3, .95]]) { x.strokeStyle = mix(col(q[0]), al * f * f); x.lineWidth = lw * (f * .7 + .3); x.beginPath(); x.moveTo(...r); x.lineTo(...q); x.stroke(); } }
- x.globalCompositeOperation = 'source-over';
- for (const [p, s, d] of ST) { const q = at(p, 0), f = Math.exp(-mod(ph - p, 1) * 7), c = col(q[0]); dot(x, ...q, 11 + 17 * f, mix(c, .1 + .2 * f)); dot(x, ...q, 7, '#0b1c17'); x.strokeStyle = mix(c, 1); x.lineWidth = 2.5; x.stroke(); dot(x, ...q, 3 + f, mix(c, 1)); say(x, s, q[0], q[1] + d * h * (nar ? .115 : .125), 'center', `rgba(244,241,228,${.78 + .22 * f})`, nar ? 13 : 18); }
- const R = nar ? 46 : 68, pulse = Math.max(Math.exp(-mod(ph, .5) * 14), 0);
- dot(x, cx, cy, R + 12 + 10 * pulse, `rgba(${MINT},${.07 + .1 * pulse})`); dot(x, cx, cy, R, '#0b1c17'); x.strokeStyle = `rgba(${MINT},.9)`; x.lineWidth = 1.5; x.stroke();
- x.save(); x.translate(cx, cy); x.rotate(t * .22); x.setLineDash([2, 9]); x.strokeStyle = `rgba(${GOLD},.75)`; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, R + 9, 0, TAU); x.stroke(); x.restore();
- say(x, 'Performance', cx, cy - (nar ? 8 : 11), 'center', '#fff', nar ? 13 : 18); say(x, 'Layer', cx, cy + (nar ? 9 : 12), 'center', '#fff', nar ? 13 : 18);
- // Wirkung wächst, sobald Finance bestätigt hat
- const n = nar ? 14 : 26, x0 = w * .06, x1 = w * .94, dw = (x1 - x0) / n, y0 = h * .945, hm = h * .15, e = ease(mod(ph - .375, 1) / .14);
- for (let k = 0; k <= n; k++) { const j = k + e, px = x1 - j * dw, al = clamp((px - x0 + dw) / (w * .22)); if (px < x0 - 1) continue; const hh = hm * (.1 + .9 * Math.pow(1 - j / (n + 1.6), 1.5)) * (k ? 1 : 1), neu = k === 0 ? e : 0; if (k === 0 && e < .02) continue; x.fillStyle = mix(1 - j / n * 1.1, (.32 + .5 * (1 - j / n) + .15 * neu * (1 - mod(ph - .375, 1))) * al); const rise = k === 0 ? hh * e : hh; x.beginPath(); x.roundRect(px, y0 - rise, dw - (nar ? 4 : 7), rise, 2); x.fill(); }
- say(x, 'Bestätigte Wirkung', x0, y0 - hm * .82, 'left', '#f4f1e4', nar ? 13 : 16);
+// Künstlerisch: ungeordnete Ströme treten in den Performance Layer (Ring) ein und fliessen als ruhiges Band knapp über dem Zielwert (Gold) weiter
+const XG = -.36, NS = 74, NP = 128, XA = -1.75, XB = 1.75;
+const strom = (x, w, h, t) => {
+ const nar = w < 620, zoom = min(w * (nar ? .62 : .41), h * .98), P = camera(w, h, -.3 + .05 * sin(t * .13), .3 + .03 * sin(t * .17), zoom, nar ? .46 : .47, .86);
+ const lift = .66, S = X => t * .62 - (X - XG) * 2.8, T = X => target(S(X)) * lift, R = X => held(S(X)) * lift + .045, now = R(XG);
+ const Y = (X, z) => { const d = X - XG; if (d >= 0) return R(X) + ease(d * 9) * exp(-d * 6) * .05 * sin(z * 21 + t * 3) + (z * .035 * sin(X * 2.1 - t * .45) + .016 * sin(z * 7 + X * 5 - t * 1.4) + .018) * ease(d * 2); const k = ease(-d / .95); return now + k * (z * .16 + .3 * sin(X * 4.1 + z * 9.3 + t * .8) + .2 * sin(X * 8.7 - z * 17 - t * 1.25) + .11 * sin(X * 17 + z * 41 + t * 2.1)); };
+ const Z = (X, z) => { const d = XG - X; return z * .46 + (d > 0 ? ease(d / .95) * (.62 * z + .22 * sin(X * 5 + z * 23 + t * .6)) : z * .16 * ease(-d)); };
+ ground(x, w, h, .42, .5); x.lineJoin = 'round'; x.lineCap = 'round';
+ const c0 = P(XG, now, 0), rr = zoom * .34 * c0[2], halo = x.createRadialGradient(c0[0], c0[1], 0, c0[0], c0[1], rr * 2.7); halo.addColorStop(0, `rgba(${MINT},.34)`); halo.addColorStop(.35, `rgba(${MINT},.1)`); halo.addColorStop(1, `rgba(${MINT},0)`); x.fillStyle = halo; x.fillRect(0, 0, w, h);
+ // Zielwert als goldene Bahn
+ const N = 90, xs = k => XG + (XB - XG) * k / N, zt = X => .56 + .17 * ease(X - XG), eg = [[], []];
+ for (let k = 0; k <= N; k++) { const X = xs(k), y = T(X); eg[0].push(P(X, y, -zt(X))); eg[1].push(P(X, y, zt(X))); }
+ const far = P(XB, .3, 0)[0], gg = x.createLinearGradient(c0[0], 0, far, 0); gg.addColorStop(0, `rgba(${GOLD},0)`); gg.addColorStop(.14, `rgba(${GOLD},.3)`); gg.addColorStop(1, `rgba(${GOLD},.13)`);
+ x.fillStyle = gg; x.beginPath(); eg[0].forEach(q => x.lineTo(q[0], q[1])); [...eg[1]].reverse().forEach(q => x.lineTo(q[0], q[1])); x.fill();
+ x.globalCompositeOperation = 'lighter';
+ const gl = x.createLinearGradient(c0[0], 0, far, 0); gl.addColorStop(0, `rgba(${GOLD},0)`); gl.addColorStop(.16, `rgba(${GOLD},1)`); gl.addColorStop(1, `rgba(${GOLD},.75)`); x.strokeStyle = gl;
+ for (const e of eg) for (const [lw, a] of [[9, .1], [2, 1]]) { x.globalAlpha = a; x.lineWidth = lw; x.beginPath(); e.forEach(q => x.lineTo(q[0], q[1])); x.stroke(); }
+ x.lineWidth = 1; x.globalAlpha = .28; for (let k = 4; k <= N; k += 4) { x.beginPath(); x.moveTo(eg[0][k][0], eg[0][k][1]); x.lineTo(eg[1][k][0], eg[1][k][1]); x.stroke(); } x.globalAlpha = 1;
+ // Ring: Mittelpunkt folgt dem Zielwert, die Segmente verstellen sich
+ const ring = front => { for (let q = 0; q < 6; q++) { const r = .29 + q * .036 + .014 * sin(t * 1.3 + q * 1.7), sp = (q % 2 ? -1 : 1) * t * (.16 + q * .035), seg = 5 + q * 2; for (let i = 0; i < seg; i++) { const a0 = sp + i / seg * TAU, len = TAU / seg * (.45 + .4 * hash(q * 9 + i)); x.beginPath(); let any = 0, up = 0; for (let k = 0; k <= 10; k++) { const a = a0 + len * k / 10, z = cos(a) * r * 1.95; if ((z < 0) !== front) { up = 0; continue; } const p = P(XG, now + sin(a) * r * 1.22, z); up ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); up = 1; any = 1; } if (any) { x.strokeStyle = q === 0 ? 'rgba(214,255,238,.95)' : `rgba(${MINT},${.66 - q * .085})`; x.lineWidth = (q === 0 ? 3.2 : 1.5) * (nar ? .7 : 1); x.stroke(); if (q === 0) { x.strokeStyle = `rgba(${MINT},.12)`; x.lineWidth = 13; x.stroke(); } } } } };
+ ring(false);
+ // Ströme
+ const xl = P(XA, .4, 0)[0], cg = x.createLinearGradient(xl, 0, far, 0), m = clamp((c0[0] - xl) / (far - xl)); cg.addColorStop(0, 'rgba(244,146,114,.8)'); cg.addColorStop(m * .55, 'rgba(226,170,140,.55)'); cg.addColorStop(m, 'rgba(205,255,234,.75)'); cg.addColorStop(min(1, m + .2), `rgba(${MINT},.55)`); cg.addColorStop(1, `rgba(${MINT},.42)`);
+ x.strokeStyle = cg;
+ for (let j = 0; j < NS; j++) { const z = 1 - 2 * j / (NS - 1); x.globalAlpha = .34 + .5 * hash(j); x.lineWidth = (.6 + hash(j + 50) * .8); x.beginPath(); for (let k = 0; k <= NP; k++) { const X = XA + (XB - XA) * k / NP, p = P(X, Y(X, z), Z(X, z)); x.lineTo(p[0], p[1]); } x.stroke(); }
+ x.globalAlpha = 1;
+ for (let i = 0; i < 150; i++) { const z = 2 * hash(i + 300) - 1, f = (hash(i + 700) + t * (.05 + .04 * hash(i + 900))) % 1, X = XA + (XB - XA) * f, p = P(X, Y(X, z), Z(X, z)), r = (1 + 1.5 * hash(i)) * p[2]; x.fillStyle = X < XG ? 'rgba(244,190,160,.85)' : 'rgba(225,255,243,.95)'; x.beginPath(); x.arc(p[0], p[1], r, 0, TAU); x.fill(); }
+ ring(true);
 };
-mount(document.getElementById('hero'), regelkreis);
+mount(document.getElementById('hero'), strom);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
