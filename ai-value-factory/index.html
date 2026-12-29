@@ -766,8 +766,8 @@ const strom = (x, w, h, t) => {
  const fade = (u, c, b) => 1 - ease((u - c * W + b * W) / (2 * b * W)); // 1 = ungeordnet, 0 = geordnet
  const ziel = u => (target(t * .62 - (u + 1) * 1.15) - .5) * .2; // Zielwert um die Mitte
  const pre = []; for (let k = 0; k <= NP; k++) { const X = -12 + (w + 24) * k / NP, u = (X - cx) / H; pre.push([X, u, fade(u, .02, .98), fade(u, -.14, .8), fade(u, -.34, .6), ease((u + W * .55) / (W * 1.35)), ziel(u)]); }
- const Y = ([X, u, a, b, c, g, tz], z, s) => { const env = .72 + .28 * ease((u + U) / U);
-  const q = wulst(u); return (z * .185 * (.55 + .45 * g) + tz * g + .012 * sin(z * 6 + u * 4 - t * 1.1) * g + 1.05 * env * (a * .13 * sin(u * 2.3 + z * 5.1 + s + t * .55) + b * .1 * sin(u * 4.9 - z * 9.7 + s * 2 - t * .8) + c * .018 * sin(u * 10.5 + z * 19 + s * 3 + t * 1.3))) * (1 - q) + q * sin(z * 1.5) * RK * .97; };
+ const Y = ([X, u, a, b, c, g, tz], z, s) => { const env = .9 + .1 * ease((u + U) / U);
+  const q = wulst(u); return (z * (.2 - .015 * g) + tz * g + .012 * sin(z * 6 + u * 4 - t * 1.1) * g + 1.18 * env * (a * .13 * sin(u * 2.3 + z * 5.1 + s + t * .55) + b * .1 * sin(u * 4.9 - z * 9.7 + s * 2 - t * .8) + c * .018 * sin(u * 10.5 + z * 19 + s * 3 + t * 1.3))) * (1 - q) + q * sin(z * 1.5) * RK * .97; };
  ground(x, w, h, .5, cy / h);
  x.save(); x.translate(cx, cy); x.scale(max(1, W * 1.5), 1); const RH = H * .62, ha = x.createRadialGradient(0, 0, 0, 0, 0, RH); ha.addColorStop(0, `rgba(${MINT},.3)`); ha.addColorStop(.45, `rgba(${MINT},.08)`); ha.addColorStop(1, `rgba(${MINT},0)`); x.fillStyle = ha; x.fillRect(-RH, -RH, 2 * RH, 2 * RH); x.restore();
  x.globalCompositeOperation = 'lighter';
