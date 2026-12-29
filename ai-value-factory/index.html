@@ -114,12 +114,15 @@ dl.kv>div:first-child{padding-top:0}
 dt{font-weight:700}dd{color:var(--mute)}
 
 /* Vergleich */
-.lane{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;margin-top:16px}
-.lane ol{display:flex;gap:4px}
-.lane li{display:grid;place-items:center;min-height:62px;padding:9px;border-radius:4px;background:var(--stone);text-align:center;font-size:15px;line-height:1.3;color:var(--mute)}
-.lane.us li{background:var(--fir);color:#fff;font-weight:700}.lane.us li.hit{background:var(--champ);color:var(--deep)}
+.lane{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;margin-top:16px}
+.lane>div{padding-top:7px}
+.lane ol{display:flex;gap:4px;align-items:flex-start}
+.lane ol>li:not(.open),.lane .open>span{display:grid;place-items:center;min-height:62px;padding:9px;border-radius:4px;background:var(--stone);text-align:center;font-size:15px;line-height:1.3;color:var(--mute)}
+.lane.us ol>li:not(.open),.lane .open>span{background:var(--fir);color:#fff;font-weight:700}.lane.us ol>li.hit{background:var(--champ);color:var(--deep)}
+.lane ul{margin:10px 0 0 18px;padding-left:14px;border-left:1px solid #b9c9bf;font-size:14px;line-height:1.4;color:var(--mute)}
+.lane ul li{padding:4px 0}.lane ul a{color:inherit;text-decoration:none}.lane ul a:hover{color:var(--hot);text-decoration:underline}
 .lane b{display:block}
-.lane span{font-size:15px;color:var(--mute)}
+.lane>div span{font-size:15px;color:var(--mute)}
 
 /* Zeilenlisten */
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px clamp(28px,5vw,80px);padding-block:clamp(28px,3.4vw,48px);border-top:1px solid #a9b5ac}
@@ -214,7 +217,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 @media(max-width:860px){
  .split,.sit,.calc,.lane,.frame>li{grid-template-columns:minmax(0,1fr)}
- .lane{gap:10px;margin-top:26px}.lane li{padding-inline:4px;font-size:14px}
+ .lane{gap:10px;margin-top:26px}.lane ol>li:not(.open),.lane .open>span{padding-inline:4px;font-size:14px}
  footer .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:860px){.frame{gap:34px}.frame>li+li::before{left:50%}.frame>li+li::after{left:calc(50% - 4px)}}
@@ -223,7 +226,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  .path a{grid-template-columns:minmax(0,1fr) auto}.path b,.path a>span:not(.time){grid-column:1/-1}.path .state{grid-column:2}.line dl{grid-template-columns:minmax(0,1fr)}
  .frame ul{grid-auto-flow:row;grid-template-columns:1fr 1fr}.frame ul li:last-child:nth-child(odd){grid-column:1/-1}
  .drivers{grid-template-columns:1fr}.drivers li+li{border-top-width:1px}
- .lane ol{flex-direction:column}.lane li{flex:none!important;min-height:46px}
+ .lane ol{flex-direction:column;align-items:stretch}.lane ol>li{flex:none!important}.lane ol>li:not(.open),.lane .open>span{min-height:46px}.lane ul{margin-bottom:12px;font-size:15px}.lane ul li{padding:6px 0}
  dl.kv>div{grid-template-columns:1fr;gap:2px}.facts li{grid-template-columns:1fr;gap:4px}
  .two{grid-template-columns:1fr}.bars li{grid-template-columns:1fr 4.2em}.bars div{grid-column:1/-1;grid-row:2}
  table{font-size:15px}.stk thead{display:none}.stk tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line)}
@@ -310,7 +313,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
   </div>
   <div class="gap">
    <div class="lane"><div><b>Klassisches Projekt</b><span>Ergebnis am Schluss</span></div><ol><li style="flex:3">Anforderungen und Pflichtenheft</li><li style="flex:3">Konzeption</li><li style="flex:4">Umsetzung</li><li style="flex:2">Test und Rollout</li></ol></div>
-   <div class="lane us"><div><b>Unser Weg</b><span>Sie entscheiden unterwegs</span></div><ol><li style="flex:2">Value Diagnostic</li><li class="hit" style="flex:1">Ihr Entscheid</li><li style="flex:2.4">Value Sprint</li><li class="hit" style="flex:1">Ihr Entscheid</li><li style="flex:3">Rollout Performance Layer End-to-End</li></ol></div>
+   <div class="lane us"><div><b>Unser Weg</b><span>Sie entscheiden unterwegs</span></div><ol><li style="flex:2">Value Diagnostic</li><li class="hit" style="flex:1.08">Ihr Entscheid</li><li class="open" style="flex:2.4"><span>Value Sprint</span><ul id="wegs"></ul></li><li class="hit" style="flex:1.08">Ihr Entscheid</li><li class="open" style="flex:3"><span>Rollout Performance Layer End-to-End</span><ul><li>Lead-to-Order</li><li>Order-to-Cash</li><li>Plan-to-Produce</li><li>Source-to-Pay</li><li>Project-to-Cash</li></ul></li></ol></div>
   </div>
  </div></div>
 
@@ -619,14 +622,14 @@ const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 const SIT = [
- ['Liquidität & Turnaround','Liquidität sichern und gebundenes Kapital freisetzen.','Bestände sind zu hoch, Forderungen kommen zu spät herein oder Investitionen binden mehr Kapital als nötig.','Cash, Working Capital, DSO, DPO, DIO','Order-to-Cash, Procure-to-Pay, Plan-to-Produce',['AI Cash & Value Sprint','20 Tage Umsetzung mit Ihren Fachpersonen','s-ai-cash-value']],
- ['Ertragskraft & Kosten','Kostenverluste stoppen und operative Ertragskraft steigern.','Preis-, Kosten- und Prozessabweichungen werden zu spät erkannt oder nicht konsequent bearbeitet.','EBIT, ROIC, Durchsatz, Planeffizienz, Ausschuss','Procure-to-Pay, Plan-to-Produce, Project-to-Cash',['AI Procurement Excellence Sprint','20 Tage Umsetzung im Einkauf: Preise, Mengen und Lieferanten','s-procurement-excellence'],['AI Production Performance Sprint','20 Tage Umsetzung im Shopfloor: Durchsatz, Planung und Ausschuss','s-production-performance']],
+ ['Liquidität & Turnaround','Liquidität sichern und gebundenes Kapital freisetzen.','Bestände sind zu hoch, Forderungen kommen zu spät herein oder Investitionen binden mehr Kapital als nötig.','Cash, Working Capital, DSO, DPO, DIO','Order-to-Cash, Source-to-Pay, Plan-to-Produce',['AI Cash & Value Sprint','20 Tage Umsetzung mit Ihren Fachpersonen','s-ai-cash-value']],
+ ['Ertragskraft & Kosten','Kostenverluste stoppen und operative Ertragskraft steigern.','Preis-, Kosten- und Prozessabweichungen werden zu spät erkannt oder nicht konsequent bearbeitet.','EBIT, ROIC, Durchsatz, Planeffizienz, Ausschuss','Source-to-Pay, Plan-to-Produce, Project-to-Cash',['AI Procurement Excellence Sprint','20 Tage Umsetzung im Einkauf: Preise, Mengen und Lieferanten','s-procurement-excellence'],['AI Production Performance Sprint','20 Tage Umsetzung im Shopfloor: Durchsatz, Planung und Ausschuss','s-production-performance']],
  ['Produkt & Absatz','Umsatzpotenziale nutzen und Margenverluste vermeiden.','Preise, Konditionen, indexierte Zuschläge und Angebote werden nicht laufend geprüft. Marge geht unbemerkt verloren.','Portfolio-Rentabilität, BG, DB, indexierte Zuschläge','Lead-to-Order',['Pricing & Margin Sprint','20 Tage Umsetzung mit Ihren Fachpersonen','s-pricing-margin']],
  ['Wachstum & Wertsteigerung','Kapazitäten steuern, Neuprojekte sicher hochfahren.','Engpässe werden zu spät sichtbar, Anläufe dauern länger und kosten mehr als geplant. Das bremst Wachstum und Marge.','Kapazität, Kapitalbindung, Anlaufkosten','Source-to-Pay, Plan-to-Produce, Project-to-Cash',['AI Capacity Management Sprint','20 Tage Umsetzung im Kapazitätsmanagement: Bedarf, Engpässe und Szenarien','s-capacity-management'],['AI Ramp-up Management Sprint','20 Tage Umsetzung im Anlaufmanagement: Termine, Reifegrad und Kosten von Neuprojekten','s-ramp-up-management']]
 ];
 const SPR = [
  ['AI Cash & Value','Zahlungen kommen schneller herein, gebundenes Kapital wird frei.','Order-to-Cash und Working Capital','Rollierender 13-Wochen-Liquiditätsforecast mit Szenarien, priorisierte überfällige Forderungen, Analyse von Überbeständen und Bestellpunkten.','Minimum Cash, DSO, DIO, Liefertreue','Debitoren, Kreditoren, Bankbestand, Lager- und Bestelldaten','dev','In Entwicklung, für Piloten vorgesehen'],
- ['Procurement Excellence','Bessere Einkaufspreise bei gesicherter Lieferfähigkeit.','Procure-to-Pay','Spend-Analyse, Preis- und Mengenabweichungen, Bewertung der Lieferantenleistung.','Realisierte Einsparungen, Liefertermintreue','Einkaufsbelege, Verträge, Materialstämme, Liefertermine','plan','Geplant'],
+ ['Procurement Excellence','Bessere Einkaufspreise bei gesicherter Lieferfähigkeit.','Source-to-Pay','Spend-Analyse, Preis- und Mengenabweichungen, Bewertung der Lieferantenleistung.','Realisierte Einsparungen, Liefertermintreue','Einkaufsbelege, Verträge, Materialstämme, Liefertermine','plan','Geplant'],
  ['Production Performance','Engpässe messen und den Durchsatz erhöhen.','Plan-to-Produce','Engpassanalyse, OEE, Plan-Ist-Abweichungen. Keine autonome Maschinensteuerung.','Durchsatz, OEE, Ausschuss, belegte Kostenwirkung','Produktionsaufträge, Plan- und Ist-Zeiten, Qualitäts- und Maschinendaten','plan','Geplant'],
  ['Pricing & Margin','Preise durchsetzen und Margen sichern.','Lead-to-Order','Preiswasserfall, Angebots- und Margenanalyse, Prüfung von Konditionen.','Nettoerlös, Deckungsbeitrag, Preisrealisierung','Aufträge, Angebotspreise, Konditionen, Kosten','plan','Geplant'],
  ['Project Profitability','Projektmargen schützen und Wachstum selbst finanzieren.','Project-to-Cash','Mitlaufende Kalkulation, Restkostenprognose, Erkennung offener Nachträge.','Projekt-Deckungsbeitrag, Restkosten, Prognoseabweichung','Projektkalkulation, Ist-Kosten, Bestellungen, Meilensteine, Nachträge','plan','Geplant'],
@@ -647,7 +650,7 @@ const line = (id, name, time, st, lab, intro, cells) => `<article class="line" i
 $('sprintlist').innerHTML = SPR.map(s => line(slug(s[0]), s[0], s[2], s[6], s[7], s[1], [['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])).join('');
 $('leist').innerHTML = LEI.map((l, i) => line('l-' + i, l[0], l[1], l[7] || 'ok', l[8], l[3], [['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])).join('');
 $('path').innerHTML = LEI.map((l, i) => `<li><a href="#l-${i}"><span class="time">${['120 Minuten', '10 Tage', '20 Tage', 'Laufend', 'Je Prozess'][i]}</span><b>${l[0]}</b><span>${l[2]}</span><em class="state ${l[7]}">${['Verfügbar', 'Verfügbar', 'In Entwicklung', 'Geplant', 'Geplant'][i]}</em></a></li>`).join('');
-$('opt').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}">${esc(s[0])}</a></li>`).join('');
+$('wegs').innerHTML = $('opt').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}">${esc(s[0])}</a></li>`).join('');
 
 // Situationswähler
 let cur = 0;
