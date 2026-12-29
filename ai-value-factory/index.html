@@ -163,6 +163,7 @@ dt{font-weight:700}dd{color:var(--mute)}
 .line h3{font-size:22px;line-height:1.2;letter-spacing:-.02em}.line .time{margin-top:4px;font-size:16px}.line .state{margin-top:8px}
 .line>div>p:not(.time){font-weight:600}
 .line dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:12px}
+@media(min-width:701px){#leist dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .line dt{font-size:14px;color:var(--hot)}.line dd{font-size:15px;line-height:1.45}
 
 
@@ -302,7 +303,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <ul class="facts">
     <li><b>120 Minuten</b><span>Scoping-Gespräch zu Potenzialen, Erwartungen und Lösung</span></li>
     <li><b>10 Tage</b><span>Value Diagnostic bis zur Entscheidungsgrundlage</span></li>
-    <li><b>20 Tage</b><span>Value Sprint, geplanter Rahmen für die Umsetzung</span></li>
+    <li><b>20 Tage</b><span>Value Sprint für die Umsetzung mit Ihrem Fachbereich</span></li>
    </ul>
   </div>
   <div class="gap">
@@ -417,11 +418,11 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  <div class="stone band"><div class="w">
   <h2>Der Sprint in 20 Tagen, <em>am Beispiel Cash &amp; Value.</em></h2>
   <ol class="steps gap">
-   <li><span>Tag 1 bis 2</span><h3>Daten und Baseline</h3><p>Datenfreigabe, finanzielle Ausgangslage und erster Forecast.</p></li>
+   <li><span>Tag 1 bis 2</span><h3>Konzept und Baseline</h3><p>Kickoff, Konzeption und finanzielle Ausgangslage.</p></li>
    <li><span>Tag 3 bis 6</span><h3>Potenziale und Massnahmen</h3><p>Werthebel bewerten, Regeln festlegen, Massnahmen priorisieren.</p></li>
    <li><span>Tag 7 bis 20</span><h3>Umsetzung und Nachweis</h3><p>Massnahmen umsetzen, Wirkung überwachen, Prüfung durch Finance.</p></li>
   </ol>
-  <p class="mute small gap">Geplanter Rahmen ab Kickoff nach Datenfreigabe.</p>
+  <p class="mute small gap">20 Tage ab Kickoff. Die Dateneinbindung wird separat geplant.</p>
  </div></div>
  <div class="dark band"><div class="w">
   <h2>Gezählt wird nur, <em>was Finance bestätigt.</em></h2>
@@ -554,7 +555,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  </div>
  <p class="mute small" style="margin-top:22px;max-width:64em">Hypothetische Modellrechnung zur Veranschaulichung, keine Kundenreferenz und keine zugesagte Wirkung. Annahme: Alle Effekte werden im ersten Jahr vollständig zahlungswirksam. Vor Steuern, Finanzierung und zusätzlichen Investitionen. Die eingesetzten Kosten sind Annahmen, keine Preise der AI Value Factory.</p></div>
  <div class="white band"><div class="w split">
-  <div><h2>Vom Modell zu Ihrer Baseline.</h2><p class="lead">Im Value Diagnostic ersetzen wir die Annahmen durch Ihre Daten. Danach wissen Sie, welcher Hebel zuerst trägt.</p><a class="more" href="#leistungen">Value Diagnostic ansehen →</a></div>
+  <div><h2>Vom Modell zu Ihrem Business Case.</h2><p class="lead">Im Value Diagnostic ersetzen Ergebnisse aus Audit und Workshops die Annahmen. Danach kennen Sie Kostenwirkung und Umfang Ihres Value Sprints.</p><a class="more" href="#leistungen">Value Diagnostic ansehen →</a></div>
   <dl class="kv">
    <div><dt>Einmalig</dt><dd>Cash-Effekte aus gebundenem Kapital</dd></div>
    <div><dt>Wiederkehrend</dt><dd>Verbesserungen im Ergebnis</dd></div>
@@ -600,7 +601,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <ul class="facts gap">
     <li><b>Vorher</b><span>Sie nennen uns Prozess, Systeme und Ziel.</span></li>
     <li><b>Im Gespräch</b><span>Wir prüfen Engpass, Datenlage und Datenschutz.</span></li>
-    <li><b>Danach</b><span>Sie erhalten eine Empfehlung für den passenden Value Sprint.</span></li>
+    <li><b>Danach</b><span>Sie kennen das Vorgehen für das Value Diagnostic.</span></li>
    </ul>
   </div>
   <div>
@@ -649,18 +650,18 @@ const SPR = [
  ['Ramp-up Management','Neuprojekte termingerecht und im Budget hochfahren.','Project-to-Cash und Source-to-Pay','Reifegrad je Neuprojekt, Frühwarnung bei Terminen, Teilen und Qualität, priorisierte Massnahmen bis zur Serienmenge.','Anlaufzeit, Anlaufkosten, Ausschuss im Anlauf','Projektpläne, Stücklisten, Lieferantentermine, Qualitätsdaten, Ist-Kosten','plan','Geplant']
 ];
 const LEI = [
- ['Scoping-Gespräch','120 Minuten','Erwartungen, Potenziale und Datenlage klären und den passenden Value Sprint wählen.','Das Gespräch klärt, welche Potenziale im Vordergrund stehen, welche Daten vorhanden sind und welcher Value Sprint dazu passt. System- und Datenschutzfragen kommen gleich mit auf den Tisch.','Einschätzung zu Potenzial und Datenlage, Empfehlung für den passenden Value Sprint','Eine Person mit Budgetverantwortung und eine aus dem Fachbereich','Mit welchem Value Sprint starten Sie?','','Fester Rahmen'],
- ['Value Diagnostic','10 Tage','Daten, Systemlandschaft und wirtschaftliche Ausgangslage für den gewählten Value Sprint analysieren.','Technische Daten, Systemlandschaft und Schnittstellen werden geprüft. Parallel entstehen mit Finance die Baseline und der Business Case für den gewählten Value Sprint.','Datencheck, finanzielle Baseline, Business Case und Umsetzungsplan','Auftraggeber, CFO, IT, Prozessverantwortliche, genehmigter Datenzugriff','Sprint starten, Umfang anpassen oder stoppen','','Fester Rahmen'],
- ['Value Sprint','20 Tage','Den gewählten Value Sprint gemeinsam mit Ihrem Fachbereich umsetzen und die Wirkung sichtbar machen.','Im Tandem mit Ihrem Fachbereich entsteht die Lösung für den gewählten Value Sprint, und die Massnahmen werden umgesetzt.','Laufende Lösung und sichtbare Wirkung gegenüber der Baseline','Fachbereich, Finance und IT mit planbarem Zeitaufwand','In den Betrieb übernehmen, ausbauen oder beenden','','Fester Rahmen'],
- ['Rollout End-to-End','Je Prozess','Weitere Wertvorteile entlang des End-to-End-Prozesses erschliessen. Sie bestimmen, wo der grösste Nutzen für Ihr Unternehmen liegt.','Was sich im Value Sprint bewährt hat, wird entlang des Prozesses und auf weitere Standorte ausgeweitet. Vorhandene Anbindungen, Workflows, Skills und Regeln werden wiederverwendet.','Priorisierte Wertvorteile je Prozess, einheitliche KPIs, wiederverwendbare Bausteine','Bestätigte Wirkung aus dem Value Sprint und Ihre Prioritäten','Welcher Wertvorteil folgt als Nächstes?','plan','Individuell'],
- ['Autonomie verankern','Laufend','Den Autonomiegrad kontrolliert steigern. Agents übernehmen freigegebene Routineschritte, Grenzwerte und Kontrolle bleiben bei Ihnen.','Zuerst schlagen Agents vor, dann führen sie nach Freigabe aus, später übernehmen sie Routineschritte innerhalb Ihrer Grenzwerte. Betrieb, Überwachung und Support laufen mit.','Stabiler Betrieb, KPI-Cockpit, monatlicher Review und dokumentierte Freigaben','Verantwortliche Person je Prozess, freigegebene Grenzwerte','Welche Routineschritte geben Sie frei?','plan','Individuell']
+ ['Scoping-Gespräch','120 Minuten','Erwartungen, Potenziale und Ansatz gemeinsam klären und das Vorgehen für das Value Diagnostic festlegen.','Im Erstgespräch stehen Ihre Erwartungen und Potenziale im Zentrum. Sie lernen den Ansatz mit Value Diagnostic und Value Sprint kennen und erfahren, welche Informationen dafür nötig sind.','Gemeinsames Verständnis von Anforderungen, Ansatz und Mehrwert','Vorgehen für das Value Diagnostic','ok','Fester Rahmen'],
+ ['Value Diagnostic','10 Tage','Business Case, Systemlandschaft und Kostenwirkung in Audit und Workshops klären und den Value Sprint konzipieren.','Audit und Workshops klären den Business Case, die Systemlandschaft, die Projektorganisation und die Kostenwirkung. Daraus entsteht das technische Konzept für den Value Sprint.','Geprüfter Business Case und technisches Konzept','Umfang und Start des Value Sprints','ok','Fester Rahmen'],
+ ['Value Sprint','20 Tage','Den gewählten Value Sprint gemeinsam mit Ihrem Fachbereich umsetzen und die Wirkung sichtbar machen.','Gemeinsam mit Ihrem Fachbereich entstehen Konzeption, Umsetzung und erstes Training. Die Dateneinbindung wird passend zu Ihrer Systemlandschaft separat geplant.','Einsatzbereite Lösung, geschultes Team und sichtbare Wirkung','Einführung im Alltag und Umfang des Rollouts','ok','Fester Rahmen'],
+ ['Rollout End-to-End','Je Prozess','Weitere Wertvorteile entlang des End-to-End-Prozesses erschliessen. Sie bestimmen, wo der grösste Nutzen für Ihr Unternehmen liegt.','Die Transformation wird individuell auf Ihr Unternehmen abgestimmt. Weitere, gemeinsam definierte Value Sprints erschliessen Schritt für Schritt den End-to-End-Prozess.','Mehr Wertvorteile über Bereiche und Standorte hinweg','Auswahl und Reihenfolge der nächsten Value Sprints','plan','Individuell'],
+ ['Autonomie verankern','Laufend','Den Autonomiegrad kontrolliert steigern. Agents übernehmen freigegebene Routineschritte, Grenzwerte und Kontrolle bleiben bei Ihnen.','Autonomie und Effizienz steigen schrittweise und kontrolliert. Training, Wartung und Weiterentwicklung richten sich individuell nach Ihrem Bedarf.','Stabiler Betrieb mit steigender Effizienz','Autonomiegrad und Umfang der Betreuung','plan','Individuell']
 ];
 const slug = s => 's-' + s.toLowerCase().replace(/[^a-z]+/g, '-');
 const kv = a => '<dl class="kv">' + a.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
 
 const line = (id, name, time, st, lab, intro, cells) => `<article class="line" id="${id}"><div><h3>${esc(name)}</h3><p class="time">${time}</p>${st ? `<span class="state ${st}">${lab}</span>` : ''}</div><div><p>${esc(intro)}</p><dl>${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></article>`;
 $('sprintlist').innerHTML = SPR.map(s => line(slug(s[0]), s[0], s[2], s[6], s[7], s[1], [['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])).join('');
-$('leist').innerHTML = LEI.map((l, i) => line('l-' + i, l[0], l[1], l[7] || 'ok', l[8], l[3], [['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])).join('');
+$('leist').innerHTML = LEI.map((l, i) => line('l-' + i, l[0], l[1], l[6], l[7], l[3], [['Ziel', l[4]], ['Entscheid', l[5]]])).join('');
 $('path').innerHTML = LEI.map((l, i) => `<li><a href="#l-${i}"><span class="time">${['120 Minuten', '10 Tage', '20 Tage', 'Je Prozess', 'Laufend'][i]}</span><b>${l[0]}</b><span>${l[2]}</span><em class="det">Details →</em></a></li>`).join('');
 $('wegs').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}">${esc(s[0])}</a></li>`).join('');
 
