@@ -594,22 +594,19 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 
 <!-- ───────── KONTAKT ───────── -->
 <section class="page" id="p-kontakt">
- <div class="w top"><h1>120 Minuten, ein Prozess, <em>eine klare Einschätzung.</em></h1></div>
+ <div class="w top"><h1>120 Minuten für ein <em>gemeinsames Verständnis.</em></h1></div>
  <div class="w band split">
   <div>
-   <p class="lead" style="margin-top:0">Im Scoping-Gespräch klären wir an einem Ihrer Prozesse, wo der Engpass liegt und ob sich ein Hebel für Cashflow, Ertragskraft oder Herstellkosten lohnt.</p>
-   <ul class="facts gap">
-    <li><b>Vorher</b><span>Sie nennen uns Prozess, Systeme und Ziel.</span></li>
-    <li><b>Im Gespräch</b><span>Wir prüfen Engpass, Datenlage und Datenschutz.</span></li>
-    <li><b>Danach</b><span>Sie kennen das Vorgehen für das Value Diagnostic.</span></li>
-   </ul>
+   <p class="lead" style="margin-top:0">Im Scoping-Gespräch von 120 Minuten stehen Ihre Erwartungen und Potenziale im Zentrum. Sie lernen den Ansatz mit Value Diagnostic und Value Sprint kennen und erfahren, welche Informationen dafür nötig sind.</p>
+   <p id="termin" hidden style="margin-top:26px"><a class="btn" target="_blank" rel="noopener">Termin vereinbaren</a></p>
   </div>
   <div>
    <form id="form" novalidate>
+    <h2 style="font-size:28px">Anfrage stellen</h2>
     <div class="two"><label for="f-name">Name<input id="f-name" autocomplete="name"></label><label for="f-firma">Unternehmen<input id="f-firma" autocomplete="organization"></label></div>
     <label for="f-mail">Geschäftliche E-Mail<input id="f-mail" type="email" autocomplete="email"></label>
     <div class="two"><label for="f-sit">Ihre Situation<select id="f-sit"></select></label><label for="f-heb">Interesse<select id="f-heb"></select></label></div>
-    <label for="f-text">Engpass, Systeme und Ziel (optional)<textarea id="f-text" rows="4"></textarea></label>
+    <label for="f-text">Ihre Nachricht<textarea id="f-text" rows="4"></textarea></label>
     <p class="err" id="err" role="alert"></p>
     <div><button class="btn">Anfrage erstellen</button><p class="mute small" style="margin-top:12px" id="hint">Die Anfrage entsteht nur in Ihrem Browser. Es wird nichts übermittelt.</p></div>
    </form>
@@ -631,6 +628,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 {
 // Vor dem Livegang ausfüllen: Mit einer Adresse erscheint sie im Kontaktbereich.
 const EMAIL = '';
+const TERMIN = ''; // Buchungslink eintragen, dann erscheint auf der Seite Kontakt «Termin vereinbaren»
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
@@ -678,8 +676,8 @@ const showSit = (n, focus) => {
  $('f-sit').value = s[0];
  if (focus) $('t' + n).focus();
 };
-$('f-sit').innerHTML = SIT.map(s => `<option>${esc(s[0])}</option>`).join('');
-$('f-heb').innerHTML = ['Scoping-Gespräch, noch offen', 'Value Diagnostic', ...SPR.map(s => s[0])].map(x => `<option>${esc(x)}</option>`).join('');
+$('f-sit').innerHTML = [...SIT.map(s => s[0]), 'Andere'].map(x => `<option>${esc(x)}</option>`).join('');
+$('f-heb').innerHTML = ['Value Diagnostic', ...SPR.map(s => 'Sprint ' + s[0].replace(/^AI /, '')), 'Andere'].map(x => `<option>${esc(x)}</option>`).join('');
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) showSit(+b.dataset.i, true); };
 $('tabs').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); showSit((cur + d + SIT.length) % SIT.length, true); } };
 showSit(0);
@@ -699,13 +697,14 @@ const calc = () => {
 document.querySelector('.calc').addEventListener('input', calc); calc();
 
 // Kontakt
+if (TERMIN) { $('termin').firstElementChild.href = TERMIN; $('termin').hidden = false; }
 if (EMAIL) $('hint').textContent = 'Sie senden die Anfrage anschliessend selbst per E-Mail an ' + EMAIL + '.';
 $('form').onsubmit = e => {
  e.preventDefault();
  const v = i => $(i).value.trim();
  const bad = !v('f-name') ? ['f-name', 'Bitte geben Sie Ihren Namen an.'] : !v('f-firma') ? ['f-firma', 'Bitte geben Sie Ihr Unternehmen an.'] : !/^\S+@\S+\.\S+$/.test(v('f-mail')) ? ['f-mail', 'Bitte geben Sie eine gültige E-Mail-Adresse an.'] : 0;
  $('err').textContent = bad ? bad[1] : ''; if (bad) return $(bad[0]).focus();
- $('note').textContent = `Anfrage Scoping-Gespräch (120 Minuten)\n\nName: ${v('f-name')}\nUnternehmen: ${v('f-firma')}\nE-Mail: ${v('f-mail')}\nSituation: ${v('f-sit')}\nInteresse: ${v('f-heb')}` + (v('f-text') ? `\n\nEngpass, Systeme und Ziel:\n${v('f-text')}` : '');
+ $('note').textContent = `Anfrage Scoping-Gespräch (120 Minuten)\n\nName: ${v('f-name')}\nUnternehmen: ${v('f-firma')}\nE-Mail: ${v('f-mail')}\nSituation: ${v('f-sit')}\nInteresse: ${v('f-heb')}` + (v('f-text') ? `\n\nNachricht:\n${v('f-text')}` : '');
  $('donetxt').textContent = EMAIL ? 'Kopieren Sie den Text und senden Sie ihn an ' + EMAIL + '.' : 'Sie wurde noch nicht gesendet. Kopieren Sie den Text für Ihre Nachricht an uns.';
  $('form').hidden = true; $('done').hidden = false; $('form').style.display = 'none';
 };
