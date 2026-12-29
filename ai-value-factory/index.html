@@ -101,6 +101,14 @@ nav .btn{display:none}
 .sit>div{padding:clamp(24px,3.4vw,48px)}
 .sit>.dark{background:var(--fir)}
 .sit h3{font-size:clamp(23px,2.3vw,31px);line-height:1.16;letter-spacing:-.02em}
+.sit h4{margin:26px 0 12px;font-size:18px;line-height:1.3}
+.go{display:grid;gap:10px}
+.go a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:15px 18px;border:1px solid var(--line);border-radius:6px;color:var(--mute);font-size:16px;line-height:1.4;text-decoration:none}
+.go a:hover{border-color:var(--hot);background:#f6f8f5}
+.go i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--fir);color:#fff;font-style:normal;font-weight:600}
+.go b{display:block;font-size:18px;line-height:1.3;color:var(--ink)}
+.go em{font-style:normal;font-weight:700;color:var(--hot)}.go em::after{content:" →"}
+@media(max-width:600px){.go a{grid-template-columns:auto minmax(0,1fr);align-items:start}.go em{grid-column:2}}
 .sit .dark p{margin-top:18px;color:#d3dfd7}
 dl.kv>div{display:grid;grid-template-columns:9.5em 1fr;gap:18px;padding-block:15px;border-bottom:1px solid var(--line)}
 dl.kv>div:first-child{padding-top:0}
@@ -625,10 +633,10 @@ const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 const SIT = [
- ['Liquidität & Turnaround','Liquidität sichern und gebundenes Kapital freisetzen.','Bestände sind zu hoch, Forderungen kommen zu spät herein oder Investitionen binden mehr Kapital als nötig.','Cash, Working Capital, DSO, DPO, DIO','Order-to-Cash, Procure-to-Pay, Plan-to-Produce','AI Cash & Value'],
- ['Ertragskraft & Kosten','Kostenverluste stoppen und operative Ertragskraft steigern.','Preis-, Kosten- und Prozessabweichungen werden zu spät erkannt oder nicht konsequent bearbeitet.','EBIT, ROIC, Engpassdurchsatz, Ausschuss','Procure-to-Pay, Plan-to-Produce, Project-to-Cash','Procurement Excellence, Production Performance oder Project Profitability'],
- ['Produkt & Absatz','Umsatzpotenziale nutzen und Margenverluste vermeiden.','Preise, Konditionen und Angebote werden nicht laufend geprüft. Marge geht unbemerkt verloren.','Preisrealisierung, Deckungsbeitrag, EBIT','Quote-to-Cash','Pricing & Margin'],
- ['Wachstum & Wertsteigerung','Was wirkt, auf weitere Prozesse übertragen.','Verbesserungen bleiben an einzelnen Personen oder Bereichen hängen und lassen sich nicht skalieren.','EBIT, Free Cashflow, ROIC, Skalierungskosten','Alle End-to-End-Prozesse','Ergibt sich aus dem Diagnostic']
+ ['Liquidität & Turnaround','Liquidität sichern und gebundenes Kapital freisetzen.','Bestände sind zu hoch, Forderungen kommen zu spät herein oder Investitionen binden mehr Kapital als nötig.','Cash, Working Capital, DSO, DPO, DIO','Order-to-Cash, Procure-to-Pay, Plan-to-Produce',['AI Cash & Value Sprint','100 Tage Umsetzung mit Ihren Fachpersonen','s-ai-cash-value']],
+ ['Ertragskraft & Kosten','Kostenverluste stoppen und operative Ertragskraft steigern.','Preis-, Kosten- und Prozessabweichungen werden zu spät erkannt oder nicht konsequent bearbeitet.','EBIT, ROIC, Engpassdurchsatz, Ausschuss','Procure-to-Pay, Plan-to-Produce, Project-to-Cash',['Value Sprint','100 Tage Umsetzung in Einkauf, Produktion oder Projektgeschäft','sprints']],
+ ['Produkt & Absatz','Umsatzpotenziale nutzen und Margenverluste vermeiden.','Preise, Konditionen und Angebote werden nicht laufend geprüft. Marge geht unbemerkt verloren.','Preisrealisierung, Deckungsbeitrag, EBIT','Quote-to-Cash',['Pricing & Margin Sprint','100 Tage Umsetzung mit Ihren Fachpersonen','s-pricing-margin']],
+ ['Wachstum & Wertsteigerung','Was wirkt, auf weitere Prozesse übertragen.','Verbesserungen bleiben an einzelnen Personen oder Bereichen hängen und lassen sich nicht skalieren.','EBIT, Free Cashflow, ROIC, Skalierungskosten','Alle End-to-End-Prozesse',['Value Sprint','100 Tage Umsetzung, Hebel gemäss Value Diagnostic','sprints']]
 ];
 const SPR = [
  ['AI Cash & Value','Zahlungen kommen schneller herein, gebundenes Kapital wird frei.','Order-to-Cash und Working Capital','Rollierender 13-Wochen-Liquiditätsforecast mit Szenarien, priorisierte überfällige Forderungen, Analyse von Überbeständen und Bestellpunkten.','Minimum Cash, DSO, DIO, Liefertreue','Debitoren, Kreditoren, Bankbestand, Lager- und Bestelldaten','dev','In Entwicklung, für Piloten vorgesehen'],
@@ -660,7 +668,7 @@ const showSit = (n, focus) => {
  cur = n; const s = SIT[n];
  $('tabs').innerHTML = SIT.map((x, i) => `<button role="tab" id="t${i}" data-i="${i}" aria-controls="sit" aria-selected="${i === n}" tabindex="${i === n ? 0 : -1}">${esc(x[0])}</button>`).join('');
  $('sit').setAttribute('aria-labelledby', 't' + n);
- $('sit').innerHTML = `<div class="dark"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div><div>${kv([['Messgrössen', s[3]], ['Prozesse', s[4]], ['Erster Schritt', 'Value Diagnostic, 10 Tage'], ['Möglicher Sprint', s[5]]])}<a class="btn" href="#kontakt" style="margin-top:26px">Mit dieser Situation starten</a></div>`;
+ $('sit').innerHTML = `<div class="dark"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div><div>${kv([['Messgrössen', s[3]], ['Prozesse', s[4]]])}<h4>So starten Sie</h4><ol class="go">${[['Value Diagnostic', '10 Tage Analyse bis zur Entscheidungsgrundlage', 'l-1'], s[5]].map((g, i) => `<li><a href="#${g[2]}"><i aria-hidden="true">${i + 1}</i><span><b>${esc(g[0])}</b>${esc(g[1])}</span><em>Details</em></a></li>`).join('')}</ol><a class="btn" href="#kontakt" style="margin-top:26px">Mit dieser Situation starten</a></div>`;
  $('f-sit').value = s[0];
  if (focus) $('t' + n).focus();
 };
