@@ -111,6 +111,7 @@ nav .btn{display:none}
 .sit .dark p{margin-top:18px;color:#d3dfd7}
 dl.kv>div{display:grid;grid-template-columns:9.5em 1fr;gap:18px;padding-block:15px;border-bottom:1px solid var(--line)}
 dl.kv>div:first-child{padding-top:0}
+dl.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px}.glo>div{border-top:1px solid var(--line);padding-block:14px}.glo dt{font-weight:700}.glo dd{margin:2px 0 0;font-size:16px;color:var(--mute)}
 dt{font-weight:700}dd{color:var(--mute)}
 
 /* Vergleich */
@@ -235,8 +236,6 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  .lane ol{flex-direction:column;align-items:stretch}.lane ol>li{flex:none!important}.lane ol>li:not(.open),.lane .open>span{min-height:46px}.lane ul{margin-bottom:12px;font-size:15px}.lane ul li{padding:6px 0}
  dl.kv>div{grid-template-columns:1fr;gap:2px}.facts li{grid-template-columns:1fr;gap:4px}
  .two{grid-template-columns:1fr}.bars li{grid-template-columns:1fr 4.2em}.bars div{grid-column:1/-1;grid-row:2}
- table{font-size:15px}.stk thead{display:none}.stk tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line)}
- .stk td,.stk th{border:0;padding:3px 0}.stk td::before{content:attr(data-l) ": ";color:var(--ink);font-weight:700}
 }
 </style>
 </head>
@@ -372,16 +371,6 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <li><span>Finance</span><h3>Bestätigen</h3><p>Der Effekt wird geprüft und im Wirkungsnachweis erfasst.</p></li>
   </ol>
  </div></div>
- <div class="w band">
-  <div class="split"><h2>Die Begriffe, kurz erklärt.</h2><p class="lead" style="margin-top:0">Fünf Bausteine, die in jedem Sprint wieder vorkommen.</p></div>
-  <table class="stk gap"><thead><tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
-   <tr><th>Workflow</th><td data-l="Bedeutung">Fester Ablauf mit Schritten, Zuständigkeiten und Freigaben. Er bestimmt, wann was passiert.</td><td data-l="Beispiel">Wöchentliche Prüfung überfälliger Forderungen</td></tr>
-   <tr><th>Skill</th><td data-l="Bedeutung">Geprüfte Fähigkeit mit klaren Regeln. Er bestimmt, wie etwas beurteilt wird.</td><td data-l="Beispiel">Ausfallrisiko einer Forderung einstufen</td></tr>
-   <tr><th>Agent</th><td data-l="Bedeutung">Bearbeitet einen Fall mit Skills und Kontextwissen und macht einen Vorschlag. Kritische Entscheide trifft er nicht.</td><td data-l="Beispiel">Forderungs-Agent</td></tr>
-   <tr><th>Skill Factory</th><td data-l="Bedeutung">Macht aus Regeln versionierte, getestete und freigegebene Skills, die sich in weiteren Prozessen nutzen lassen.</td><td data-l="Beispiel">Test und Freigabe eines neuen Skills</td></tr>
-   <tr><th>Change &amp; Governance Agents</th><td data-l="Bedeutung">Begleiten die Einführung: Sie unterstützen das Tandem und halten Freigaben, Leitplanken und Nachvollziehbarkeit ein.</td><td data-l="Beispiel">Prüfung, ob eine Regeländerung freigegeben ist</td></tr>
-  </tbody></table>
- </div>
 </section>
 
 <!-- ───────── LEISTUNGEN ───────── -->
@@ -524,6 +513,23 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <details><summary>Wer darf was sehen und ändern?</summary><p>Lese- und Schreibrechte sind nach Rollen vergeben. Änderungen an Regeln und Skills werden geprüft, versioniert und erst nach Freigabe eingesetzt. Protokolle halten alles fest.</p></details>
    <details><summary>Wo liegen die Daten und welche Modelle laufen?</summary><p>Je nach Sensibilität in der Cloud oder in Ihrer eigenen Umgebung. Standort, Modell und Löschfristen legen wir vor dem Start mit Ihrer IT schriftlich fest.</p></details>
   </div>
+ </div></div>
+ <div class="white band"><div class="w">
+  <h2>Die Begriffe, kurz erklärt.</h2>
+  <dl class="glo gap">
+   <div><dt>LLM</dt><dd>Sprachmodell, das Texte versteht und formuliert.</dd></div>
+   <div><dt>Agent</dt><dd>Bearbeitet einen Fall mit Skills und Kontextwissen und macht einen Vorschlag.</dd></div>
+   <div><dt>Skill</dt><dd>Geprüfte Fähigkeit mit klaren Regeln. Sie bestimmt, wie etwas beurteilt wird.</dd></div>
+   <div><dt>Skill Factory</dt><dd>Macht aus Regeln getestete, freigegebene und wiederverwendbare Skills.</dd></div>
+   <div><dt>Workflow</dt><dd>Fester Ablauf mit Schritten, Zuständigkeiten und Freigaben.</dd></div>
+   <div><dt>Orchestrierung</dt><dd>Koordiniert Workflows, Agents und Systeme.</dd></div>
+   <div><dt>Kontextwissen</dt><dd>Ihre Kennzahlen, Regeln, Verträge und Richtlinien.</dd></div>
+   <div><dt>RAG</dt><dd>Die AI sucht zuerst in freigegebenen Quellen und nennt sie in der Antwort.</dd></div>
+   <div><dt>MCP</dt><dd>Offener Standard, über den Agents gezielt auf Systeme zugreifen.</dd></div>
+   <div><dt>API</dt><dd>Schnittstelle, über die Systeme Daten austauschen.</dd></div>
+   <div><dt>Change &amp; Governance Agents</dt><dd>Begleiten die Einführung und prüfen Freigaben und Leitplanken.</dd></div>
+   <div><dt>Wirkungsnachweis</dt><dd>Hält Baseline, Massnahme und die von Finance bestätigte Wirkung fest.</dd></div>
+  </dl>
  </div></div>
 </section>
 
