@@ -60,13 +60,21 @@ nav .btn{display:none}
 /* Seiten */
 .page{display:none}.page.on{display:block}
 .top{padding-top:clamp(40px,5.5vw,84px)}
-.hero{position:relative;margin:0;border-radius:6px;overflow:hidden;background:#0b1c17}
-.hero canvas{display:block;width:100%;height:clamp(400px,43vw,590px)}
-.hero button{position:absolute;right:12px;top:12px;width:44px;height:44px;border:1px solid #ffffff4d;border-radius:50%;background:#0b1c17b3;cursor:pointer}
-.hero button::before{content:"";display:block;width:12px;height:14px;margin:auto;border:solid #fff;border-width:0 4px}
-.hero button.off::before{border-color:#0000 #0000 #0000 #fff;border-width:7px 0 7px 12px;width:0;height:0;transform:translateX(2px)}
-.hero button:hover{background:#17332b}
-.top .hero{margin-top:clamp(28px,3.4vw,48px)}
+.stage{position:relative;height:clamp(640px,61vw,900px);margin-top:-77px;padding-top:calc(77px + clamp(36px,5vw,76px));overflow:hidden;background:#0b1c17}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage::after{content:"";position:absolute;inset:0 0 auto;height:58%;background:linear-gradient(#081511d9,#08151199 45%,#08151100);pointer-events:none}
+.stage .w{position:relative;z-index:1}
+.stage button{position:absolute;z-index:1;right:max(16px,3vw);bottom:20px;width:44px;height:44px;border:1px solid #ffffff33;border-radius:50%;background:none;cursor:pointer;opacity:.7}
+.stage button:hover{opacity:1}
+.stage button::before{content:"";display:block;width:12px;height:14px;margin:auto;border:solid #fff;border-width:0 4px}
+.stage button.off::before{border-color:#0000 #0000 #0000 #fff;border-width:7px 0 7px 12px;width:0;height:0;transform:translateX(2px)}
+@media(max-width:760px){.stage{height:760px}}
+/* Kopf über der Bühne */
+.night{background:none;border-color:#0000;color:#fff}.night.solid{background:#0b1f19f2}
+.night .logo path:first-child{fill:#fff}.night .logo path+path{fill:var(--champ)}
+.night .w>.btn{background:var(--champ);color:var(--deep)}.night #menu{color:#fff;border-color:#ffffff8c}
+@media(min-width:1121px){.night nav a{color:#cfdcd4}.night nav a:hover{color:#fff}}
+
 .drivers{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
 .drivers li{padding-block:22px;border-top:2px solid var(--ink)}
 .drivers b{display:block;font-size:20px;letter-spacing:-.01em}
@@ -208,7 +216,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 </style>
 </head>
 <body>
-<header><div class="w">
+<header class="night"><div class="w">
  <a class="logo" href="#start"><svg viewBox="0 0 46.3 32" aria-hidden="true"><path fill="#17332b" d="M0 32H9L14.1 19.25 19.2 32H22.3L25.25 24.6 18.6 8H9.6z"/><path fill="#a8843a" d="M24.5 32H33.5L46.3 0H37.3z"/></svg>AI Value Factory</a>
  <nav id="nav" aria-label="Hauptmenü"><a href="#plattform">Ihre Plattform</a><a href="#leistungen">Leistungen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#technologie">Technologie</a><a href="#cases">Cases</a><a href="#ueber-uns">Über uns</a><a class="btn" href="#kontakt">Scope-Check anfragen</a></nav>
  <a class="btn" href="#kontakt">Scope-Check anfragen</a>
@@ -218,9 +226,9 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 
 <!-- ───────── START ───────── -->
 <section class="page on" id="p-start">
- <div class="w top">
-  <h1 class="motto"><span>Industrielle Performance steigern.</span> <span>Transformation beschleunigen.</span> <em>Wertschöpfung nachhaltig verankern.</em></h1>
-  <figure class="hero" id="hero"><canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale fliessen durch einen Ring, den Performance Layer, und folgen danach als ruhiges Band einem wechselnden goldenen Zielwert, ohne ihn zu unterschreiten."></canvas><button type="button" aria-label="Animation anhalten"></button></figure>
+ <div class="stage dark" id="hero">
+  <div class="w"><h1 class="motto"><span>Industrielle Performance steigern.</span> <span>Transformation beschleunigen.</span> <em>Wertschöpfung nachhaltig verankern.</em></h1></div>
+  <canvas role="img" aria-label="Abstrakte Animation: Ungeordnete Signale fliessen durch einen Ring, den Performance Layer, und folgen danach als ruhiges Band einem wechselnden goldenen Zielwert, ohne ihn zu unterschreiten."></canvas><button type="button" aria-label="Animation anhalten"></button>
  </div>
 
  <div class="w band">
@@ -666,12 +674,14 @@ const menu = o => { $('nav').classList.toggle('open', o); $('menu').setAttribute
 $('menu').onclick = () => menu(!$('nav').classList.contains('open'));
 $('nav').onclick = e => e.target.closest('a') && menu(false);
 document.addEventListener('keydown', e => e.key === 'Escape' && menu(false));
+const head = document.querySelector('header'), tone = () => { head.classList.toggle('night', $('hero').getBoundingClientRect().bottom > 77); head.classList.toggle('solid', scrollY > 16); };
+addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone);
 const route = () => {
  const h = location.hash.slice(1), sub = (h === 'sprints' || /^[sl]-/.test(h)) && $(h), id = sub ? 'leistungen' : $('p-' + h) ? h : h === 'business-case' ? 'cases' : 'start';
  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
  document.querySelectorAll('#nav a:not(.btn)').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
  $('end').hidden = id === 'kontakt'; menu(false);
- sub ? sub.scrollIntoView() : scrollTo(0, 0);
+ sub ? sub.scrollIntoView() : scrollTo(0, 0); tone();
 };
 addEventListener('hashchange', route); route();
 }
@@ -687,24 +697,25 @@ const camera = (w, h, yaw, pitch, zoom, ox, oy) => { const a = cos(yaw), b = sin
 // Zielwert: wechselt laufend auf ein neues Niveau. Die Regelung sieht den Anstieg kommen und gibt erst nach, wenn das Ziel gesunken ist
 const target = s => { const P = 4.6, i = floor(s / P), f = s / P - i, L = n => (n & 1 ? .6 : .08) + hash(n) * .4; return L(i) + (L(i + 1) - L(i)) * ease((f - .55) / .45); };
 const held = s => max(target(s), target(s + .42), target(s - .3));
+const TEMPO = .36; // 1 = Originaltempo, kleiner = ruhiger
 const mount = (box, draw) => {
  const c = box.querySelector('canvas'), b = box.querySelector('button'), x = c.getContext('2d');
  let w = 0, h = 0, t = 60, last = 0, raf = 0, vis = true, on = !matchMedia('(prefers-reduced-motion:reduce)').matches;
  const paint = () => { if (!w) return; const d = min(devicePixelRatio || 1, 2); x.setTransform(d, 0, 0, d, 0, 0); x.globalCompositeOperation = 'source-over'; draw(x, w, h, t); };
- const tick = n => { raf = 0; if (last) t += min(.05, (n - last) / 1000); last = n; paint(); if (on && vis) raf = requestAnimationFrame(tick); else last = 0; };
+ const tick = n => { raf = 0; if (last) t += min(.05, (n - last) / 1000) * TEMPO; last = n; paint(); if (on && vis) raf = requestAnimationFrame(tick); else last = 0; };
  const go = () => { b.className = on ? '' : 'off'; b.setAttribute('aria-label', on ? 'Animation anhalten' : 'Animation abspielen'); if (on && vis && !raf) raf = requestAnimationFrame(tick); };
  const size = new ResizeObserver(() => { const d = min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; paint(); }); size.observe(c);
  const seen = new IntersectionObserver(e => { vis = e[0].isIntersecting; go(); }); seen.observe(c);
  b.onclick = () => { on = !on; go(); }; go();
 };
 // Künstlerisch: ungeordnete Ströme treten in den Performance Layer (Ring) ein und fliessen als ruhiges Band knapp über dem Zielwert (Gold) weiter
-const XG = -.36, NS = 74, NP = 128, XA = -1.75, XB = 1.75;
+const XG = -.36, NS = 74, NP = 128, XA = -2.1, XB = 1.9;
 const strom = (x, w, h, t) => {
- const nar = w < 620, zoom = min(w * (nar ? .62 : .41), h * .98), P = camera(w, h, -.3 + .05 * sin(t * .13), .3 + .03 * sin(t * .17), zoom, nar ? .46 : .47, .86);
- const lift = .66, S = X => t * .62 - (X - XG) * 2.8, T = X => target(S(X)) * lift, R = X => held(S(X)) * lift + .045, now = R(XG);
+ const nar = w < 620, zoom = min(w * (nar ? .74 : .43), h * .8), P = camera(w, h, -.3 + .05 * sin(t * .13), .3 + .03 * sin(t * .17), zoom, nar ? .56 : .6, nar ? .84 : .9);
+ const lift = .46, S = X => t * .62 - (X - XG) * 2.8, T = X => target(S(X)) * lift, R = X => held(S(X)) * lift + .045, now = R(XG);
  const Y = (X, z) => { const d = X - XG; if (d >= 0) return R(X) + ease(d * 9) * exp(-d * 6) * .05 * sin(z * 21 + t * 3) + (z * .035 * sin(X * 2.1 - t * .45) + .016 * sin(z * 7 + X * 5 - t * 1.4) + .018) * ease(d * 2); const k = ease(-d / .95); return now + k * (z * .16 + .3 * sin(X * 4.1 + z * 9.3 + t * .8) + .2 * sin(X * 8.7 - z * 17 - t * 1.25) + .11 * sin(X * 17 + z * 41 + t * 2.1)); };
  const Z = (X, z) => { const d = XG - X; return z * .46 + (d > 0 ? ease(d / .95) * (.62 * z + .22 * sin(X * 5 + z * 23 + t * .6)) : z * .16 * ease(-d)); };
- ground(x, w, h, .42, .5); x.lineJoin = 'round'; x.lineCap = 'round';
+ ground(x, w, h, .48, .66); x.lineJoin = 'round'; x.lineCap = 'round';
  const c0 = P(XG, now, 0), rr = zoom * .34 * c0[2], halo = x.createRadialGradient(c0[0], c0[1], 0, c0[0], c0[1], rr * 2.7); halo.addColorStop(0, `rgba(${MINT},.34)`); halo.addColorStop(.35, `rgba(${MINT},.1)`); halo.addColorStop(1, `rgba(${MINT},0)`); x.fillStyle = halo; x.fillRect(0, 0, w, h);
  // Zielwert als goldene Bahn
  const N = 90, xs = k => XG + (XB - XG) * k / N, zt = X => .56 + .17 * ease(X - XG), eg = [[], []];
