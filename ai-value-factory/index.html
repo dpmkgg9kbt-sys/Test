@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Value Factory</title>
-<meta name="claude:search" content="Website der AI Value Factory auf Deutsch: Industrieberatung und AI Performance Layer für Industrieunternehmen. Startseite mit illustrierter Fabrikhalle und Situationswähler, dazu Unterseiten für Leistungen, Value Sprints, Zusammenarbeit, Technologie, Business Case mit Rechner, Über uns und eine Scope-Check-Anfrage. Tannengrün, helles Steingrau und Champagner.">
+<meta name="claude:search" content="Website der AI Value Factory auf Deutsch: Industrieberatung und AI Performance Layer für Industrieunternehmen. Startseite mit animiertem Regelkreis und Situationswähler, dazu Unterseiten für Ihre Plattform, Leistungen mit Value Sprints, Zusammenarbeit, Technologie, Business Case mit Rechner, Über uns und eine Scope-Check-Anfrage. Tannengrün, helles Steingrau und Champagner.">
 <meta name="description" content="Industrielle Performance steigern. Transformation beschleunigen. Wertschöpfung nachhaltig verankern. In 10 Tagen zum grössten Werthebel, auf Ihren bestehenden Systemen.">
 <meta name="theme-color" content="#17332b">
 <style>
@@ -60,9 +60,13 @@ nav .btn{display:none}
 /* Seiten */
 .page{display:none}.page.on{display:block}
 .top{padding-top:clamp(40px,5.5vw,84px)}
-.hall{display:block;width:100%;height:clamp(300px,43vw,590px);margin-top:clamp(28px,3.4vw,48px);border-radius:6px;background:#c9dcd2}
-.hall text{font:700 17px "Schibsted Grotesk",Arial,sans-serif}
-@media(max-width:760px){.hall text{font-size:19px}}
+.hero{position:relative;margin:0;border-radius:6px;overflow:hidden;background:#0b1c17}
+.hero canvas{display:block;width:100%;height:clamp(400px,43vw,590px)}
+.hero button{position:absolute;right:12px;top:12px;width:44px;height:44px;border:1px solid #ffffff4d;border-radius:50%;background:#0b1c17b3;cursor:pointer}
+.hero button::before{content:"";display:block;width:12px;height:14px;margin:auto;border:solid #fff;border-width:0 4px}
+.hero button.off::before{border-color:#0000 #0000 #0000 #fff;border-width:7px 0 7px 12px;width:0;height:0;transform:translateX(2px)}
+.hero button:hover{background:#17332b}
+.top .hero{margin-top:clamp(28px,3.4vw,48px)}
 .drivers{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
 .drivers li{padding-block:22px;border-top:2px solid var(--ink)}
 .drivers b{display:block;font-size:20px;letter-spacing:-.01em}
@@ -99,7 +103,8 @@ dt{font-weight:700}dd{color:var(--mute)}
 
 /* Zeilenlisten */
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px clamp(28px,5vw,80px);padding-block:clamp(28px,3.4vw,48px);border-top:1px solid #a9b5ac}
-.row h2,.row .t{font-size:clamp(24px,2.4vw,32px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.row h2,.row .t,.row h3.t{font-size:clamp(24px,2.4vw,32px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.b{font-size:20px;line-height:1.28;font-weight:700}
 .time{font-weight:700;color:var(--hot);margin-top:8px}
 .state{display:inline-block;margin-top:14px;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:700;background:var(--fir);color:#fff}
 .state.dev{background:var(--champ);color:var(--deep)}.state.plan{background:none;box-shadow:inset 0 0 0 1px #7f8d84;color:var(--mute)}
@@ -174,13 +179,12 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  table{font-size:15px}.stk thead{display:none}.stk tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line)}
  .stk td,.stk th{border:0;padding:3px 0}.stk td::before{content:attr(data-l) ": ";color:var(--ink);font-weight:700}
 }
-@media(prefers-reduced-motion:no-preference){.mv{animation:mv 14s linear infinite}@keyframes mv{to{transform:translateX(180px)}}}
 </style>
 </head>
 <body>
 <header><div class="w">
  <a class="logo" href="#start"><svg viewBox="0 0 46.3 32" aria-hidden="true"><path fill="#17332b" d="M0 32H9L14.1 19.25 19.2 32H22.3L25.25 24.6 18.6 8H9.6z"/><path fill="#a8843a" d="M24.5 32H33.5L46.3 0H37.3z"/></svg>AI Value Factory</a>
- <nav id="nav" aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="#sprints">Value Sprints</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#technologie">Technologie</a><a href="#business-case">Business Case</a><a href="#ueber-uns">Über uns</a><a class="btn" href="#kontakt">Scope-Check anfragen</a></nav>
+ <nav id="nav" aria-label="Hauptmenü"><a href="#plattform">Ihre Plattform</a><a href="#leistungen">Leistungen</a><a href="#zusammenarbeit">Zusammenarbeit</a><a href="#technologie">Technologie</a><a href="#business-case">Business Case</a><a href="#ueber-uns">Über uns</a><a class="btn" href="#kontakt">Scope-Check anfragen</a></nav>
  <a class="btn" href="#kontakt">Scope-Check anfragen</a>
  <button id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
 </div></header>
@@ -190,55 +194,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 <section class="page on" id="p-start">
  <div class="w top">
   <h1 class="motto"><span>Industrielle Performance steigern.</span> <span>Transformation beschleunigen.</span> <em>Wertschöpfung nachhaltig verankern.</em></h1>
-  <svg class="hall" viewBox="0 0 1320 580" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schnitt durch eine Fabrikhalle: Unten arbeiten die bestehenden Systeme ERP, Finance, CRM und MES. Darüber transportiert der AI Performance Layer Vorschläge zu Fachpersonen, die entscheiden.">
-   <defs>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9cbbd"/><stop offset="1" stop-color="#e9ecd9"/></linearGradient>
-    <linearGradient id="gl" x2="0" y2="1"><stop stop-color="#f7ecc9"/><stop offset="1" stop-color="#cfe0cf"/></linearGradient>
-    <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#f6e7b8" stop-opacity=".34"/><stop offset="1" stop-color="#f6e7b8" stop-opacity="0"/></linearGradient>
-    <linearGradient id="mt" x2="1"><stop stop-color="#d5dfd6"/><stop offset=".55" stop-color="#b4c5ba"/><stop offset="1" stop-color="#8fa598"/></linearGradient>
-    <clipPath id="belt"><rect x="60" y="222" width="800" height="70"/></clipPath>
-   </defs>
-   <rect width="1320" height="580" fill="url(#sky)"/>
-   <circle cx="1130" cy="66" r="38" fill="#fbf3d4"/>
-   <path d="M0 190q160-70 330-30t330-26 330 6 330-34v474H0z" fill="#8fb7a5"/>
-   <path d="M0 230q200-60 400-18t420-22 500 10v380H0z" fill="#6f9c89"/>
-   <!-- Halle -->
-   <path fill="#17332b" d="M0 580V150L190 62v88L380 62v88L570 62v88L760 62v88L950 62v88l190-88v88l190-88v518z"/>
-   <path fill="url(#gl)" d="M178 82v62H44zM368 82v62H234zM558 82v62H424zM748 82v62H614zM938 82v62H804zM1128 82v62H994zM1318 82v62h-134z"/>
-   <path fill="url(#beam)" d="M44 150h134l120 330H164zM424 150h134l120 330H544zM804 150h134l120 330H924z"/>
-   <path stroke="#0f251e" stroke-width="7" d="M0 153h1320"/>
-   <path stroke="#24493d" stroke-width="10" d="M20 156v344M900 156v344M1296 156v344"/>
-   <path fill="#0c1f19" d="M0 500h1320v80H0z"/><path fill="#2c5647" d="M0 500h1320v7H0z"/>
-   <!-- Leitungen Systeme -> Layer -->
-   <g fill="none" stroke="#e8d5a2" stroke-width="4"><path d="M148 372v-78M344 366v-72M540 380v-86M742 362v-68"/></g>
-   <g fill="#e8d5a2"><circle cx="148" cy="334" r="8"/><circle cx="344" cy="322" r="8"/><circle cx="540" cy="346" r="8"/><circle cx="742" cy="326" r="8"/></g>
-   <!-- Förderband = Performance Layer -->
-   <path stroke="#24493d" stroke-width="8" d="M84 296v-140M840 296v-140"/>
-   <g clip-path="url(#belt)"><g class="mv">
-    <g id="cards"><g id="c1"><rect x="-90" y="226" width="86" height="54" rx="4" fill="#fbf8ec"/><path stroke="#17332b" stroke-width="5" d="M-78 242h40"/><path stroke="#9db3a7" stroke-width="5" d="M-78 254h60M-78 266h48"/></g>
-    <use href="#c1" x="180"/><use href="#c1" x="360"/><use href="#c1" x="540"/><use href="#c1" x="720"/><use href="#c1" x="900"/></g></g></g>
-   <rect x="46" y="280" width="834" height="24" rx="12" fill="#e8d5a2"/><path stroke="#a8843a" stroke-width="3" stroke-dasharray="3 25" stroke-linecap="round" d="M66 292h800"/>
-   <text x="100" y="206" fill="#f6efd8">AI Performance Layer bereitet vor</text>
-   <!-- Maschinen -->
-   <g>
-    <path fill="url(#mt)" d="M70 372h156v128H70z"/><path fill="#7b9386" d="M196 372h30v128h-30z"/><path fill="#17332b" d="M86 390h94v44H86z"/><path stroke="#8dd0b1" stroke-width="5" d="M96 404h54M96 418h72"/><path fill="#5d7669" d="M86 448h94v8H86zM86 464h94v8H86z"/>
-    <path fill="url(#mt)" d="M266 392q0-26 26-26h104q26 0 26 26v108H266z"/><circle cx="330" cy="430" r="40" fill="#17332b"/><path d="M330 430v-30a30 30 0 0 1 26 45z" fill="#e8d5a2"/><circle cx="330" cy="430" r="8" fill="#d5dfd6"/><path fill="#7b9386" d="M396 370q26 0 26 24v106h-26z"/>
-    <path fill="url(#mt)" d="M462 380h112v120H462z"/><path fill="#7b9386" d="M574 410h50v90h-50z"/><path fill="#17332b" d="M476 396h84v54h-84z"/><circle cx="502" cy="416" r="9" fill="#e8d5a2"/><path d="M488 446q14-26 28 0z" fill="#e8d5a2"/><circle cx="534" cy="416" r="9" fill="#8dd0b1"/><path d="M520 446q14-26 28 0z" fill="#8dd0b1"/><path stroke="#5d7669" stroke-width="6" d="M582 430h34M582 446h34M582 462h34"/>
-    <path fill="url(#mt)" d="M664 436h190v64H664z"/><path fill="#7b9386" d="M664 478h190v22H664z"/><path fill="none" stroke="#d5dfd6" stroke-width="22" stroke-linejoin="round" d="M712 436l30-68 66 22"/><path stroke="#8fa598" stroke-width="12" d="M808 388v30"/><path fill="#e8d5a2" d="M796 416h24v10h-24z"/><circle cx="742" cy="368" r="12" fill="#17332b"/><path fill="#a8843a" d="M778 426h60v10h-60z"/>
-   </g>
-   <g fill="#f1f2ee"><text x="72" y="540">ERP</text><text x="268" y="540">Finance</text><text x="464" y="540">CRM</text><text x="666" y="540">MES</text></g>
-   <!-- Leitstand -->
-   <path fill="#24493d" d="M944 300h330v16H944z"/><path stroke="#24493d" stroke-width="8" d="M960 316v184M1258 316v184M960 408l298-92"/>
-   <path fill="#0f251e" d="M944 190h330v110H944z"/><path fill="#234a3e" d="M952 198h314v102H952z"/>
-   <path fill="#fbf8ec" d="M1080 212h170v62h-170z"/>
-   <path fill="none" stroke="#0a7355" stroke-width="6" stroke-linejoin="round" d="M1094 260l30-12 28 6 30-22 28 4 28-16"/>
-   <path stroke="#c7d2c9" stroke-width="2" d="M1094 266h144"/>
-   <g><circle cx="992" cy="226" r="14" fill="#e6b896"/><path d="M978 224a14 14 0 0 1 28-2q-14-6-28 2z" fill="#3a2a20"/><path d="M968 300v-34q0-22 24-22t24 22v34z" fill="#e8d5a2"/><path stroke="#e8d5a2" stroke-width="11" stroke-linecap="round" d="M1012 262l38-14"/><circle cx="1053" cy="247" r="6" fill="#e6b896"/></g>
-   <text x="944" y="180" fill="#f6efd8">Fachpersonen entscheiden</text>
-   <!-- Wertspeicher -->
-   <g><path fill="url(#mt)" d="M990 420h64v80h-64zM1078 390h64v110h-64zM1166 352h64v148h-64z"/><path fill="#e8d5a2" d="M990 452h64v48h-64zM1078 426h64v74h-64zM1166 388h64v112h-64z"/><path fill="#a8843a" opacity=".55" d="M1040 452h14v48h-14zM1128 426h14v74h-14zM1216 388h14v112h-14z"/><g fill="#d5dfd6"><ellipse cx="1022" cy="420" rx="32" ry="8"/><ellipse cx="1110" cy="390" rx="32" ry="8"/><ellipse cx="1198" cy="352" rx="32" ry="8"/></g></g>
-   <text x="990" y="540" fill="#f1f2ee">Finance bestätigt die Wirkung</text>
-  </svg>
+  <figure class="hero" id="hero"><canvas role="img" aria-label="Regelkreis des Performance Layers: Abweichung erkannt, Vorschlag vorbereitet, Fachperson gibt frei, Finance bestätigt. Mit jeder Runde wächst die bestätigte Wirkung."></canvas><button type="button" aria-label="Animation anhalten"></button></figure>
  </div>
 
  <div class="w band">
@@ -306,11 +262,71 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
  </div></div>
 </section>
 
+<!-- ───────── IHRE PLATTFORM ───────── -->
+<section class="page" id="p-plattform">
+ <div class="w top"><h1>Ihr eigener Performance Layer, <em>der mit Ihnen wächst.</em></h1>
+ <p class="lead">Keine weitere Software, die Ihre Systeme ersetzt. Ihre Plattform legt sich über das Bestehende, macht Abweichungen früh sichtbar und bereitet Massnahmen vor. Ihre Fachpersonen entscheiden.</p></div>
+ <div class="w band">
+  <h2>Früher hiess es Standard oder Sonderprojekt.</h2>
+  <p class="lead">Standardsoftware stösst an Grenzen, Sonderprojekte dauern lange. Ihre Plattform verbindet geprüfte Bausteine mit Ihren eigenen Regeln.</p>
+  <div class="cells gap">
+   <div><h3>Ohne Systemwechsel</h3><p>ERP, Finance, CRM und MES bleiben führend. Die Plattform liest mit und ergänzt, was zwischen den Systemen fehlt.</p></div>
+   <div><h3>Wächst mit jedem Sprint</h3><p>Der erste Sprint legt die Basis. Jeder weitere nutzt Anbindungen, Regeln und Skills, die schon vorhanden sind.</p></div>
+   <div><h3>Gesteuert nach Ertrag</h3><p>Kostenvorgaben und Zielbudgets sind Teil der Plattform. Ausgebaut wird, was Finance bestätigt hat.</p></div>
+   <div><h3>Wissen bleibt im Haus</h3><p>Regeln, Skills und Dokumentation sind so aufgebaut, dass Ihr Team die Plattform selbst weiterführen kann.</p></div>
+  </div>
+ </div>
+ <div class="stone band"><div class="w">
+  <h2>Vier Schichten über dem, was Sie schon haben.</h2>
+  <ol class="stack4 gap">
+   <li><b>Steuerung und Nachweis</b><p>Finance Value Ledger, Protokolle, Kosten pro Durchlauf und Überwachung aller Workflows und Agents.</p></li>
+   <li><b>Skills, Agents und Kontextwissen</b><p>Geprüfte Fähigkeiten, verankert in Ihren Richtlinien, Verträgen und Regeln. Das AI-Modell läuft in der Cloud oder in Ihrer eigenen Umgebung.</p></li>
+   <li><b>Orchestrierung</b><p>Regel- und ereignisgesteuerte Abläufe, zum Beispiel mit n8n (auch selbst gehostet), Make oder Ihrer bestehenden Workflow-Plattform.</p></li>
+   <li><b>Bestehende Systeme und Daten</b><p>ERP, Finance, CRM, MES und Data Lakes, angebunden über freigegebene APIs, Datenexporte oder Lesezugriffe.</p></li>
+  </ol>
+ </div></div>
+ <div class="white band"><div class="w">
+  <h2>So wird aus einem Hinweis eine Massnahme.</h2>
+  <p class="lead">Beispiel: Eine Kundenzahlung ist überfällig.</p>
+  <ol class="steps gap">
+   <li><span>AI</span><h3>Erkennen</h3><p>Die Abweichung im Zahlungseingang wird gemeldet.</p></li>
+   <li><span>AI</span><h3>Vorbereiten</h3><p>Ein Vorschlag mit Begründung und Quelle liegt bereit.</p></li>
+   <li><span>Fachperson</span><h3>Entscheiden</h3><p>Freigeben, ändern oder ablehnen.</p></li>
+   <li><span>System</span><h3>Übergeben</h3><p>Die Aufgabe geht ins Ticketing, der Status ins Reporting.</p></li>
+   <li><span>Finance</span><h3>Bestätigen</h3><p>Der Effekt wird geprüft und im Value Ledger erfasst.</p></li>
+  </ol>
+ </div></div>
+ <div class="w band">
+  <div class="split"><h2>Die Begriffe, kurz erklärt.</h2><p class="lead" style="margin-top:0">Fünf Bausteine, die in jedem Sprint wieder vorkommen.</p></div>
+  <table class="stk gap"><thead><tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
+   <tr><th>Workflow</th><td data-l="Bedeutung">Fester Ablauf mit Schritten, Zuständigkeiten und Freigaben. Er bestimmt, wann was passiert.</td><td data-l="Beispiel">Wöchentliche Prüfung überfälliger Forderungen</td></tr>
+   <tr><th>Skill</th><td data-l="Bedeutung">Geprüfte Fähigkeit mit klaren Regeln. Er bestimmt, wie etwas beurteilt wird.</td><td data-l="Beispiel">Ausfallrisiko einer Forderung einstufen</td></tr>
+   <tr><th>Agent</th><td data-l="Bedeutung">Bearbeitet einen Fall mit Skills und Kontextwissen und macht einen Vorschlag. Kritische Entscheide trifft er nicht.</td><td data-l="Beispiel">Forderungs-Agent</td></tr>
+   <tr><th>Skill Factory</th><td data-l="Bedeutung">Macht aus Regeln versionierte, getestete und freigegebene Skills, die sich in weiteren Prozessen nutzen lassen.</td><td data-l="Beispiel">Test und Freigabe eines neuen Skills</td></tr>
+   <tr><th>Change &amp; Governance Agents</th><td data-l="Bedeutung">Begleiten die Einführung: Sie unterstützen das Tandem und halten Freigaben, Leitplanken und Nachvollziehbarkeit ein.</td><td data-l="Beispiel">Prüfung, ob eine Regeländerung freigegeben ist</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
 <!-- ───────── LEISTUNGEN ───────── -->
 <section class="page" id="p-leistungen">
  <div class="w top"><h1>Vom ersten Werthebel zum <em>eigenen Performance Layer.</em></h1>
  <p class="lead">Fünf Leistungen, die aufeinander aufbauen. Sie beauftragen immer nur die nächste und wissen vorher, was am Ende auf dem Tisch liegt.</p></div>
  <div class="w band" id="leist"></div>
+ <div class="white band" id="sprints"><div class="w">
+  <h2>Wählen Sie den Hebel, <em>der sich zuerst lohnt.</em></h2>
+  <p class="lead">Ein Value Sprint löst ein konkretes Kosten-, Margen- oder Cash-Problem. Umfang und Ziele legen wir nach dem Value Diagnostic gemeinsam fest.</p>
+  <div class="gap" id="sprintlist"></div>
+ </div></div>
+ <div class="stone band"><div class="w">
+  <h2>Der Sprint in 100 Tagen, <em>am Beispiel Cash &amp; Value.</em></h2>
+  <ol class="steps gap">
+   <li><span>Tag 1 bis 10</span><h3>Daten und Baseline</h3><p>Datenfreigabe, finanzielle Ausgangslage und erster Forecast.</p></li>
+   <li><span>Tag 11 bis 30</span><h3>Potenziale und Massnahmen</h3><p>Werthebel bewerten, Regeln festlegen, Massnahmen priorisieren.</p></li>
+   <li><span>Tag 31 bis 100</span><h3>Umsetzung und Nachweis</h3><p>Massnahmen umsetzen, Wirkung überwachen, Prüfung durch Finance.</p></li>
+  </ol>
+  <p class="mute small gap">Geplanter Rahmen ab Kickoff nach Datenfreigabe.</p>
+ </div></div>
  <div class="white band"><div class="w">
   <h2>Der Ausbau folgt den Erträgen.</h2>
   <p class="lead">Was im ersten Sprint nachweislich wirkt, finanziert den nächsten Schritt. So wächst der Performance Layer in drei Stufen.</p>
@@ -319,22 +335,6 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <li><span>Stufe B, Ausbau</span><h3>End-to-End nach Kostenvorgaben</h3><p>Der Layer begleitet den ganzen Prozess und zeigt Abweichungen von Ihren Kostenvorgaben, solange sie sich noch korrigieren lassen.</p></li>
    <li><span>Stufe C, Zielbild</span><h3>Steuerung nach Zielbudget</h3><p>Sie setzen die Kosten- oder Ressourcenobergrenze. Der Layer schlägt dazu Änderungen an Prozess, Struktur oder Automatisierung vor.</p></li>
   </ol>
- </div></div>
-</section>
-
-<!-- ───────── SPRINTS ───────── -->
-<section class="page" id="p-sprints">
- <div class="w top"><h1>Wählen Sie den Hebel, <em>der sich zuerst lohnt.</em></h1>
- <p class="lead">Ein Value Sprint löst ein konkretes Kosten-, Margen- oder Cash-Problem. Umfang und Ziele legen wir nach dem Value Diagnostic gemeinsam fest.</p></div>
- <div class="w band" id="sprintlist"></div>
- <div class="white band"><div class="w">
-  <h2>Der Sprint in 100 Tagen, <em>am Beispiel Cash &amp; Value.</em></h2>
-  <ol class="steps gap">
-   <li><span>Tag 1 bis 10</span><h3>Daten und Baseline</h3><p>Datenfreigabe, finanzielle Ausgangslage und erster Forecast.</p></li>
-   <li><span>Tag 11 bis 30</span><h3>Potenziale und Massnahmen</h3><p>Werthebel bewerten, Regeln festlegen, Massnahmen priorisieren.</p></li>
-   <li><span>Tag 31 bis 100</span><h3>Umsetzung und Nachweis</h3><p>Massnahmen umsetzen, Wirkung überwachen, Prüfung durch Finance.</p></li>
-  </ol>
-  <p class="mute small gap">Geplanter Rahmen ab Kickoff nach Datenfreigabe.</p>
  </div></div>
 </section>
 
@@ -351,15 +351,6 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <li><h3>Abnehmen und messen</h3><p>Nach der Abnahme wird die Wirkung laufend gegen die Baseline gemessen.</p></li>
   </ol>
  </div>
- <div class="white band"><div class="w split">
-  <div><h2>Wer wie viel Zeit investiert.</h2><p class="lead">Richtwerte. Der tatsächliche Aufwand hängt von Datenlage und Umfang ab und wird im Scope-Check bestätigt.</p></div>
-  <table class="stk"><thead><tr><th>Rolle</th><th>Value Diagnostic, gesamt</th><th>Sprint, pro Woche</th></tr></thead><tbody>
-   <tr><th>Geschäftsführung</th><td data-l="Diagnostic">2–3 Stunden</td><td data-l="Sprint pro Woche">rund ½ Stunde</td></tr>
-   <tr><th>CFO und Finance</th><td data-l="Diagnostic">1–1½ Tage</td><td data-l="Sprint pro Woche">2–3 Stunden</td></tr>
-   <tr><th>Prozessverantwortliche</th><td data-l="Diagnostic">1 Tag je Prozess</td><td data-l="Sprint pro Woche">3–4 Stunden</td></tr>
-   <tr><th>IT</th><td data-l="Diagnostic">½–1 Tag</td><td data-l="Sprint pro Woche">1 Stunde, zu Beginn 1–2 Tage</td></tr>
-  </tbody></table>
- </div></div>
  <div class="dark band"><div class="w">
   <h2>Gezählt wird nur, <em>was Finance bestätigt.</em></h2>
   <p class="lead mute">Das Finance Value Ledger führt jeden Effekt von der Erwartung bis zum Nachweis.</p>
@@ -383,38 +374,63 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 
 <!-- ───────── TECHNOLOGIE ───────── -->
 <section class="page" id="p-technologie">
- <div class="w top"><h1>Die AI schlägt vor. <em>Ihre Fachperson entscheidet.</em></h1>
- <p class="lead">Der Performance Layer ergänzt Ihre Systeme und ersetzt sie nicht. Hier sehen Sie, woraus er besteht und wie er abgesichert ist.</p></div>
+ <div class="w top"><h1>So viel AI wie nötig, <em>so nachvollziehbar wie möglich.</em></h1>
+ <p class="lead">Welche Technologien in Ihrer Plattform arbeiten, wie sie zusammenspielen und wie sie abgesichert sind.</p></div>
  <div class="w band">
-  <h2>Vier Schichten über dem, was Sie schon haben.</h2>
-  <ol class="stack4 gap">
-   <li><b>Steuerung und Nachweis</b><p>Finance Value Ledger, Protokolle, Kosten pro Durchlauf und Überwachung aller Workflows und Agents.</p></li>
-   <li><b>Skills, Agents und Kontextwissen</b><p>Geprüfte Fähigkeiten, verankert in Ihren Richtlinien, Verträgen und Regeln. Das AI-Modell läuft in der Cloud oder in Ihrer eigenen Umgebung.</p></li>
-   <li><b>Orchestrierung</b><p>Regel- und ereignisgesteuerte Abläufe, zum Beispiel mit n8n (auch selbst gehostet), Make oder Ihrer bestehenden Workflow-Plattform.</p></li>
-   <li><b>Bestehende Systeme und Daten</b><p>ERP, Finance, CRM, MES und Data Lakes, angebunden über freigegebene APIs, Datenexporte oder Lesezugriffe.</p></li>
-  </ol>
+  <h2>Nicht jeder Schritt braucht AI.</h2>
+  <p class="lead">Der Prozess entscheidet, wie viel Urteilsvermögen nötig ist. Das hält den Ablauf stabil und die Kosten tief.</p>
+  <div class="cells gap">
+   <div><h3>Feste Regeln</h3><p>Eindeutige Daten, klare Wege. Beispiel: Zahlungseingänge mit offenen Posten abgleichen. Läuft ohne AI-Modell und damit ohne Kosten pro Anfrage.</p></div>
+   <div><h3>Regeln und Dokumente</h3><p>AI liest und ordnet, danach entscheiden feste Regeln. Beispiel: Preise aus Auftragsbestätigungen mit der Bestellung vergleichen.</p></div>
+   <div><h3>Abwägen im Kontext</h3><p>Ein Agent zieht Firmenwissen heran und begründet einen Vorschlag. Beispiel: Ursache einer Margenabweichung einordnen. Den Entscheid trifft die Fachperson.</p></div>
+  </div>
  </div>
- <div class="white band"><div class="w">
-  <h2>So wird aus einem Hinweis eine Massnahme.</h2>
-  <p class="lead">Beispiel: Eine Kundenzahlung ist überfällig.</p>
-  <ol class="steps gap">
-   <li><span>AI</span><h3>Erkennen</h3><p>Die Abweichung im Zahlungseingang wird gemeldet.</p></li>
-   <li><span>AI</span><h3>Vorbereiten</h3><p>Ein Vorschlag mit Begründung und Quelle liegt bereit.</p></li>
-   <li><span>Fachperson</span><h3>Entscheiden</h3><p>Freigeben, ändern oder ablehnen.</p></li>
-   <li><span>System</span><h3>Übergeben</h3><p>Die Aufgabe geht ins Ticketing, der Status ins Reporting.</p></li>
-   <li><span>Finance</span><h3>Bestätigen</h3><p>Der Effekt wird geprüft und im Value Ledger erfasst.</p></li>
-  </ol>
+ <div class="white band"><div class="w split">
+  <div><h2>Vier Bausteine, die zusammenspielen.</h2><p class="lead">Kein einzelnes Werkzeug deckt einen ganzen Prozess ab. Wir kombinieren, was der Fall verlangt, und nutzen vorhandene Lizenzen, wo es sinnvoll ist.</p><a class="more" href="#plattform">Aufbau Ihrer Plattform →</a></div>
+  <dl class="kv">
+   <div><dt>Agents</dt><dd>Bearbeiten einen Fall Schritt für Schritt und legen einen Vorschlag mit Begründung vor.</dd></div>
+   <div><dt>Firmenwissen</dt><dd>Kennzahlen aus Ihren Systemen und Inhalte aus Verträgen, Richtlinien und Handbüchern. Antworten nennen ihre Quelle (RAG).</dd></div>
+   <div><dt>Anbindung</dt><dd>MCP, wenn ein Agent gezielt nachfragen soll. API bei grossen Mengen. Datenexport, wenn keine Schnittstelle besteht.</dd></div>
+   <div><dt>Prüfoberfläche</dt><dd>Zeigt Fall, Vorschlag und Original nebeneinander und hält den Entscheid fest.</dd></div>
+  </dl>
  </div></div>
  <div class="w band">
-  <div class="split"><h2>Die Begriffe, kurz erklärt.</h2><p class="lead" style="margin-top:0">Fünf Bausteine, die in jedem Sprint wieder vorkommen.</p></div>
-  <table class="stk gap"><thead><tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
-   <tr><th>Workflow</th><td data-l="Bedeutung">Fester Ablauf mit Schritten, Zuständigkeiten und Freigaben. Er bestimmt, wann was passiert.</td><td data-l="Beispiel">Wöchentliche Prüfung überfälliger Forderungen</td></tr>
-   <tr><th>Skill</th><td data-l="Bedeutung">Geprüfte Fähigkeit mit klaren Regeln. Er bestimmt, wie etwas beurteilt wird.</td><td data-l="Beispiel">Ausfallrisiko einer Forderung einstufen</td></tr>
-   <tr><th>Agent</th><td data-l="Bedeutung">Bearbeitet einen Fall mit Skills und Kontextwissen und macht einen Vorschlag. Kritische Entscheide trifft er nicht.</td><td data-l="Beispiel">Forderungs-Agent</td></tr>
-   <tr><th>Skill Factory</th><td data-l="Bedeutung">Macht aus Regeln versionierte, getestete und freigegebene Skills, die sich in weiteren Prozessen nutzen lassen.</td><td data-l="Beispiel">Test und Freigabe eines neuen Skills</td></tr>
-   <tr><th>Change &amp; Governance Agents</th><td data-l="Bedeutung">Begleiten die Einführung: Sie unterstützen das Tandem und halten Freigaben, Leitplanken und Nachvollziehbarkeit ein.</td><td data-l="Beispiel">Prüfung, ob eine Regeländerung freigegeben ist</td></tr>
-  </tbody></table>
+  <h2>Ein Agent pro Aufgabe.</h2>
+  <p class="lead">Klar abgegrenzte Aufgaben lassen sich einzeln prüfen, verbessern und mit dem passenden AI-Modell betreiben.</p>
+  <ol class="steps gap">
+   <li><h3>Lesen</h3><p>Daten aus Beleg, E-Mail oder System entnehmen und auf Vollständigkeit prüfen.</p></li>
+   <li><h3>Prüfen</h3><p>Mit Stammdaten, Verträgen und Regeln vergleichen.</p></li>
+   <li><h3>Vorschlagen</h3><p>Massnahme mit Begründung und Quelle vorbereiten.</p></li>
+   <li><h3>Übergeben</h3><p>Nach der Freigabe die Aufgabe weiterleiten und den Status zurückmelden.</p></li>
+  </ol>
+  <p class="mute gap">Eine Koordination verteilt die Arbeit, führt Ergebnisse zusammen und zeigt bei Fehlern, welcher Schritt betroffen war.</p>
  </div>
+ <div class="stone band"><div class="w split">
+  <div><h2>Eine Anbindung statt vieler Einzellösungen.</h2><p class="lead">Jede Quelle wird einmal angeschlossen. Weitere Agents nutzen denselben Zugang, mit denselben Regeln.</p></div>
+  <dl class="kv">
+   <div><dt>Ein Zugang</dt><dd>Agents fragen über eine gemeinsame Schnittstelle, nicht jedes System einzeln.</dd></div>
+   <div><dt>Rechte zuerst</dt><dd>Vor jeder Antwort wird geprüft, wer was sehen darf.</dd></div>
+   <div><dt>Mit Herkunft</dt><dd>Jede Antwort zeigt, aus welchem System sie stammt.</dd></div>
+  </dl>
+ </div></div>
+ <div class="w band split">
+  <div><h2>Das AI-Modell richtet sich nach dem Fall.</h2><p class="lead">Die übrigen Schichten bleiben gleich, wenn ein Modell gewechselt wird. So sind Sie nicht an einen Anbieter gebunden.</p></div>
+  <dl class="kv">
+   <div><dt>In Ihrer Cloud</dt><dd>Wenn Daten in Ihrer bestehenden Umgebung bleiben sollen.</dd></div>
+   <div><dt>Starkes Modell</dt><dd>Für lange Dokumente und mehrstufige Beurteilungen, etwa bei Verträgen.</dd></div>
+   <div><dt>Im eigenen Haus</dt><dd>Offenes Modell auf eigener Infrastruktur, wenn Daten das Haus nicht verlassen dürfen.</dd></div>
+   <div><dt>Sparsames Modell</dt><dd>Für einfache Schritte mit hohem Volumen, wenn die Kosten pro Durchlauf zählen.</dd></div>
+  </dl>
+ </div>
+ <div class="dark band"><div class="w">
+  <h2>Was passiert, <em>wenn etwas nicht rund läuft.</em></h2>
+  <ol class="steps gap">
+   <li><h3>AI ist unsicher</h3><p>Unterhalb eines festgelegten Schwellenwerts geht der Fall mit einer Einschätzung an die Fachperson.</p></li>
+   <li><h3>System nicht erreichbar</h3><p>Der Vorgang wartet und wird wiederholt. Danach läuft er dort weiter, wo er stand.</p></li>
+   <li><h3>Auffällige Werte</h3><p>Fehlerquote, Durchlaufzeit und Kosten werden überwacht. Bei Abweichungen gibt es eine Meldung.</p></li>
+   <li><h3>Regel passt nicht mehr</h3><p>Skills sind versioniert. Eine frühere Fassung lässt sich wieder einsetzen.</p></li>
+  </ol>
+ </div></div>
  <div class="stone band"><div class="w split">
   <h2>Was Ihre IT vor dem Start wissen will.</h2>
   <div>
@@ -516,7 +532,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 </main>
 <footer><div class="w"><div class="cols">
  <section><a class="logo" href="#start">AI Value Factory</a><p class="mute small" style="margin-top:12px;max-width:20em">Industrieberatung und AI Performance Layer für Industrieunternehmen und Beteiligungen.</p></section>
- <section><h3>Angebot</h3><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#sprints">Value Sprints</a></li><li><a href="#business-case">Business Case</a></li></ul></section>
+ <section><h3>Angebot</h3><ul><li><a href="#plattform">Ihre Plattform</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#business-case">Business Case</a></li></ul></section>
  <section><h3>Arbeitsweise</h3><ul><li><a href="#zusammenarbeit">Zusammenarbeit</a></li><li><a href="#technologie">Technologie</a></li></ul></section>
  <section><h3>Unternehmen</h3><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></section>
 </div><div class="legal"><span>© 2026 AI Value Factory</span><span>Impressum und Datenschutzerklärung folgen vor dem Livegang</span></div></div></footer>
@@ -554,8 +570,8 @@ const slug = s => 's-' + s.toLowerCase().replace(/[^a-z]+/g, '-');
 const kv = a => '<dl class="kv">' + a.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
 
 $('lev').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}"><b>${esc(s[0])}</b><span class="mute">${esc(s[1])}</span><span class="mute">${s[2]}</span><i aria-hidden="true">→</i></a></li>`).join('');
-$('sprintlist').innerHTML = SPR.map(s => `<article class="row" id="${slug(s[0])}"><div><h2>${esc(s[0])}</h2><p class="time">${s[2]}</p><span class="state ${s[6]}">${s[7]}</span></div><div><h3>${esc(s[1])}</h3>${kv([['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])}</div></article>`).join('');
-$('leist').innerHTML = LEI.map(l => `<article class="row"><div><h2>${l[0]}</h2><p class="time">${l[1]}</p><span class="state ${l[7]}">${l[8]}</span></div><div><h3>${l[2]}</h3><p class="mute" style="margin-top:8px">${l[3]}</p>${kv([['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])}</div></article>`).join('');
+$('sprintlist').innerHTML = SPR.map(s => `<article class="row" id="${slug(s[0])}"><div><h3 class="t">${esc(s[0])}</h3><p class="time">${s[2]}</p><span class="state ${s[6]}">${s[7]}</span></div><div><p class="b">${esc(s[1])}</p>${kv([['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])}</div></article>`).join('');
+$('leist').innerHTML = LEI.map(l => `<article class="row"><div><h2>${l[0]}</h2><p class="time">${l[1]}</p><span class="state ${l[7]}">${l[8]}</span></div><div><h3>${l[2]}</h3><p class="mute" style="margin-top:8px">${l[3]}</p>${kv([['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])}${l[0] === 'Value Sprint' ? '<a class="more" href="#sprints">Die fünf Sprints ansehen →</a>' : ''}</div></article>`).join('');
 
 // Situationswähler
 let cur = 0;
@@ -609,17 +625,62 @@ $('copy').onclick = async () => {
 const menu = o => { $('nav').classList.toggle('open', o); $('menu').setAttribute('aria-expanded', o); $('menu').textContent = o ? 'Schliessen' : 'Menü'; };
 $('menu').onclick = () => menu(!$('nav').classList.contains('open'));
 $('nav').onclick = e => e.target.closest('a') && menu(false);
-const hall = document.querySelector('.hall'), nar = matchMedia('(max-width:760px)'), crop = () => hall.setAttribute('preserveAspectRatio', nar.matches ? 'xMaxYMid slice' : 'xMidYMid slice');
-nar.onchange = crop; crop();
 document.addEventListener('keydown', e => e.key === 'Escape' && menu(false));
 const route = () => {
- const h = location.hash.slice(1), sub = h.startsWith('s-') && $(h), id = sub ? 'sprints' : $('p-' + h) ? h : 'start';
+ const h = location.hash.slice(1), sub = (h === 'sprints' || h.startsWith('s-')) && $(h), id = sub ? 'leistungen' : $('p-' + h) ? h : 'start';
  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
  document.querySelectorAll('#nav a:not(.btn)').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
  $('end').hidden = id === 'kontakt'; menu(false);
  sub ? sub.scrollIntoView() : scrollTo(0, 0);
 };
 addEventListener('hashchange', route); route();
+}
+</script>
+<script>
+{
+// Titelanimation: Canvas mit Pause, hält ausserhalb des Bildschirms an
+const MINT = '127,224,184', GOLD = '232,213,162', TAU = Math.PI * 2;
+const mod = (a, n) => ((a % n) + n) % n, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const mix = (k, a) => { k = clamp(k); return `rgba(${127 + 105 * k | 0},${224 - 11 * k | 0},${184 - 22 * k | 0},${a})`; };
+const dot = (x, px, py, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill(); };
+const say = (x, s, px, py, al = 'center', c = '#f4f1e4', size = 16) => { x.font = `600 ${size}px "Schibsted Grotesk",Arial,sans-serif`; x.textAlign = al; x.textBaseline = 'middle'; x.fillStyle = c; x.fillText(s, px, py); };
+const ground = (x, w, h) => { const g = x.createRadialGradient(w / 2, h * .42, 0, w / 2, h * .42, Math.max(w, h) * .62); g.addColorStop(0, '#1b4438'); g.addColorStop(.55, '#102a22'); g.addColorStop(1, '#091612'); x.fillStyle = g; x.fillRect(0, 0, w, h); };
+const mount = (box, draw) => {
+ const c = box.querySelector('canvas'), b = box.querySelector('button'), x = c.getContext('2d');
+ let w = 0, h = 0, t = 60, last = 0, raf = 0, vis = true, on = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const paint = () => { if (!w) return; const d = Math.min(devicePixelRatio || 1, 2); x.setTransform(d, 0, 0, d, 0, 0); draw(x, w, h, t); };
+ const tick = n => { raf = 0; if (last) t += Math.min(.05, (n - last) / 1000); last = n; paint(); if (on && vis) raf = requestAnimationFrame(tick); else last = 0; };
+ const go = () => { b.className = on ? '' : 'off'; b.setAttribute('aria-label', on ? 'Animation anhalten' : 'Animation abspielen'); if (on && vis && !raf) raf = requestAnimationFrame(tick); };
+ const size = new ResizeObserver(() => { const d = Math.min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; paint(); }); size.observe(c);
+ const seen = new IntersectionObserver(e => { vis = e[0].isIntersecting; go(); }); seen.observe(c);
+ b.onclick = () => { on = !on; go(); };
+ document.fonts?.ready.then(paint); go();
+};
+// Regelkreis: Signale laufen als Schleife durch den Performance Layer, jede Runde erhöht die Wirkung
+const P = Array.from({ length: 240 }, (_, i) => ({ o: Math.sin(i * 12.9898) * .98, p: mod(i * .61803, 1), v: .035 + mod(i * .37, 1) * .035, r: .8 + mod(i * .73, 1) * 1.1 }));
+const ST = [[.625, 'Abweichung erkannt', -1], [.875, 'Vorschlag vorbereitet', 1], [.125, 'Fachperson gibt frei', -1], [.375, 'Finance bestätigt', 1]];
+const regelkreis = (x, w, h, t) => {
+ const nar = w < 620, cx = w / 2, cy = h * (nar ? .455 : .4), a = w * (nar ? .37 : .335), b = h * (nar ? .19 : .215), ph = mod(t / 8, 1);
+ const at = (p, o) => { const u = p * TAU; return [cx + a * Math.sin(u) * (1 + o * .17), cy - b * Math.sin(2 * u) * (1 + o * .34) + o * h * .028 * Math.cos(u)]; };
+ const col = px => (px - cx) / a * .5 + .5;
+ ground(x, w, h); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+ const g = x.createLinearGradient(cx - a, 0, cx + a, 0); g.addColorStop(0, `rgba(${MINT},.2)`); g.addColorStop(.5, `rgba(${MINT},.1)`); g.addColorStop(1, `rgba(${GOLD},.22)`);
+ x.strokeStyle = g; x.lineWidth = 1;
+ for (let i = 0; i < 26; i++) { const o = i / 12.5 - 1; x.beginPath(); for (let k = 0; k <= 110; k++) { const q = at(k / 110, o); k ? x.lineTo(...q) : x.moveTo(...q); } x.stroke(); }
+ for (const p of P) { const u = p.p + t * p.v, q = at(u, p.o), r = at(u - .012, p.o); x.strokeStyle = mix(col(q[0]), .62); x.lineWidth = p.r; x.beginPath(); x.moveTo(...r); x.lineTo(...q); x.stroke(); }
+ for (let k = 0; k < 44; k++) { const q = at(ph - k * .0034, 0), r = at(ph - (k + 1) * .0034, 0), f = 1 - k / 44; for (const [lw, al] of [[14, .09], [3, .95]]) { x.strokeStyle = mix(col(q[0]), al * f * f); x.lineWidth = lw * (f * .7 + .3); x.beginPath(); x.moveTo(...r); x.lineTo(...q); x.stroke(); } }
+ x.globalCompositeOperation = 'source-over';
+ for (const [p, s, d] of ST) { const q = at(p, 0), f = Math.exp(-mod(ph - p, 1) * 7), c = col(q[0]); dot(x, ...q, 11 + 17 * f, mix(c, .1 + .2 * f)); dot(x, ...q, 7, '#0b1c17'); x.strokeStyle = mix(c, 1); x.lineWidth = 2.5; x.stroke(); dot(x, ...q, 3 + f, mix(c, 1)); say(x, s, q[0], q[1] + d * h * (nar ? .115 : .125), 'center', `rgba(244,241,228,${.78 + .22 * f})`, nar ? 13 : 18); }
+ const R = nar ? 46 : 68, pulse = Math.max(Math.exp(-mod(ph, .5) * 14), 0);
+ dot(x, cx, cy, R + 12 + 10 * pulse, `rgba(${MINT},${.07 + .1 * pulse})`); dot(x, cx, cy, R, '#0b1c17'); x.strokeStyle = `rgba(${MINT},.9)`; x.lineWidth = 1.5; x.stroke();
+ x.save(); x.translate(cx, cy); x.rotate(t * .22); x.setLineDash([2, 9]); x.strokeStyle = `rgba(${GOLD},.75)`; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, R + 9, 0, TAU); x.stroke(); x.restore();
+ say(x, 'Performance', cx, cy - (nar ? 8 : 11), 'center', '#fff', nar ? 13 : 18); say(x, 'Layer', cx, cy + (nar ? 9 : 12), 'center', '#fff', nar ? 13 : 18);
+ // Wirkung wächst, sobald Finance bestätigt hat
+ const n = nar ? 14 : 26, x0 = w * .06, x1 = w * .94, dw = (x1 - x0) / n, y0 = h * .945, hm = h * .15, e = ease(mod(ph - .375, 1) / .14);
+ for (let k = 0; k <= n; k++) { const j = k + e, px = x1 - j * dw, al = clamp((px - x0 + dw) / (w * .22)); if (px < x0 - 1) continue; const hh = hm * (.1 + .9 * Math.pow(1 - j / (n + 1.6), 1.5)) * (k ? 1 : 1), neu = k === 0 ? e : 0; if (k === 0 && e < .02) continue; x.fillStyle = mix(1 - j / n * 1.1, (.32 + .5 * (1 - j / n) + .15 * neu * (1 - mod(ph - .375, 1))) * al); const rise = k === 0 ? hh * e : hh; x.beginPath(); x.roundRect(px, y0 - rise, dw - (nar ? 4 : 7), rise, 2); x.fill(); }
+ say(x, 'Bestätigte Wirkung', x0, y0 - hm * .82, 'left', '#f4f1e4', nar ? 13 : 16);
+};
+mount(document.getElementById('hero'), regelkreis);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
