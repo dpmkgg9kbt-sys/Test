@@ -314,7 +314,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    <ul class="facts">
     <li><b>120 Minuten</b><span>Scope-Check an einem Ihrer Prozesse</span></li>
     <li><b>10 Tage</b><span>Value Diagnostic bis zur Entscheidungsgrundlage</span></li>
-    <li><b>100 Tage</b><span>Value Sprint, geplanter Rahmen für die Umsetzung</span></li>
+    <li><b>20 Tage</b><span>Value Sprint, geplanter Rahmen für die Umsetzung</span></li>
    </ul>
   </div>
   <div class="gap">
@@ -407,11 +407,11 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
   <div class="gap" id="sprintlist"></div>
  </div></div>
  <div class="stone band"><div class="w">
-  <h2>Der Sprint in 100 Tagen, <em>am Beispiel Cash &amp; Value.</em></h2>
+  <h2>Der Sprint in 20 Tagen, <em>am Beispiel Cash &amp; Value.</em></h2>
   <ol class="steps gap">
-   <li><span>Tag 1 bis 10</span><h3>Daten und Baseline</h3><p>Datenfreigabe, finanzielle Ausgangslage und erster Forecast.</p></li>
-   <li><span>Tag 11 bis 30</span><h3>Potenziale und Massnahmen</h3><p>Werthebel bewerten, Regeln festlegen, Massnahmen priorisieren.</p></li>
-   <li><span>Tag 31 bis 100</span><h3>Umsetzung und Nachweis</h3><p>Massnahmen umsetzen, Wirkung überwachen, Prüfung durch Finance.</p></li>
+   <li><span>Tag 1 bis 2</span><h3>Daten und Baseline</h3><p>Datenfreigabe, finanzielle Ausgangslage und erster Forecast.</p></li>
+   <li><span>Tag 3 bis 6</span><h3>Potenziale und Massnahmen</h3><p>Werthebel bewerten, Regeln festlegen, Massnahmen priorisieren.</p></li>
+   <li><span>Tag 7 bis 20</span><h3>Umsetzung und Nachweis</h3><p>Massnahmen umsetzen, Wirkung überwachen, Prüfung durch Finance.</p></li>
   </ol>
   <p class="mute small gap">Geplanter Rahmen ab Kickoff nach Datenfreigabe.</p>
  </div></div>
@@ -633,10 +633,10 @@ const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 const SIT = [
- ['Liquidität & Turnaround','Liquidität sichern und gebundenes Kapital freisetzen.','Bestände sind zu hoch, Forderungen kommen zu spät herein oder Investitionen binden mehr Kapital als nötig.','Cash, Working Capital, DSO, DPO, DIO','Order-to-Cash, Procure-to-Pay, Plan-to-Produce',['AI Cash & Value Sprint','100 Tage Umsetzung mit Ihren Fachpersonen','s-ai-cash-value']],
- ['Ertragskraft & Kosten','Kostenverluste stoppen und operative Ertragskraft steigern.','Preis-, Kosten- und Prozessabweichungen werden zu spät erkannt oder nicht konsequent bearbeitet.','EBIT, ROIC, Engpassdurchsatz, Ausschuss','Procure-to-Pay, Plan-to-Produce, Project-to-Cash',['Value Sprint','100 Tage Umsetzung in Einkauf, Produktion oder Projektgeschäft','sprints']],
- ['Produkt & Absatz','Umsatzpotenziale nutzen und Margenverluste vermeiden.','Preise, Konditionen und Angebote werden nicht laufend geprüft. Marge geht unbemerkt verloren.','Preisrealisierung, Deckungsbeitrag, EBIT','Quote-to-Cash',['Pricing & Margin Sprint','100 Tage Umsetzung mit Ihren Fachpersonen','s-pricing-margin']],
- ['Wachstum & Wertsteigerung','Was wirkt, auf weitere Prozesse übertragen.','Verbesserungen bleiben an einzelnen Personen oder Bereichen hängen und lassen sich nicht skalieren.','EBIT, Free Cashflow, ROIC, Skalierungskosten','Alle End-to-End-Prozesse',['Value Sprint','100 Tage Umsetzung, Hebel gemäss Value Diagnostic','sprints']]
+ ['Liquidität & Turnaround','Liquidität sichern und gebundenes Kapital freisetzen.','Bestände sind zu hoch, Forderungen kommen zu spät herein oder Investitionen binden mehr Kapital als nötig.','Cash, Working Capital, DSO, DPO, DIO','Order-to-Cash, Procure-to-Pay, Plan-to-Produce',['AI Cash & Value Sprint','20 Tage Umsetzung mit Ihren Fachpersonen','s-ai-cash-value']],
+ ['Ertragskraft & Kosten','Kostenverluste stoppen und operative Ertragskraft steigern.','Preis-, Kosten- und Prozessabweichungen werden zu spät erkannt oder nicht konsequent bearbeitet.','EBIT, ROIC, Durchsatz, Planeffizienz, Ausschuss','Procure-to-Pay, Plan-to-Produce, Project-to-Cash',['AI Procurement Excellence Sprint','20 Tage Umsetzung im Einkauf: Preise, Mengen und Lieferanten','s-procurement-excellence'],['AI Production Performance Sprint','20 Tage Umsetzung im Shopfloor: Durchsatz, Planung und Ausschuss','s-production-performance']],
+ ['Produkt & Absatz','Umsatzpotenziale nutzen und Margenverluste vermeiden.','Preise, Konditionen und Angebote werden nicht laufend geprüft. Marge geht unbemerkt verloren.','Preisrealisierung, Deckungsbeitrag, EBIT','Quote-to-Cash',['Pricing & Margin Sprint','20 Tage Umsetzung mit Ihren Fachpersonen','s-pricing-margin']],
+ ['Wachstum & Wertsteigerung','Was wirkt, auf weitere Prozesse übertragen.','Verbesserungen bleiben an einzelnen Personen oder Bereichen hängen und lassen sich nicht skalieren.','EBIT, Free Cashflow, ROIC, Skalierungskosten','Alle End-to-End-Prozesse',['Value Sprint','20 Tage Umsetzung, Hebel gemäss Value Diagnostic','sprints']]
 ];
 const SPR = [
  ['AI Cash & Value','Zahlungen kommen schneller herein, gebundenes Kapital wird frei.','Order-to-Cash und Working Capital','Rollierender 13-Wochen-Liquiditätsforecast mit Szenarien, priorisierte überfällige Forderungen, Analyse von Überbeständen und Bestellpunkten.','Minimum Cash, DSO, DIO, Liefertreue','Debitoren, Kreditoren, Bankbestand, Lager- und Bestelldaten','dev','In Entwicklung, für Piloten vorgesehen'],
@@ -648,7 +648,7 @@ const SPR = [
 const LEI = [
  ['Scope-Check','120 Minuten','Klären, ob es sich lohnt.','An einem konkreten Prozess bestimmen wir den Engpass und einen belastbaren Hebel. System- und Datenschutzfragen sprechen wir gleich mit an.','Klare Einschätzung zu Potenzial, Datenlage und nächstem Schritt','Eine Person mit Budgetverantwortung und eine aus dem Prozess','Value Diagnostic beauftragen oder nicht','','Verfügbar'],
  ['Value Diagnostic','10 Tage ab vollständigem Datenzugriff','Den grössten Werthebel finden.','Wir nehmen Prozesse, Kosten- und Datenflüsse auf, legen mit Finance die Baseline fest und bewerten die Potenziale.','Finanzielle Baseline, Datencheck, priorisierte Werthebel, Business Case und Umsetzungsplan','Auftraggeber, CFO, Prozessverantwortliche, genehmigter Datenzugriff','Sprint starten, Umfang anpassen oder stoppen','','Verfügbar'],
- ['Value Sprint','100 Tage, geplanter Rahmen','Massnahmen umsetzen.','Im Tandem mit Ihrem Fachbereich bauen wir die Lösung für den gewählten Hebel und setzen die Massnahmen um.','Laufende Lösung und von Finance geprüfte Effekte','Fachbereich, Finance und IT mit planbarem Zeitaufwand','In den Betrieb übernehmen oder beenden','dev','In Entwicklung, für Piloten vorgesehen'],
+ ['Value Sprint','20 Tage, geplanter Rahmen','Massnahmen umsetzen.','Im Tandem mit Ihrem Fachbereich bauen wir die Lösung für den gewählten Hebel und setzen die Massnahmen um.','Laufende Lösung und von Finance geprüfte Effekte','Fachbereich, Finance und IT mit planbarem Zeitaufwand','In den Betrieb übernehmen oder beenden','dev','In Entwicklung, für Piloten vorgesehen'],
  ['Performance Layer im Betrieb','Laufend','Wirkung verankern.','Geprüfte Skills und Agents arbeiten im Tagesgeschäft. Wir überwachen, unterstützen und verbessern sie versioniert.','Stabiler Betrieb, KPI-Cockpit und monatlicher Review','Verantwortliche Person je Prozess','Welcher Werthebel folgt als Nächstes?','plan','Geplant'],
  ['End-to-End-Ausbau','Je Prozess, Standort oder Beteiligung','Wirkung vervielfachen.','Was sich bewährt hat, übertragen wir auf weitere Prozesse, Standorte oder Portfoliounternehmen.','Wiederverwendbare Vorgehensweise, einheitliche KPIs, getrennte Datenräume','Bestätigter Ertrag aus dem vorherigen Schritt','Wie weit wollen Sie skalieren?','plan','Geplant']
 ];
@@ -659,7 +659,7 @@ $('lev').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}"><b>${esc(s[0])}<
 const line = (id, name, time, st, lab, intro, cells) => `<article class="line" id="${id}"><div><h3>${esc(name)}</h3><p class="time">${time}</p>${st ? `<span class="state ${st}">${lab}</span>` : ''}</div><div><p>${esc(intro)}</p><dl>${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></article>`;
 $('sprintlist').innerHTML = SPR.map(s => line(slug(s[0]), s[0], s[2], s[6], s[7], s[1], [['Inhalt', s[3]], ['Messgrössen', s[4]], ['Datenbedarf', s[5]]])).join('');
 $('leist').innerHTML = LEI.map((l, i) => line('l-' + i, l[0], l[1], l[7] || 'ok', l[8], l[3], [['Sie erhalten', l[4]], ['Das braucht es', l[5]], ['Ihr Entscheid', l[6]]])).join('');
-$('path').innerHTML = LEI.map((l, i) => `<li><a href="#l-${i}"><span class="time">${['120 Minuten', '10 Tage', '100 Tage', 'Laufend', 'Je Prozess'][i]}</span><b>${l[0]}</b><span>${l[2]}</span><em class="state ${l[7]}">${['Verfügbar', 'Verfügbar', 'In Entwicklung', 'Geplant', 'Geplant'][i]}</em></a></li>`).join('');
+$('path').innerHTML = LEI.map((l, i) => `<li><a href="#l-${i}"><span class="time">${['120 Minuten', '10 Tage', '20 Tage', 'Laufend', 'Je Prozess'][i]}</span><b>${l[0]}</b><span>${l[2]}</span><em class="state ${l[7]}">${['Verfügbar', 'Verfügbar', 'In Entwicklung', 'Geplant', 'Geplant'][i]}</em></a></li>`).join('');
 $('opt').innerHTML = SPR.map(s => `<li><a href="#${slug(s[0])}">${esc(s[0])}</a></li>`).join('');
 
 // Situationswähler
@@ -668,7 +668,7 @@ const showSit = (n, focus) => {
  cur = n; const s = SIT[n];
  $('tabs').innerHTML = SIT.map((x, i) => `<button role="tab" id="t${i}" data-i="${i}" aria-controls="sit" aria-selected="${i === n}" tabindex="${i === n ? 0 : -1}">${esc(x[0])}</button>`).join('');
  $('sit').setAttribute('aria-labelledby', 't' + n);
- $('sit').innerHTML = `<div class="dark"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div><div>${kv([['Messgrössen', s[3]], ['Prozesse', s[4]]])}<h4>So starten Sie</h4><ol class="go">${[['Value Diagnostic', '10 Tage Analyse bis zur Entscheidungsgrundlage', 'l-1'], s[5]].map((g, i) => `<li><a href="#${g[2]}"><i aria-hidden="true">${i + 1}</i><span><b>${esc(g[0])}</b>${esc(g[1])}</span><em>Details</em></a></li>`).join('')}</ol><a class="btn" href="#kontakt" style="margin-top:26px">Mit dieser Situation starten</a></div>`;
+ $('sit').innerHTML = `<div class="dark"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div><div>${kv([['Messgrössen', s[3]], ['Prozesse', s[4]]])}<h4>So starten Sie</h4><ol class="go">${[['Value Diagnostic', '10 Tage Analyse bis zur Entscheidungsgrundlage', 'l-1'], ...s.slice(5)].map((g, i, a) => `<li><a href="#${g[2]}"><i aria-hidden="true">${a.length > 2 && i ? '2' + 'ab'[i - 1] : i + 1}</i><span><b>${esc(g[0])}</b>${esc(g[1])}</span><em>Details</em></a></li>`).join('')}</ol><a class="btn" href="#kontakt" style="margin-top:26px">Mit dieser Situation starten</a></div>`;
  $('f-sit').value = s[0];
  if (focus) $('t' + n).focus();
 };
