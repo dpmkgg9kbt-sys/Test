@@ -202,7 +202,7 @@ summary{padding-block:20px;font-weight:700;font-size:19px;cursor:pointer}
 details p{padding-bottom:24px;max-width:44em;color:var(--mute)}
 
 /* Rechner */
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border-radius:6px;overflow:hidden;background:var(--white)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border-radius:6px;overflow:hidden;background:var(--bg)}
 .calc>div{padding:clamp(22px,3vw,44px)}
 label{display:block;font-weight:700;font-size:16px}
 input,select,textarea{font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink)}
@@ -218,7 +218,7 @@ label output{float:right;color:var(--hot)}
 .bars .neg i{background:#e2917a}.bars .sum i{background:var(--champ)}
 .bars output{text-align:right;font-weight:700}
 
-form{display:grid;gap:20px}.ways h2{font-size:28px;outline:none}.lead+.ways{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}.ways p{margin:8px 0 20px}.two[hidden]{display:none}
+form{display:grid;gap:20px}.ways h2{font-size:28px;outline:none}.ways p{margin:8px 0 20px}.two[hidden]{display:none}
 .ways .more{margin-top:8px;padding:0;background:none;border-width:0 0 1px;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer}.ways .more[hidden]{display:none}
 .err{color:#a3341a;font-weight:700}.err:empty{display:none}
 #note{white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:6px;background:var(--mist);font-size:16px}
@@ -530,8 +530,8 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 <!-- ───────── CASES ───────── -->
 <section class="page" id="p-cases">
  <div class="w top"><h1>Rechnen Sie nach, <em>was ein Sprint bewegen kann.</em></h1>
- <p class="lead">Voreingestellt ist ein fiktiver Industriehersteller mit CHF 60 Mio. Umsatz und CHF 4,2 Mio. EBITDA. Setzen Sie Ihre eigenen Zahlen ein.</p></div>
- <div class="w band"><div class="calc">
+ <p class="lead">Voreingestellt ist ein fiktiver Industriehersteller mit CHF 60 Mio. Umsatz und CHF 4,2 Mio. EBITDA. Setzen Sie Ihre eigenen Zahlen ein.</p>
+ <div class="calc gap">
   <div>
    <div class="two"><label for="c-lager">Lagerbestand, CHF Mio.<input id="c-lager" type="number" min="0" step="0.1" value="12" inputmode="decimal"></label>
    <label for="c-ford">Forderungen, CHF Mio.<input id="c-ford" type="number" min="0" step="0.1" value="9" inputmode="decimal"></label></div>
@@ -548,7 +548,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
   </div>
  </div>
  <p class="mute small" style="margin-top:22px;max-width:64em">Hypothetische Modellrechnung zur Veranschaulichung, keine Kundenreferenz und keine zugesagte Wirkung. Annahme: Alle Effekte werden im ersten Jahr vollständig zahlungswirksam. Vor Steuern, Finanzierung und zusätzlichen Investitionen. Die eingesetzten Kosten sind Annahmen, keine Preise der AI Value Factory.</p></div>
- <div class="white band"><div class="w split">
+ <div class="band"><div class="w split">
   <div><h2>Vom Modell zu Ihrem Business Case.</h2><p class="lead">Im Value Diagnostic ersetzen Ergebnisse aus Audit und Workshops die Annahmen. Danach kennen Sie Kostenwirkung und Umfang Ihres Value Sprints.</p><a class="more" href="#leistungen">Value Diagnostic ansehen →</a></div>
   <dl class="kv">
    <div><dt>Einmalig</dt><dd>Cash-Effekte aus gebundenem Kapital</dd></div>
@@ -588,10 +588,10 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 
 <!-- ───────── KONTAKT ───────── -->
 <section class="page" id="p-kontakt">
- <div class="w top"><h1>120 Minuten für ein <em>gemeinsames Verständnis.</em></h1></div>
- <div class="w band split">
+ <div class="w top"><h1>120 Minuten für ein <em>gemeinsames Verständnis.</em></h1>
+ <p class="lead">Im Scoping-Gespräch von 120 Minuten stehen Ihre Erwartungen und Potenziale im Zentrum. Sie lernen den Ansatz mit Value Diagnostic und Value Sprint kennen und erfahren, welche Informationen dafür nötig sind.</p>
+ <div class="split gap">
   <div>
-   <p class="lead" style="margin-top:0">Im Scoping-Gespräch von 120 Minuten stehen Ihre Erwartungen und Potenziale im Zentrum. Sie lernen den Ansatz mit Value Diagnostic und Value Sprint kennen und erfahren, welche Informationen dafür nötig sind.</p>
    <div class="ways"><h2>Direkt einen Termin vereinbaren</h2><p class="mute">Wählen Sie ein Datum für Ihr Scoping-Gespräch.</p><a class="btn" id="termin" href="#kontakt">Termin vereinbaren</a></div>
   </div>
   <div>
@@ -607,7 +607,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
    </form>
    <div id="done" hidden><h3 id="donetit"></h3><p class="mute" style="margin-block:8px 18px" id="donetxt"></p><div id="note"></div><p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><button class="btn" id="copy" type="button">Text kopieren</button><button class="more" id="back" type="button" style="margin:0;background:none;border-width:0 0 1px;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer">Angaben ändern</button></p></div>
   </div>
- </div>
+ </div></div>
 </section>
 
 <div class="end dark" id="end"><div class="w"><div><h2>Welche finanziellen Werthebel <em>stecken in Ihrem Unternehmen?</em></h2><p>Beginnen Sie mit Ihrer finanziellen Herausforderung oder Wertsteigerungsambition. Im Scoping-Gespräch klären wir erste Erwartungen, Potenziale und die geeigneten nächsten Schritte zur wirtschaftlich begründeten <span style="white-space:nowrap">AI-Transformation</span>.</p></div><div class="endgo"><b>Ihr nächster Schritt</b><a class="btn champ" href="#kontakt">Scoping-Gespräch vereinbaren</a></div></div></div>
