@@ -87,6 +87,7 @@ nav .btn{display:none}
 
 .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
 .cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+@media(min-width:561px) and (max-width:1100px){.top .cells{grid-template-columns:1fr 1fr}}.top .lead{text-wrap:pretty}
 .cells>*{background:var(--white);padding:30px 28px 34px}
 .cells p{margin-top:10px;font-size:16px;color:var(--mute)}
 .facts li{display:grid;grid-template-columns:8.2em 1fr;gap:20px;align-items:baseline;padding-block:20px;border-top:1px solid var(--line)}
@@ -349,10 +350,7 @@ footer h3{font-size:16px}footer li a{display:inline-block;padding-block:6px;colo
 <!-- ───────── IHRE PLATTFORM ───────── -->
 <section class="page" id="p-plattform">
  <div class="w top"><h1>Ihr eigener Performance Layer, <em>der mit Ihnen wächst.</em></h1>
- <p class="lead">Keine weitere Software, die Ihre Systeme ersetzt. Ihre Plattform legt sich über das Bestehende, macht Abweichungen früh sichtbar und bereitet Massnahmen vor. Ihre Fachpersonen entscheiden.</p></div>
- <div class="w band">
-  <h2>Früher hiess es Standard oder Sonderprojekt.</h2>
-  <p class="lead">Standardsoftware stösst an Grenzen, Sonderprojekte dauern lange. Ihre Plattform verbindet geprüfte Bausteine mit Ihren eigenen Regeln.</p>
+ <p class="lead">Keine weitere Software, die Ihre Systeme ersetzt. Ihre Plattform legt sich über das Bestehende und verbindet geprüfte Bausteine mit Ihren eigenen Regeln. Sie macht Abweichungen früh sichtbar und bereitet Massnahmen vor. Ihre Fachpersonen entscheiden.</p>
   <div class="cells gap">
    <div><h3>Ohne Systemwechsel</h3><p>ERP, PLM, CRM und MES bleiben führend. Die Plattform analysiert und zeigt auf, was zwischen den Systemen fehlt.</p></div>
    <div><h3>Wächst mit jedem Sprint</h3><p>Der erste Sprint legt die Basis. Jeder weitere nutzt Anbindungen, Workflows, Skills und Regeln, die schon vorhanden sind.</p></div>
